@@ -1,0 +1,497 @@
+{
+  "analyzed_on": "2026-11-29",
+  "method": "read-only pandas/openpyxl; legacy text inspected as physical lines",
+  "files": [
+    {
+      "path": "resource/codebook_english.xlsx",
+      "bytes": 13948,
+      "sha256": "3436598dc60480cf39272f98744687b8167a2ebd1ab707a7c24080f0e2dfe1b1",
+      "tables": {
+        "1_File_Overview": {
+          "rows": 6,
+          "columns": [
+            "English-Language Codebook — Bidirectional Curriculum–Industry Alignment Dataset",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5"
+          ],
+          "nulls": {
+            "English-Language Codebook — Bidirectional Curriculum–Industry Alignment Dataset": 1,
+            "Unnamed: 1": 3,
+            "Unnamed: 2": 3,
+            "Unnamed: 3": 3,
+            "Unnamed: 4": 3,
+            "Unnamed: 5": 3
+          },
+          "empty_strings": {
+            "English-Language Codebook — Bidirectional Curriculum–Industry Alignment Dataset": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0,
+            "Unnamed: 4": 0,
+            "Unnamed: 5": 0
+          },
+          "duplicate_rows": 0
+        },
+        "2_Curriculum_Columns": {
+          "rows": 8,
+          "columns": [
+            "Column Descriptions — CSVFinalcurriculum_clean.xlsx",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5"
+          ],
+          "nulls": {
+            "Column Descriptions — CSVFinalcurriculum_clean.xlsx": 1,
+            "Unnamed: 1": 3,
+            "Unnamed: 2": 3,
+            "Unnamed: 3": 3,
+            "Unnamed: 4": 3,
+            "Unnamed: 5": 3
+          },
+          "empty_strings": {
+            "Column Descriptions — CSVFinalcurriculum_clean.xlsx": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0,
+            "Unnamed: 4": 0,
+            "Unnamed: 5": 0
+          },
+          "duplicate_rows": 0
+        },
+        "3_JobMarket_Columns": {
+          "rows": 8,
+          "columns": [
+            "Column Descriptions — CSVFINAL2JobDataOneRow.xlsx",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5"
+          ],
+          "nulls": {
+            "Column Descriptions — CSVFINAL2JobDataOneRow.xlsx": 1,
+            "Unnamed: 1": 3,
+            "Unnamed: 2": 3,
+            "Unnamed: 3": 3,
+            "Unnamed: 4": 3,
+            "Unnamed: 5": 3
+          },
+          "empty_strings": {
+            "Column Descriptions — CSVFINAL2JobDataOneRow.xlsx": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0,
+            "Unnamed: 4": 0,
+            "Unnamed: 5": 0
+          },
+          "duplicate_rows": 0
+        },
+        "4_Language_Strata": {
+          "rows": 8,
+          "columns": [
+            "Language Stratum Definitions — Job-Market Corpus",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5"
+          ],
+          "nulls": {
+            "Language Stratum Definitions — Job-Market Corpus": 1,
+            "Unnamed: 1": 4,
+            "Unnamed: 2": 4,
+            "Unnamed: 3": 3,
+            "Unnamed: 4": 3,
+            "Unnamed: 5": 4
+          },
+          "empty_strings": {
+            "Language Stratum Definitions — Job-Market Corpus": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0,
+            "Unnamed: 4": 0,
+            "Unnamed: 5": 0
+          },
+          "duplicate_rows": 0
+        },
+        "5_Preprocessing": {
+          "rows": 9,
+          "columns": [
+            "Data Preprocessing Steps Applied to Both Corpora",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3"
+          ],
+          "nulls": {
+            "Data Preprocessing Steps Applied to Both Corpora": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0
+          },
+          "empty_strings": {
+            "Data Preprocessing Steps Applied to Both Corpora": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0
+          },
+          "duplicate_rows": 0
+        },
+        "6_Citation_Contact": {
+          "rows": 10,
+          "columns": [
+            "Citation and Contact Information",
+            "Unnamed: 1"
+          ],
+          "nulls": {
+            "Citation and Contact Information": 0,
+            "Unnamed: 1": 0
+          },
+          "empty_strings": {
+            "Citation and Contact Information": 0,
+            "Unnamed: 1": 0
+          },
+          "duplicate_rows": 0
+        }
+      }
+    },
+    {
+      "path": "resource/Dataset_Web Developer.xlsx",
+      "bytes": 246664,
+      "sha256": "d24bf88baaa8796cce905d568e4fc4dcdda0be9494b360080c3c3a920037fb1b",
+      "tables": {
+        "Web developer": {
+          "rows": 2649,
+          "columns": [
+            "Job_Adv",
+            "Job_Title",
+            "Required Skills"
+          ],
+          "nulls": {
+            "Job_Adv": 0,
+            "Job_Title": 0,
+            "Required Skills": 0
+          },
+          "empty_strings": {
+            "Job_Adv": 0,
+            "Job_Title": 0,
+            "Required Skills": 0
+          },
+          "duplicate_rows": 320,
+          "source_counts": {
+            "Glints": 1021,
+            "Jobstreet": 781,
+            "Linkedin": 618,
+            "Techinasia": 229
+          },
+          "unique_descriptions": 2283,
+          "unique_titles": 1295
+        }
+      }
+    },
+    {
+      "path": "resource/glints_job_data_with_company.csv",
+      "bytes": 138669,
+      "sha256": "dd26af65d45383e4aa75d1f3e58783c6d53a655664b0a8a5e4532c6290bd94c9",
+      "tables": {
+        "csv": {
+          "rows": 166,
+          "columns": [
+            "title",
+            "link",
+            "skills",
+            "Salary",
+            "Work Type",
+            "Work Mode",
+            "Education",
+            "Location",
+            "Experience",
+            "company"
+          ],
+          "nulls": {
+            "title": 0,
+            "link": 0,
+            "skills": 0,
+            "Salary": 0,
+            "Work Type": 0,
+            "Work Mode": 0,
+            "Education": 0,
+            "Location": 0,
+            "Experience": 0,
+            "company": 0
+          },
+          "empty_strings": {
+            "title": 0,
+            "link": 0,
+            "skills": 0,
+            "Salary": 0,
+            "Work Type": 0,
+            "Work Mode": 0,
+            "Education": 0,
+            "Location": 0,
+            "Experience": 0,
+            "company": 0
+          },
+          "duplicate_rows": 0
+        }
+      }
+    },
+    {
+      "path": "resource/job_list_with_description.csv",
+      "bytes": 462866,
+      "sha256": "4d59baf5d93c089432eeeb48f500a8d69ad7bc0572d956b0f8a7940915ae47e5",
+      "tables": {
+        "csv": {
+          "rows": 228,
+          "columns": [
+            "Job Title",
+            "Link",
+            "Company Name",
+            "Location",
+            "Job Type",
+            "Salary",
+            "Job Description"
+          ],
+          "nulls": {
+            "Job Title": 0,
+            "Link": 0,
+            "Company Name": 0,
+            "Location": 0,
+            "Job Type": 0,
+            "Salary": 0,
+            "Job Description": 0
+          },
+          "empty_strings": {
+            "Job Title": 0,
+            "Link": 0,
+            "Company Name": 0,
+            "Location": 0,
+            "Job Type": 0,
+            "Salary": 0,
+            "Job Description": 0
+          },
+          "duplicate_rows": 0
+        }
+      }
+    },
+    {
+      "path": "resource/mendeley/zzy8v7ggkz-v3/codebook_english.xlsx",
+      "bytes": 13948,
+      "sha256": "3436598dc60480cf39272f98744687b8167a2ebd1ab707a7c24080f0e2dfe1b1",
+      "tables": {
+        "1_File_Overview": {
+          "rows": 6,
+          "columns": [
+            "English-Language Codebook — Bidirectional Curriculum–Industry Alignment Dataset",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5"
+          ],
+          "nulls": {
+            "English-Language Codebook — Bidirectional Curriculum–Industry Alignment Dataset": 1,
+            "Unnamed: 1": 3,
+            "Unnamed: 2": 3,
+            "Unnamed: 3": 3,
+            "Unnamed: 4": 3,
+            "Unnamed: 5": 3
+          },
+          "empty_strings": {
+            "English-Language Codebook — Bidirectional Curriculum–Industry Alignment Dataset": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0,
+            "Unnamed: 4": 0,
+            "Unnamed: 5": 0
+          },
+          "duplicate_rows": 0
+        },
+        "2_Curriculum_Columns": {
+          "rows": 8,
+          "columns": [
+            "Column Descriptions — CSVFinalcurriculum_clean.xlsx",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5"
+          ],
+          "nulls": {
+            "Column Descriptions — CSVFinalcurriculum_clean.xlsx": 1,
+            "Unnamed: 1": 3,
+            "Unnamed: 2": 3,
+            "Unnamed: 3": 3,
+            "Unnamed: 4": 3,
+            "Unnamed: 5": 3
+          },
+          "empty_strings": {
+            "Column Descriptions — CSVFinalcurriculum_clean.xlsx": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0,
+            "Unnamed: 4": 0,
+            "Unnamed: 5": 0
+          },
+          "duplicate_rows": 0
+        },
+        "3_JobMarket_Columns": {
+          "rows": 8,
+          "columns": [
+            "Column Descriptions — CSVFINAL2JobDataOneRow.xlsx",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5"
+          ],
+          "nulls": {
+            "Column Descriptions — CSVFINAL2JobDataOneRow.xlsx": 1,
+            "Unnamed: 1": 3,
+            "Unnamed: 2": 3,
+            "Unnamed: 3": 3,
+            "Unnamed: 4": 3,
+            "Unnamed: 5": 3
+          },
+          "empty_strings": {
+            "Column Descriptions — CSVFINAL2JobDataOneRow.xlsx": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0,
+            "Unnamed: 4": 0,
+            "Unnamed: 5": 0
+          },
+          "duplicate_rows": 0
+        },
+        "4_Language_Strata": {
+          "rows": 8,
+          "columns": [
+            "Language Stratum Definitions — Job-Market Corpus",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5"
+          ],
+          "nulls": {
+            "Language Stratum Definitions — Job-Market Corpus": 1,
+            "Unnamed: 1": 4,
+            "Unnamed: 2": 4,
+            "Unnamed: 3": 3,
+            "Unnamed: 4": 3,
+            "Unnamed: 5": 4
+          },
+          "empty_strings": {
+            "Language Stratum Definitions — Job-Market Corpus": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0,
+            "Unnamed: 4": 0,
+            "Unnamed: 5": 0
+          },
+          "duplicate_rows": 0
+        },
+        "5_Preprocessing": {
+          "rows": 9,
+          "columns": [
+            "Data Preprocessing Steps Applied to Both Corpora",
+            "Unnamed: 1",
+            "Unnamed: 2",
+            "Unnamed: 3"
+          ],
+          "nulls": {
+            "Data Preprocessing Steps Applied to Both Corpora": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0
+          },
+          "empty_strings": {
+            "Data Preprocessing Steps Applied to Both Corpora": 0,
+            "Unnamed: 1": 0,
+            "Unnamed: 2": 0,
+            "Unnamed: 3": 0
+          },
+          "duplicate_rows": 0
+        },
+        "6_Citation_Contact": {
+          "rows": 10,
+          "columns": [
+            "Citation and Contact Information",
+            "Unnamed: 1"
+          ],
+          "nulls": {
+            "Citation and Contact Information": 0,
+            "Unnamed: 1": 0
+          },
+          "empty_strings": {
+            "Citation and Contact Information": 0,
+            "Unnamed: 1": 0
+          },
+          "duplicate_rows": 0
+        }
+      }
+    },
+    {
+      "path": "resource/mendeley/zzy8v7ggkz-v3/CSVFINAL2JobDataOneRow.csv",
+      "bytes": 54748,
+      "sha256": "1ef6c5a4fd6a93f6eac73af4aa7595b65c0d23c435503572fe51bc7d1fc5ea30",
+      "format": "single text field per physical line; unquoted commas",
+      "header": "Keahlian ",
+      "rows": 801,
+      "unique_text": 776,
+      "duplicate_text": 25,
+      "lines_containing_commas": 127
+    },
+    {
+      "path": "resource/mendeley/zzy8v7ggkz-v3/job_sentences.csv",
+      "bytes": 62564,
+      "sha256": "29e1e443df372d12cda8d188745687f049f4585f7fa31ae9c22cb9a8b4011d51",
+      "tables": {
+        "csv": {
+          "rows": 776,
+          "columns": [
+            "sent_id",
+            "posting_id_inferred",
+            "text",
+            "flag"
+          ],
+          "nulls": {
+            "sent_id": 0,
+            "posting_id_inferred": 0,
+            "text": 0,
+            "flag": 0
+          },
+          "empty_strings": {
+            "sent_id": 0,
+            "posting_id_inferred": 0,
+            "text": 0,
+            "flag": 710
+          },
+          "duplicate_rows": 0,
+          "unique_sentence_ids": 776,
+          "unique_inferred_posting_ids": 259,
+          "unique_text": 776,
+          "flag_values": {
+            "": 710,
+            "short": 55,
+            "truncated": 3,
+            "near_duplicate": 3,
+            "label_prefix": 3,
+            "short;near_duplicate": 2
+          },
+          "flag_tokens": {
+            "short": 57,
+            "truncated": 3,
+            "near_duplicate": 5,
+            "label_prefix": 3
+          },
+          "sentences_under_six_tokens": 174
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "method": "exploratory literal alias matching; left boundary excludes word characters and dot to avoid JS suffix matches; one hit per canonical term per sentence; not evaluated extraction",
+  "technology_aliases": {
+    "Laravel": [
+      "laravel",
+      "lavarel"
+    ],
+    "Vue.js": [
+      "vuejs",
+      "vue.js",
+      "vue js"
+    ],
+    "React": [
+      "react",
+      "reactjs",
+      "react.js"
+    ],
+    "Node.js": [
+      "nodejs",
+      "node.js",
+      "node js"
+    ],
+    "JavaScript": [
+      "javascript",
+      "js"
+    ],
+    "Python": [
+      "python"
+    ],
+    "Java": [
+      "java"
+    ],
+    "PHP": [
+      "php"
+    ],
+    "MySQL": [
+      "mysql"
+    ],
+    "PostgreSQL": [
+      "postgresql",
+      "postgres"
+    ],
+    "SQL": [
+      "sql"
+    ],
+    "Docker": [
+      "docker"
+    ],
+    "AWS": [
+      "aws",
+      "amazon web services"
+    ],
+    "Golang": [
+      "golang"
+    ],
+    "HTML": [
+      "html"
+    ],
+    "CSS": [
+      "css"
+    ],
+    "Git": [
+      "git"
+    ],
+    "C++": [
+      "c++"
+    ],
+    "C#": [
+      "c#"
+    ],
+    ".NET": [
+      ".net",
+      "asp.net"
+    ],
+    "MongoDB": [
+      "mongodb"
+    ]
+  },
+  "sentence_counts": {
+    "Laravel": 10,
+    "MySQL": 10,
+    "React": 10,
+    "PHP": 10,
+    "Git": 9,
+    "Java": 9,
+    "PostgreSQL": 6,
+    "SQL": 6,
+    "Python": 6,
+    "Docker": 5,
+    "HTML": 4,
+    "AWS": 4,
+    "Vue.js": 3,
+    "Node.js": 3,
+    "JavaScript": 3,
+    "CSS": 3,
+    "Golang": 2,
+    "MongoDB": 2
+  },
+  "sentences_with_any_pilot_term": 73,
+  "sentences_with_multiple_pilot_terms": 19,
+  "total_sentences": 776
+}

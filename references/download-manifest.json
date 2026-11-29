@@ -1,0 +1,68 @@
+{
+  "retrieved_on": "2026-11-29",
+  "dataset_metadata_source": "https://data.mendeley.com/public-api/datasets/zzy8v7ggkz",
+  "files": [
+    {
+      "path": "resource/mendeley/zzy8v7ggkz-v3/codebook_english.xlsx",
+      "url": "https://data.mendeley.com/public-files/datasets/zzy8v7ggkz/files/89d0ef8d-cac4-4c43-81bf-be8f81757e41/file_downloaded",
+      "sha256": "3436598dc60480cf39272f98744687b8167a2ebd1ab707a7c24080f0e2dfe1b1",
+      "bytes": 13948,
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "resource/mendeley/zzy8v7ggkz-v3/CSVFINAL2JobDataOneRow.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/zzy8v7ggkz/files/1ec464c6-c1d5-4f62-aa17-096a0decf5c8/file_downloaded",
+      "sha256": "1ef6c5a4fd6a93f6eac73af4aa7595b65c0d23c435503572fe51bc7d1fc5ea30",
+      "bytes": 54748,
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "resource/mendeley/zzy8v7ggkz-v3/job_sentences.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/zzy8v7ggkz/files/2b050d6b-7c7c-476b-b370-d4d744ae98a8/file_downloaded",
+      "sha256": "29e1e443df372d12cda8d188745687f049f4585f7fa31ae9c22cb9a8b4011d51",
+      "bytes": 62564,
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "references/papers/de-groot-2021-skills-knowledge-graph.pdf",
+      "url": "https://ceur-ws.org/Vol-2967/paper_3.pdf",
+      "sha256": "4132560c12410e4b8d36e74cf8d733e7903b46ead0a1d8401854fd8256b8774b",
+      "bytes": 1339563,
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "references/papers/seif-2024-dynamic-jobs-skills-kg.pdf",
+      "url": "https://recsyshr.aau.dk/wp-content/uploads/2024/10/RecSysHR2024-paper_1.pdf",
+      "sha256": "b5ce289c563fa3c6d325edb2902fef0f704cd3a8283a9aa8d75c3d86378ed44a",
+      "bytes": 1844811,
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "references/papers/wasi-2024-hrgraph.pdf",
+      "url": "https://aclanthology.org/2024.kallm-1.6.pdf",
+      "sha256": "95b8c7a9372008556413ae531ddc42ff0c3b5726cb73d6b7ac2d6c1c7306ae56",
+      "bytes": 455463,
+      "license": "Check ACL publication license"
+    },
+    {
+      "path": "references/implementations/SkillNER-e8cdbb6f5912.zip",
+      "url": "https://codeload.github.com/AnasAito/SkillNER/zip/e8cdbb6f591211bf5d0fe2c8a61ddb95526a78b3",
+      "repository": "https://github.com/AnasAito/SkillNER",
+      "revision": "e8cdbb6f591211bf5d0fe2c8a61ddb95526a78b3",
+      "sha256": "44c9bddefad090179faeeb7a999bb521f056a4ff42c997f6cd8e6760f62f425b",
+      "bytes": 3655022,
+      "license": "MIT",
+      "execution_status": "not executed"
+    },
+    {
+      "path": "references/implementations/HRGraph-01706c36c5f1.zip",
+      "url": "https://codeload.github.com/azminewasi/HRGraph/zip/01706c36c5f1453085c63ebdbad7f4072405a5b0",
+      "repository": "https://github.com/azminewasi/HRGraph",
+      "revision": "01706c36c5f1453085c63ebdbad7f4072405a5b0",
+      "sha256": "7abf8825c28285e9d8ba05f6239489b0c23a080a0a67217ecd153eda69d34e1e",
+      "bytes": 3676571,
+      "license": "MIT",
+      "execution_status": "not executed"
+    }
+  ]
+}

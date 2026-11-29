@@ -1,0 +1,18 @@
+{
+  "source": "resource\\mendeley\\zzy8v7ggkz-v3\\job_sentences.csv",
+  "sha256": "29e1e443df372d12cda8d188745687f049f4585f7fa31ae9c22cb9a8b4011d51",
+  "unit": "sentence",
+  "rows": 776,
+  "unique_sentence_ids": 776,
+  "inferred_posting_groups": 259,
+  "duplicate_text_rows": 0,
+  "flagged_rows": 66,
+  "flag_counts": {
+    "label_prefix": 3,
+    "near_duplicate": 5,
+    "short": 57,
+    "truncated": 3
+  },
+  "sentences_under_six_whitespace_tokens": 174,
+  "role_title_available": false
+}
