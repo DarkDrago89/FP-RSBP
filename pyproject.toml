@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fp-rsbp"
+version = "0.1.0"
+description = "Semantic network kebutuhan skill IT Indonesia berdasarkan proposal RSBP"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas==2.3.3",
+    "openpyxl==3.1.5",
+    "networkx==3.4.2",
+    "scipy==1.15.3",
+    "neo4j==6.4.0",
+]
+
+[project.scripts]
+rsbp = "rsbp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
