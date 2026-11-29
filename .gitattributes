@@ -1,0 +1,2 @@
+# Preserve publisher bytes and whitespace for dataset checksum verification.
+resource/** -text -whitespace

@@ -1,0 +1,161 @@
+{
+  "id": "zzy8v7ggkz",
+  "doi": {
+    "id": "10.17632/zzy8v7ggkz.3",
+    "status": "allocated",
+    "prefix": "10.17632"
+  },
+  "name": "Job Skill Requirements from IT Job Advertisements – Indonesian IT Sector (2025)",
+  "description": "This dataset contains job skill descriptions and requirements extracted from IT job advertisements in Indonesia. Each entry represents a skill, responsibility, or competency expected in IT-related job roles, covering areas such as software development (frontend and backend), database management, API design, DevOps practices, application maintenance, UI/UX collaboration, infrastructure and cloud deployment, quality assurance, troubleshooting, technical support, networking, system administration, and various technology stacks (e.g., Laravel, React, Docker, AWS, Golang, Python, SQL/NoSQL).\n\nThe dataset is useful for analyzing industry skill demands, mapping academic curricula to job market requirements, identifying trends in IT competencies, and supporting research in education-to-employment alignment.",
+  "version": 3,
+  "contributors": [
+    {
+      "profile_id": "26cb3174-bfe3-4e66-9222-7ae1ce600f14",
+      "first_name": "Tri",
+      "last_name": "Handayani"
+    }
+  ],
+  "files": [
+    {
+      "filename": "codebook_english.xlsx",
+      "id": "89d0ef8d-cac4-4c43-81bf-be8f81757e41",
+      "content_details": {
+        "id": "79b0bf04-a3f8-4961-a4d2-50a31f5f1bab",
+        "sha256_hash": "3436598dc60480cf39272f98744687b8167a2ebd1ab707a7c24080f0e2dfe1b1",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 13948,
+        "created_date": "2026-04-20T22:23:14.974Z",
+        "download_url": "https://data.mendeley.com/public-files/datasets/zzy8v7ggkz/files/89d0ef8d-cac4-4c43-81bf-be8f81757e41/file_downloaded",
+        "view_url": "https://data.mendeley.com/public-files/datasets/zzy8v7ggkz/files/89d0ef8d-cac4-4c43-81bf-be8f81757e41/file_viewed",
+        "download_expiry_time": "2126-11-29T12:34:27.844440266Z"
+      },
+      "metrics": {
+        "downloads": 0,
+        "previews": 0
+      },
+      "size": 13948,
+      "status": "COMPLETED"
+    },
+    {
+      "filename": "CSVFINAL2JobDataOneRow.csv",
+      "id": "1ec464c6-c1d5-4f62-aa17-096a0decf5c8",
+      "content_details": {
+        "id": "8f101e9b-9425-42bc-b235-574f277a2cbb",
+        "sha256_hash": "1ef6c5a4fd6a93f6eac73af4aa7595b65c0d23c435503572fe51bc7d1fc5ea30",
+        "content_type": "text/csv",
+        "size": 54748,
+        "created_date": "2025-12-11T09:04:21.041Z",
+        "download_url": "https://data.mendeley.com/public-files/datasets/zzy8v7ggkz/files/1ec464c6-c1d5-4f62-aa17-096a0decf5c8/file_downloaded",
+        "view_url": "https://data.mendeley.com/public-files/datasets/zzy8v7ggkz/files/1ec464c6-c1d5-4f62-aa17-096a0decf5c8/file_viewed",
+        "download_expiry_time": "2126-11-29T12:34:27.844444746Z"
+      },
+      "metrics": {
+        "downloads": 0,
+        "previews": 0
+      },
+      "size": 54748,
+      "status": "COMPLETED"
+    },
+    {
+      "filename": "job_sentences.csv",
+      "id": "2b050d6b-7c7c-476b-b370-d4d744ae98a8",
+      "content_details": {
+        "id": "18e39961-c693-4bf6-b2f5-3c679a8542fb",
+        "sha256_hash": "29e1e443df372d12cda8d188745687f049f4585f7fa31ae9c22cb9a8b4011d51",
+        "content_type": "text/csv",
+        "size": 62564,
+        "created_date": "2026-11-04T03:09:34.047Z",
+        "download_url": "https://data.mendeley.com/public-files/datasets/zzy8v7ggkz/files/2b050d6b-7c7c-476b-b370-d4d744ae98a8/file_downloaded",
+        "view_url": "https://data.mendeley.com/public-files/datasets/zzy8v7ggkz/files/2b050d6b-7c7c-476b-b370-d4d744ae98a8/file_viewed",
+        "download_expiry_time": "2126-11-29T12:34:27.844448016Z"
+      },
+      "metrics": {
+        "downloads": 0,
+        "previews": 0
+      },
+      "size": 62564,
+      "status": "COMPLETED"
+    }
+  ],
+  "versions": [
+    {
+      "version": 3,
+      "available": true,
+      "publish_date": "2026-11-04T17:37:12.278Z"
+    },
+    {
+      "version": 2,
+      "available": true,
+      "publish_date": "2026-04-20T22:47:29.935Z"
+    },
+    {
+      "version": 1,
+      "available": true,
+      "publish_date": "2025-12-12T16:39:15.72Z"
+    }
+  ],
+  "articles": [],
+  "categories": [
+    {
+      "id": "data.elsevier.com/vocabulary/OmniScience/Concept-189721310",
+      "label": "Education"
+    },
+    {
+      "id": "data.elsevier.com/vocabulary/OmniScience/Concept-252912394",
+      "label": "Job"
+    },
+    {
+      "id": "data.elsevier.com/vocabulary/OmniScience/Concept-269951953",
+      "label": "Skill Acquisition"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "5af43baa-a3f8-574a-956b-3f0b2ff1312f",
+      "name": "University of Malaya - City Campus"
+    }
+  ],
+  "metrics": {
+    "views": 0,
+    "file_downloads": 0,
+    "file_previews": 0
+  },
+  "available": true,
+  "method": "This dataset consists of skill and responsibility descriptions collected from IT job advertisements in the Indonesian job market. To use this dataset, load the file into a tool such as Python (pandas), R, or a spreadsheet program. Each row contains a distinct job skill or requirement as described in an advertisement. Users can perform tasks such as text analysis, clustering of competencies, comparison with academic curricula, skill frequency analysis, trend identification, and mapping to standardized skill taxonomies. The dataset supports research on workforce competencies, curriculum alignment with industry needs, and labor market skill demand.",
+  "size": 131260,
+  "owner": {
+    "profile_id": "26cb3174-bfe3-4e66-9222-7ae1ce600f14",
+    "first_name": "Tri",
+    "last_name": "Handayani"
+  },
+  "channel": "WEB",
+  "owner_id": "26cb3174-bfe3-4e66-9222-7ae1ce600f14",
+  "publish_date": "2026-11-04T17:37:12.278Z",
+  "data_licence": {
+    "id": "01d9c749-3c4d-4431-9df3-620b2dcfe144",
+    "description": "You can share, copy and modify this dataset so long as you give appropriate credit, provide a link to the CC BY license, and indicate if changes were made, but you may not do so in a way that suggests the rights holder has endorsed you or your use of the dataset. Note that further permission may be required for any content within the dataset that is identified as belonging to a third party.",
+    "url": "http://creativecommons.org/licenses/by/4.0",
+    "category": "Creative",
+    "short_name": "CC BY 4.0",
+    "full_name": "Creative Commons Attribution 4.0 International"
+  },
+  "related_links": [],
+  "funders": [
+    {
+      "identity": "https://ror.org/05p2xef58",
+      "name": "Lembaga Pengelola Dana Pendidikan",
+      "location": "Indonesia"
+    }
+  ],
+  "customer_id": "7377952c-6404-4428-bbfc-77242cfc301e",
+  "modified_on": "2026-11-04T03:09:34.015Z",
+  "created_on": "2025-12-11T08:59:45.985Z",
+  "confidential": false,
+  "links": {
+    "view": "https://data.mendeley.com/datasets/zzy8v7ggkz"
+  },
+  "repository": {
+    "id": "MENDELEY_DATA",
+    "name": "Mendeley Data"
+  }
+}
