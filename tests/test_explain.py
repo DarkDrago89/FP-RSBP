@@ -125,3 +125,20 @@ class ExplainTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExplanationCypherTests(unittest.TestCase):
+    """cypher/50-penjelasan.cypher: nama kueri lengkap dan hanya memakai parameter yang dikenal."""
+
+    def test_named_queries_and_parameters(self):
+        import re
+        from rsbp.inference import load_queries
+        queries = load_queries(Path(__file__).resolve().parents[1] / "cypher" / "50-penjelasan.cypher")
+        expected = {"jelaskan_pewarisan", "jelaskan_teknologi_implisit", "jelaskan_skill_inti",
+                    "jelaskan_pelengkap", "jelaskan_peran", "graf_penjelasan_teknologi",
+                    "graf_penjelasan_skill", "graf_penjelasan_pelengkap"}
+        self.assertEqual(set(queries), expected)
+        allowed = {"role", "entity", "min_frequency", "min_share", "min_weight", "limit"}
+        for name, query in queries.items():
+            self.assertTrue(set(re.findall(r"\$(\w+)", query)) <= allowed, name)
+            self.assertNotIn("CALL {", query, f"{name}: pakai CALL (var) {{...}} (Neo4j 5)")
