@@ -144,7 +144,16 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _utf8_output() -> None:
+    # Keluaran memuat ✓/→ dan huruf beraksen; saat dialihkan ke berkas/pipe di Windows, Python memakai
+    # cp1252 dan pencetakan gagal. Konsol interaktif tidak terdampak.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            stream.reconfigure(encoding="utf-8")
+
+
 def main(argv=None) -> int:
+    _utf8_output()
     args = build_parser().parse_args(argv)
     try:
         if args.command == "audit":

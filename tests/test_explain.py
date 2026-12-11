@@ -6,6 +6,9 @@ Backend Framework tetapi tidak pernah disebut bersama peran. Perancangan API co-
 Ambang skill inti default untuk frekuensi [8, 1] adalah (8, 0,05).
 """
 import csv
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -122,9 +125,19 @@ class ExplainTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Backend Developer"):
             explain("Backend Dev", **self.kw)
 
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_cli_text_output_survives_redirect_on_legacy_encoding(self):
+        # Di Windows, keluaran yang dialihkan (`> hasil.txt`, pipe) memakai cp1252 dan tidak bisa
+        # mencetak ✓/→; CLI harus tetap menulis UTF-8 tanpa bergantung pada PYTHONIOENCODING.
+        data = self.root / "data" / "processed"
+        data.mkdir(parents=True)
+        build(data)
+        src = Path(__file__).resolve().parents[1] / "src"
+        env = {**os.environ, "PYTHONPATH": str(src), "PYTHONIOENCODING": "cp1252"}
+        run = subprocess.run([sys.executable, "-m", "rsbp", "explain", "--role", "Backend Developer",
+                              "--entity", "Laravel", "--teks"], cwd=self.root, env=env, capture_output=True)
+        self.assertEqual(run.returncode, 0, run.stderr.decode("utf-8", "replace"))
+        self.assertIn("R2 Teknologi implisit ✓", run.stdout.decode("utf-8"))
+        self.assertIn("Laravel → Backend Framework → Backend", run.stdout.decode("utf-8"))
 
 
 class ExplanationCypherTests(unittest.TestCase):
@@ -142,3 +155,7 @@ class ExplanationCypherTests(unittest.TestCase):
         for name, query in queries.items():
             self.assertTrue(set(re.findall(r"\$(\w+)", query)) <= allowed, name)
             self.assertNotIn("CALL {", query, f"{name}: pakai CALL (var) {{...}} (Neo4j 5)")
+
+
+if __name__ == "__main__":
+    unittest.main()
