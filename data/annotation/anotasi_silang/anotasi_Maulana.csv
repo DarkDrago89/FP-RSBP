@@ -1,0 +1,41 @@
+entry_id,split,source,title,text,gold_technology,gold_skill,gold_role,catatan,blok,peran_anotasi
+GLI-3f2b0a4f-T,test,glints,Data Scientist,"['Machine Learning', 'Python', 'Big Data Analysis', 'Teamwork', 'data scientist', 'Power BI', 'Hadoop', 'Tableau', 'SQL']",,,,,4,B
+GLI-4d1adfb6-T,dev,glints,Data Analis,"['Data Analytics', 'Accounting', 'Microsoft Excel']",,,,,4,B
+JST-83433731-S06,dev,jobstreet,AI Engineer Staff,pengalaman 1-2 tahun di bidang pengembangan ai.,,,,,4,B
+MEN-S0100,test,mendeley,,Berkontribusi dalam proses CI/CD,,,,,4,B
+MEN-S0102,dev,mendeley,,Deployment menggunakan Docker AWS Ecosystem,,,,,4,B
+MEN-S0270,test,mendeley,,Memastikan perangkat IPOS di toko berfungsi dengan baik,,,,,4,B
+MEN-S0315,dev,mendeley,,Dapat melakukan proses continuous integration dan version control (Git).,,,,,4,B
+MEN-S0396,test,mendeley,,Kelola Dukungan Pengguna dan Pemecahan Masalah,,,,,4,B
+MEN-S0525,dev,mendeley,,"Mengelola dan memantau jaringan komputer agar tetap stabil, aman, dan efisien.",,,,,4,B
+MEN-S0619,dev,mendeley,,Bertanggungjawab untuk support kebutuhan IT Hardware dan Software semua divisi,,,,,4,B
+MEN-S0660,test,mendeley,,Instalasi kabel network dan listrik,,,,,4,B
+MEN-S0662,dev,mendeley,,Memperoleh Dasar Metode Agile Development,,,,,4,B
+MEN-S0696,dev,mendeley,,Mengembangkan aplikasi ERP dengan framework Odoo CE,,,,,4,B
+WEB-0083-S02,dev,webdev_jobstreet,.NET Web Developer - Programmer,"You will be using reusable components, patterns and frameworks based on the present development.",,,,,4,B
+WEB-0272-S01,dev,webdev_jobstreet,PHP Developer,"Bachelor/ Professional Degree in Engineering : Computer/ Information/ Tech/ Science/ Math or relevant Strong in PH P MV C, Laravel, Code Igniter, Angular J S, React J S, HTML, CS S, OO P, SQL & RDBM S programming Skill Minimum experience 1 year in Work/ Project based on PH P Tech Platform Familiar with Git & Bitbucket Strong knowledge REST concept & Container High passion in software engineering Fast learner, good problem solving, teamwork and analytical skills",,,,,4,B
+WEB-0496-S01,test,webdev_jobstreet,IT Mobile Developer,"Minimum 1 year experience in the same field Understanding Flutter IOS & Android (Mandatory) Understanding PH, Python, .net (Optional)",,,,,4,B
+WEB-1584-T,dev,webdev_glints,Fullstack Developer,React.js React Native Node.js,,,,,4,B
+WEB-1597-T,test,webdev_glints,Application Developer,PostgreSQL GIT Node.js React.js GraphQL,,,,,4,B
+WEB-2137-T,dev,webdev_linkedin,TestJob_Devops Engineer,"Build Automation, CI, Cascading Style Sheets (CSS), Configuration Management, DevOps, Jira, Linux System Administration, Maven, Software Development, and System Configuration",,,,,4,B
+WEB-2205-T,test,webdev_linkedin,MS Engineer,"Active Listening, Customer Experience, Debugging, Information Technology, Information and Communications Technology (ICT), Level of Detail (LOD), Product Reviews, Quality Assurance, Root Cause, and Service-Level Agreements (SLA)",,,,,4,B
+GLI-243c885c-T,test,glints,Senior Business Analyst,"['Strong Communication Skills', 'Software Requirements', 'Business Analysis']",,,,,5,A
+JST-82338630-S17,dev,jobstreet,Data Analyst,"support for strategic recommendations assist the operations director and expansion manager in preparing reports and presentations for leadership, summarizing location research and store performance.",,,,,5,A
+JST-82352891-S07,dev,jobstreet,Data Analyst,"tanggu jawab: mengumpulkan, memproses, dan menganalisis data dari berbagai sumber, seperti database, survei, dan media sosial menyiapkan laporan dan presentasi data yang informatif dan mudah dipahami menemukan pola dan tren dalam data untuk membantu pengambilan keputusan berkolaborasi dengan tim lain, seperti business analyst, engineer, dan marketing menjaga kerahasiaan database perusahaan dengan aman mengembangkan dashboard dan melakukan visualisasi data sesuai kebutuhan perusahaan",,,,,5,A
+JST-82693621-S08,test,jobstreet,Cost Data Analyst,membantu dalam perencanaan dan penganggaran biaya tahunan perusahaan.,,,,,5,A
+MEN-S0101,dev,mendeley,,Pengelolaan versi dengan Git,,,,,5,A
+MEN-S0244,dev,mendeley,,Mengelola Windows Server,,,,,5,A
+MEN-S0246,test,mendeley,,Mengelola data backup data,,,,,5,A
+MEN-S0317,test,mendeley,,"Pengalaman menggunakan RESTful API, Firebase, SQLite",,,,,5,A
+MEN-S0388,dev,mendeley,,Menyusun dokumentasi teknis serta laporan terkait kegiatan IT.,,,,,5,A
+MEN-S0401,dev,mendeley,,Membuat Laporan hasil Survey Lokasi Instalasi,,,,,5,A
+MEN-S0518,test,mendeley,,Membimbing klien selama pelaksanaan uji coba API UAT/Produksi.,,,,,5,A
+MEN-S0603,dev,mendeley,,Memantau kinerja server secara real-time untuk memastikan uptime maksimal dan menghindari downtime.,,,,,5,A
+MEN-S0630,dev,mendeley,,"Merancang, mengembangkan, dan menerapkan aplikasi web, mobile, dan desktop yang memenuhi kebutuhan bisnis",,,,,5,A
+MEN-S0718,test,mendeley,,Mengoperasikan dan memonitor sistem database terintegrasi,,,,,5,A
+WEB-0521-S01,dev,webdev_jobstreet,Java Backend Developer,Develop Java web applications accurately based on technical specification design and on time schedule.,,,,,5,A
+WEB-0573-S03,dev,webdev_jobstreet,Software Engineer,Have at least one programming language skill Framework Flutter ( Dart)/ JavaScript/ Vue J S/ React J S/ React Native/ Java Spring Boot/ REST API/ C#/.,,,,,5,A
+WEB-0876-T,dev,webdev_techinasia,project manager,mysql javascript php html css java python business developer product management communication skills sale market project,,,,,5,A
+WEB-2478-T,dev,webdev_linkedin,Full Stack Engineer,"Business Requirements, Cascading Style Sheets (CSS), Computer Science, Debugging, HTML, JavaScript, Mobile Applications, Next.js, Responsive Web Design, and Software Development",,,,,5,A
+WEB-2512-T,test,webdev_linkedin,Fullstack Developer,"Attention to Detail, Back-End Web Development, Communication, Full-Stack Development, Software Design, and Software Development",,,,,5,A
+WEB-2576-T,test,webdev_linkedin,.NET Developer,".NET Core, Amazon Web Services (AWS), Apache Kafka, Databases, Design Patterns, Microsoft Azure, PostgreSQL, RabbitMQ, SQL, and Software Development",,,,,5,A

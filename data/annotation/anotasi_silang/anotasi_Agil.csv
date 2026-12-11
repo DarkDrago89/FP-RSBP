@@ -1,0 +1,41 @@
+entry_id,split,source,title,text,gold_technology,gold_skill,gold_role,catatan,blok,peran_anotasi
+GLI-06026aad-T,test,glints,Data Lead,"['Data Management', 'monitoring and evaluation', 'Data Reporting', 'Statistical Data Analysis']",,,,,1,A
+GLI-93771d6c-T,dev,glints,Staff Data Analyst Surabaya,"['Data Analytics', 'SQL', 'Microsoft Excel', 'Power BI', 'Statistical Data Analysis']",,,,,1,A
+MEN-S0012,test,mendeley,,Berkolaborasi erat dengan tim pengembang pemangku kepentingan untuk menerapkan kebutuhan bisnis teknis,,,,,1,A
+MEN-S0037,test,mendeley,,Mengoptimalkan aplikasi untuk maximum speed,,,,,1,A
+MEN-S0225,dev,mendeley,,Melakukan Pengecekan barang ketika diterima / sebelum di jual,,,,,1,A
+MEN-S0267,dev,mendeley,,Membuat report pekerjaan & dokumentasi,,,,,1,A
+MEN-S0277,dev,mendeley,,Menangani backup data secara berkala menjaga keamanan data,,,,,1,A
+MEN-S0302,test,mendeley,,Menyusun menyampaikan penawaran harga yang kompetitif,,,,,1,A
+MEN-S0409,dev,mendeley,,Mendokumentasi prosedur teknis dan menyiapkan laporan,,,,,1,A
+MEN-S0589,dev,mendeley,,Meguasai pengoperasian Microtic,,,,,1,A
+MEN-S0672,test,mendeley,,Melakukan analisa kata kunci dan mengembangkan strategi SEO on-page dan off-page,,,,,1,A
+MEN-S0724,dev,mendeley,,Membuat serta mengembangkan pipeline machine learning berbasis data untuk mendukung fitur berbasis AI.,,,,,1,A
+WEB-0051-S05,test,webdev_jobstreet,HRIS Front-end Programmer,Proficiency in Microsoft office products.,,,,,1,A
+WEB-0094-S04,dev,webdev_jobstreet,Front-end Developer,Provide technology consultancy as needed for project team members.,,,,,1,A
+WEB-0464-S01,dev,webdev_jobstreet,Java Developer,"Designing and developing high-volume, low-latency applications for mission-critical systems and delivering high-availability and performance Contributing in all phases of the development lifecycle Writing well designed, testable, efficient code Ensure designs are in compliance with specifications Support continuous improvement by investigating alternatives and technologies and presenting these for architectural review",,,,,1,A
+WEB-0911-T,dev,webdev_techinasia,database engineer database migration,mysql postgresql sql,,,,,1,A
+WEB-0916-T,test,webdev_techinasia,software engineer,java javascript sql,,,,,1,A
+WEB-1008-T,test,webdev_techinasia,director engineering,software engineering web application framework mobile developer agile team leadership cross functional management,,,,,1,A
+WEB-1950-T,dev,webdev_glints,Web Developer (Freelance),Web Analytics Website Management Web Development,,,,,1,A
+WEB-2414-T,dev,webdev_linkedin,Web Developer,"Cascading Style Sheets (CSS), Front-End Development, HTML, JavaScript, Model-View-Controller (MVC), Problem Solving, Responsive Web Design, Tailwind CSS, Web Design, and Web Development",,,,,1,A
+GLI-243c885c-T,test,glints,Senior Business Analyst,"['Strong Communication Skills', 'Software Requirements', 'Business Analysis']",,,,,5,B
+JST-82338630-S17,dev,jobstreet,Data Analyst,"support for strategic recommendations assist the operations director and expansion manager in preparing reports and presentations for leadership, summarizing location research and store performance.",,,,,5,B
+JST-82352891-S07,dev,jobstreet,Data Analyst,"tanggu jawab: mengumpulkan, memproses, dan menganalisis data dari berbagai sumber, seperti database, survei, dan media sosial menyiapkan laporan dan presentasi data yang informatif dan mudah dipahami menemukan pola dan tren dalam data untuk membantu pengambilan keputusan berkolaborasi dengan tim lain, seperti business analyst, engineer, dan marketing menjaga kerahasiaan database perusahaan dengan aman mengembangkan dashboard dan melakukan visualisasi data sesuai kebutuhan perusahaan",,,,,5,B
+JST-82693621-S08,test,jobstreet,Cost Data Analyst,membantu dalam perencanaan dan penganggaran biaya tahunan perusahaan.,,,,,5,B
+MEN-S0101,dev,mendeley,,Pengelolaan versi dengan Git,,,,,5,B
+MEN-S0244,dev,mendeley,,Mengelola Windows Server,,,,,5,B
+MEN-S0246,test,mendeley,,Mengelola data backup data,,,,,5,B
+MEN-S0317,test,mendeley,,"Pengalaman menggunakan RESTful API, Firebase, SQLite",,,,,5,B
+MEN-S0388,dev,mendeley,,Menyusun dokumentasi teknis serta laporan terkait kegiatan IT.,,,,,5,B
+MEN-S0401,dev,mendeley,,Membuat Laporan hasil Survey Lokasi Instalasi,,,,,5,B
+MEN-S0518,test,mendeley,,Membimbing klien selama pelaksanaan uji coba API UAT/Produksi.,,,,,5,B
+MEN-S0603,dev,mendeley,,Memantau kinerja server secara real-time untuk memastikan uptime maksimal dan menghindari downtime.,,,,,5,B
+MEN-S0630,dev,mendeley,,"Merancang, mengembangkan, dan menerapkan aplikasi web, mobile, dan desktop yang memenuhi kebutuhan bisnis",,,,,5,B
+MEN-S0718,test,mendeley,,Mengoperasikan dan memonitor sistem database terintegrasi,,,,,5,B
+WEB-0521-S01,dev,webdev_jobstreet,Java Backend Developer,Develop Java web applications accurately based on technical specification design and on time schedule.,,,,,5,B
+WEB-0573-S03,dev,webdev_jobstreet,Software Engineer,Have at least one programming language skill Framework Flutter ( Dart)/ JavaScript/ Vue J S/ React J S/ React Native/ Java Spring Boot/ REST API/ C#/.,,,,,5,B
+WEB-0876-T,dev,webdev_techinasia,project manager,mysql javascript php html css java python business developer product management communication skills sale market project,,,,,5,B
+WEB-2478-T,dev,webdev_linkedin,Full Stack Engineer,"Business Requirements, Cascading Style Sheets (CSS), Computer Science, Debugging, HTML, JavaScript, Mobile Applications, Next.js, Responsive Web Design, and Software Development",,,,,5,B
+WEB-2512-T,test,webdev_linkedin,Fullstack Developer,"Attention to Detail, Back-End Web Development, Communication, Full-Stack Development, Software Design, and Software Development",,,,,5,B
+WEB-2576-T,test,webdev_linkedin,.NET Developer,".NET Core, Amazon Web Services (AWS), Apache Kafka, Databases, Design Patterns, Microsoft Azure, PostgreSQL, RabbitMQ, SQL, and Software Development",,,,,5,B

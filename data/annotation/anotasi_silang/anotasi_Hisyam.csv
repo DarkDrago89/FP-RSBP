@@ -1,0 +1,41 @@
+entry_id,split,source,title,text,gold_technology,gold_skill,gold_role,catatan,blok,peran_anotasi
+GLI-31e88df2-T,test,glints,Data Operations Engineer (L1–L2),"['Python', 'Linux System Administration', 'Power BI', 'SQL', 'Ab Initio']",,,,,3,B
+JST-83455666-S01,dev,jobstreet,Junior Instruktur Data Analisis,"kualifikasi: - s1 jurusan teknik informatika/ sistem informasi/ teknik komputer/ jurusan lain yang relevan dengan it- mampu melakukan analisa data- menguasai structure query language rdbms- memiliki pengetahuan mengenai visualisasi dan analisa data dengan menggunakan bahasa pemrograman seperti python atau r atau bahasa pemrograman lain dalam visualisasi dan analisa data- familiar dengan tools visualisasi dan analisa data seperti tableu, power bi, dll- nilai plus jika memiliki pengetahuan dan mampu melakukan analisa big data- fast learner, memiliki motivasi tinggi untuk belajar dan mengajar - pria/wanita- berpengalaman- s1- 20 - 35 tahun- kandidat wajib upload foto- provinsi sesuai penempatan kerja (jawa barat)",,,,,3,B
+MEN-S0050,dev,mendeley,,Memastikan seluruh komponen sesuai dengan kebutuhan desain untuk streaming,,,,,3,B
+MEN-S0156,dev,mendeley,,Berkolaborasi secara aktif dengan tim front,,,,,3,B
+MEN-S0199,test,mendeley,,Menyusun dokumentasi teknis,,,,,3,B
+MEN-S0201,test,mendeley,,Membuat risk appetite,,,,,3,B
+MEN-S0301,dev,mendeley,,Melakukan kunjungan harian ke pelanggan calon pelanggan,,,,,3,B
+MEN-S0330,dev,mendeley,,Paham SOAP,,,,,3,B
+MEN-S0334,dev,mendeley,,Melakukan Perbaikan Pada Perangkat Komputer,,,,,3,B
+MEN-S0429,test,mendeley,,Melakukan analisis awal terhadap insiden dan eskalasi ke tim DevOps bila perlu.,,,,,3,B
+MEN-S0680,test,mendeley,,Melakukan pengujian sebelum dan sesudah pembaruan sistem,,,,,3,B
+MEN-S0759,dev,mendeley,,Melakukan Database Management System,,,,,3,B
+WEB-0416-S05,dev,webdev_jobstreet,IT Programmer,"Build and develop applications using computer languages such as XTM L, JAV A, ABA P, Visual Basic and C++.",,,,,3,B
+WEB-0477-S01,dev,webdev_jobstreet,IT - Full Stack Developer (Cikarang),"Help design and develop websites/software Test and debug websites/software so that they remain optimal Write code neatly for the front end and back end of the website/software Design user interactions on the web application itself Create servers and databases for the back end of the website/software Ensure cross-platform compatibility and optimization Test and maintain responsive application designs Work with graphic designers to design new features Develop API and RESTful services Follow technological advances to optimize their website/software Communicate the effectiveness of emerging technologies to decision makers Consider security, maintenance, scalability, and others when developing websites/software",,,,,3,B
+WEB-1280-T,test,webdev_glints,Front End Developer,CI/CD React.js SDLC,,,,,3,B
+WEB-1505-T,dev,webdev_glints,Java Developer,Java REST API Spring Framework HTML5 IT Management MySQL Communication JavaScript,,,,,3,B
+WEB-2003-T,dev,webdev_glints,Fullstack Web Developer,Problem Solving Analytical Code Review Mongo DB Redis React.js PostgreSQL Teamwork CI/CD GIT Laravel Node.js Jenkins Docker Rabbit MQ Communication Tailwind CSS REST API MySQL PHP JavaScript,,,,,3,B
+WEB-2209-T,test,webdev_linkedin,IT Solution Engineer - Sales Systems,"Application Configuration, Business Engagement, Communication, Group Communication, Logics, Problem Solving, Project Delivery, SAP Products, Spoken English, and Statutory Accounting Principles (SAP)",,,,,3,B
+WEB-2227-T,dev,webdev_linkedin,Software Engineer - Customer Platform,"Apache Kafka, Clojure, Data Modeling, Databases, Object-Oriented Programming (OOP), Programming, RabbitMQ, Redis, Relational Databases, and SQL",,,,,3,B
+WEB-2620-T,test,webdev_linkedin,Software Engineer,"C++, Git, Graphic Design, Laravel, Machine Learning, Object-Oriented Programming (OOP), Programming, Python (Programming Language), Qt, and Software Development",,,,,3,B
+GLI-3f2b0a4f-T,test,glints,Data Scientist,"['Machine Learning', 'Python', 'Big Data Analysis', 'Teamwork', 'data scientist', 'Power BI', 'Hadoop', 'Tableau', 'SQL']",,,,,4,A
+GLI-4d1adfb6-T,dev,glints,Data Analis,"['Data Analytics', 'Accounting', 'Microsoft Excel']",,,,,4,A
+JST-83433731-S06,dev,jobstreet,AI Engineer Staff,pengalaman 1-2 tahun di bidang pengembangan ai.,,,,,4,A
+MEN-S0100,test,mendeley,,Berkontribusi dalam proses CI/CD,,,,,4,A
+MEN-S0102,dev,mendeley,,Deployment menggunakan Docker AWS Ecosystem,,,,,4,A
+MEN-S0270,test,mendeley,,Memastikan perangkat IPOS di toko berfungsi dengan baik,,,,,4,A
+MEN-S0315,dev,mendeley,,Dapat melakukan proses continuous integration dan version control (Git).,,,,,4,A
+MEN-S0396,test,mendeley,,Kelola Dukungan Pengguna dan Pemecahan Masalah,,,,,4,A
+MEN-S0525,dev,mendeley,,"Mengelola dan memantau jaringan komputer agar tetap stabil, aman, dan efisien.",,,,,4,A
+MEN-S0619,dev,mendeley,,Bertanggungjawab untuk support kebutuhan IT Hardware dan Software semua divisi,,,,,4,A
+MEN-S0660,test,mendeley,,Instalasi kabel network dan listrik,,,,,4,A
+MEN-S0662,dev,mendeley,,Memperoleh Dasar Metode Agile Development,,,,,4,A
+MEN-S0696,dev,mendeley,,Mengembangkan aplikasi ERP dengan framework Odoo CE,,,,,4,A
+WEB-0083-S02,dev,webdev_jobstreet,.NET Web Developer - Programmer,"You will be using reusable components, patterns and frameworks based on the present development.",,,,,4,A
+WEB-0272-S01,dev,webdev_jobstreet,PHP Developer,"Bachelor/ Professional Degree in Engineering : Computer/ Information/ Tech/ Science/ Math or relevant Strong in PH P MV C, Laravel, Code Igniter, Angular J S, React J S, HTML, CS S, OO P, SQL & RDBM S programming Skill Minimum experience 1 year in Work/ Project based on PH P Tech Platform Familiar with Git & Bitbucket Strong knowledge REST concept & Container High passion in software engineering Fast learner, good problem solving, teamwork and analytical skills",,,,,4,A
+WEB-0496-S01,test,webdev_jobstreet,IT Mobile Developer,"Minimum 1 year experience in the same field Understanding Flutter IOS & Android (Mandatory) Understanding PH, Python, .net (Optional)",,,,,4,A
+WEB-1584-T,dev,webdev_glints,Fullstack Developer,React.js React Native Node.js,,,,,4,A
+WEB-1597-T,test,webdev_glints,Application Developer,PostgreSQL GIT Node.js React.js GraphQL,,,,,4,A
+WEB-2137-T,dev,webdev_linkedin,TestJob_Devops Engineer,"Build Automation, CI, Cascading Style Sheets (CSS), Configuration Management, DevOps, Jira, Linux System Administration, Maven, Software Development, and System Configuration",,,,,4,A
+WEB-2205-T,test,webdev_linkedin,MS Engineer,"Active Listening, Customer Experience, Debugging, Information Technology, Information and Communications Technology (ICT), Level of Detail (LOD), Product Reviews, Quality Assurance, Root Cause, and Service-Level Agreements (SLA)",,,,,4,A

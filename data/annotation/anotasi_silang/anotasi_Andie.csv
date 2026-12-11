@@ -1,0 +1,41 @@
+entry_id,split,source,title,text,gold_technology,gold_skill,gold_role,catatan,blok,peran_anotasi
+GLI-06026aad-T,test,glints,Data Lead,"['Data Management', 'monitoring and evaluation', 'Data Reporting', 'Statistical Data Analysis']",,,,,1,B
+GLI-93771d6c-T,dev,glints,Staff Data Analyst Surabaya,"['Data Analytics', 'SQL', 'Microsoft Excel', 'Power BI', 'Statistical Data Analysis']",,,,,1,B
+MEN-S0012,test,mendeley,,Berkolaborasi erat dengan tim pengembang pemangku kepentingan untuk menerapkan kebutuhan bisnis teknis,,,,,1,B
+MEN-S0037,test,mendeley,,Mengoptimalkan aplikasi untuk maximum speed,,,,,1,B
+MEN-S0225,dev,mendeley,,Melakukan Pengecekan barang ketika diterima / sebelum di jual,,,,,1,B
+MEN-S0267,dev,mendeley,,Membuat report pekerjaan & dokumentasi,,,,,1,B
+MEN-S0277,dev,mendeley,,Menangani backup data secara berkala menjaga keamanan data,,,,,1,B
+MEN-S0302,test,mendeley,,Menyusun menyampaikan penawaran harga yang kompetitif,,,,,1,B
+MEN-S0409,dev,mendeley,,Mendokumentasi prosedur teknis dan menyiapkan laporan,,,,,1,B
+MEN-S0589,dev,mendeley,,Meguasai pengoperasian Microtic,,,,,1,B
+MEN-S0672,test,mendeley,,Melakukan analisa kata kunci dan mengembangkan strategi SEO on-page dan off-page,,,,,1,B
+MEN-S0724,dev,mendeley,,Membuat serta mengembangkan pipeline machine learning berbasis data untuk mendukung fitur berbasis AI.,,,,,1,B
+WEB-0051-S05,test,webdev_jobstreet,HRIS Front-end Programmer,Proficiency in Microsoft office products.,,,,,1,B
+WEB-0094-S04,dev,webdev_jobstreet,Front-end Developer,Provide technology consultancy as needed for project team members.,,,,,1,B
+WEB-0464-S01,dev,webdev_jobstreet,Java Developer,"Designing and developing high-volume, low-latency applications for mission-critical systems and delivering high-availability and performance Contributing in all phases of the development lifecycle Writing well designed, testable, efficient code Ensure designs are in compliance with specifications Support continuous improvement by investigating alternatives and technologies and presenting these for architectural review",,,,,1,B
+WEB-0911-T,dev,webdev_techinasia,database engineer database migration,mysql postgresql sql,,,,,1,B
+WEB-0916-T,test,webdev_techinasia,software engineer,java javascript sql,,,,,1,B
+WEB-1008-T,test,webdev_techinasia,director engineering,software engineering web application framework mobile developer agile team leadership cross functional management,,,,,1,B
+WEB-1950-T,dev,webdev_glints,Web Developer (Freelance),Web Analytics Website Management Web Development,,,,,1,B
+WEB-2414-T,dev,webdev_linkedin,Web Developer,"Cascading Style Sheets (CSS), Front-End Development, HTML, JavaScript, Model-View-Controller (MVC), Problem Solving, Responsive Web Design, Tailwind CSS, Web Design, and Web Development",,,,,1,B
+GLI-331517db-T,dev,glints,Junior Data Engineer,"['Python', 'SQL', '.NET']",,,,,2,A
+JST-81292043-S13,test,jobstreet,AI Engineer,having experience in on-device model conversion.,,,,,2,A
+JST-82238890-S07,dev,jobstreet,Data Engineer/Senior Engineer,"develop, delivery and maintain data jobs using various technologies deep dive into data jobs with performance issue, figure out the root cause, and optimize them accordingly collaborate with data analysts and external users, understand and normalize their use cases on each data service, build and maintain development frameworks accordingly collaborate with data platform engineers, build and maintain data engine of platform features manage data, scripts and documentation in accordance with compliance rules",,,,,2,A
+JST-82590242-S01,test,jobstreet,Data Analyst - Semarang,"pendidikan s1 akuntansi dengan ipk minimal 3,5 berpengalaman 2 tahun di bidang data analystmampu berpikir cepat dan tepat;memiliki ketrampilan ms.office utamanya ms excelltanggap terhadap teknologimemiliki logika pemahaman kerja yang tinggi;memiliki loyalitas terhadap pekerjaan;mampu berkoordinasi dengan baik kepada managemen dan rekan kerja;domisili kota semarang - pria/wanita- berpengalaman- s1 - 18 - 29 tahun- kandidat wajib upload foto- kota sesuai penempatan kerja (kota semarang)",,,,,2,A
+MEN-S0068,dev,mendeley,,Melakukan kolaborasi dengan backend developer,,,,,2,A
+MEN-S0085,test,mendeley,,Memahami proses authentication,,,,,2,A
+MEN-S0154,test,mendeley,,Mengoptimalkan aplikasi untuk kecepatan,,,,,2,A
+MEN-S0168,dev,mendeley,,Menulis SQL query yang efisien dan berkontribusi pada database design,,,,,2,A
+MEN-S0355,dev,mendeley,,Membuat konsep visual hingga menjadi produk digital yang fungsional,,,,,2,A
+MEN-S0661,dev,mendeley,,Menempuh Pendidikan TI minimal Diploma,,,,,2,A
+MEN-S0675,test,mendeley,,"Melakukan backup, update plugin, dan patch keamanan",,,,,2,A
+MEN-S0688,dev,mendeley,,Pengalaman dalam penggunaan Git dan SourceTree untuk manajemen kode.,,,,,2,A
+MEN-S0711,test,mendeley,,Melakukan perubahan program sesuai perkembangan dan kebutuhan Perusahaan,,,,,2,A
+MEN-S0732,dev,mendeley,,Memiliki pengetahuan yang baik tentang metodologi Analisis dan Desain Sistem.,,,,,2,A
+WEB-0129-S09,dev,webdev_jobstreet,Frontend Developer (Vue.js),Experience with Progressive Web App development.,,,,,2,A
+WEB-0355-S01,dev,webdev_jobstreet,Creative Multimedia Design,"Create Designs/Design Concepts (Catalogs, Compros, Promotional Photos & Videos, etc.) Product Photos Every time there is a New Product",,,,,2,A
+WEB-0567-S02,dev,webdev_jobstreet,.Net Programmer,NE T MV C -based application Coordinate with system analysts and business analysts in coding and programming Assist IDI C in carrying out socialization and training to users if needed Assist in preparing documentation and administration both related to functional design to user manual documentation.,,,,,2,A
+WEB-1442-T,test,webdev_glints,Odoo Developer,Analytical ERP Software Odoo,,,,,2,A
+WEB-1591-T,dev,webdev_glints,Frontend Developer,React.js Nextjs TypeScript,,,,,2,A
+WEB-1694-T,test,webdev_glints,Node.js Developer,Node.js Express.js NestJS,,,,,2,A
