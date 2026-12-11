@@ -1,0 +1,33 @@
+test_id,rule,role,technology,expect,value,rationale
+T01,domain_inheritance,,Laravel,contains,Backend Framework,Contoh proposal: Laravel ISA Backend Framework
+T02,domain_inheritance,,Laravel,contains,Backend,Transitif: Backend Framework ISA Backend
+T03,domain_inheritance,,Laravel,contains,Software Development,Transitif sampai domain akar
+T04,domain_inheritance,,Laravel,not_contains,Frontend,Laravel bukan teknologi frontend
+T05,domain_inheritance,,React,contains,Frontend,React ISA Frontend Framework ISA Frontend
+T06,domain_inheritance,,React,not_contains,Backend,React tidak boleh mewarisi Backend
+T07,domain_inheritance,,PostgreSQL,contains,Database,PostgreSQL ISA Relational Database ISA Database
+T08,domain_inheritance,,Kotlin,contains,Mobile Development,Kotlin memiliki dua induk: Programming Language dan Mobile Development
+T09,domain_inheritance,,COBOL-Tidak-Ada,empty,,Teknologi di luar basis pengetahuan tidak menghasilkan kesimpulan
+T10,implicit_technology,Backend Developer,,contains,Laravel,Backend Developer REQUIRES_DOMAIN Backend
+T11,implicit_technology,Backend Developer,,contains,PostgreSQL,Backend Developer REQUIRES_DOMAIN Database
+T12,implicit_technology,Backend Developer,,not_contains,Figma,Figma ada di UI/UX Design bukan domain peran
+T13,implicit_technology,Backend Developer,,not_contains,Flutter,Flutter ada di Mobile Development
+T14,implicit_technology,Data Analyst,,contains,Tableau,Data Analyst REQUIRES_DOMAIN Data Analytics
+T15,implicit_technology,Data Analyst,,not_contains,Laravel,Laravel tidak berada di domain Data Analyst
+T16,implicit_technology,UI/UX Designer,,contains,Figma,UI/UX Designer REQUIRES_DOMAIN UI/UX Design
+T17,implicit_technology,UI/UX Designer,,not_contains,Docker,Docker ada di DevOps
+T18,implicit_technology,Mobile Developer,,contains,Kotlin,Kotlin ISA Mobile Development langsung
+T19,implicit_technology,DevOps Engineer,,contains,Docker,Docker ISA Container & Orchestration ISA DevOps
+T20,implicit_technology,DevOps Engineer,,contains,AWS,DevOps Engineer REQUIRES_DOMAIN Cloud Computing
+T21,implicit_technology,Peran Tidak Ada,,empty,,Peran di luar basis pengetahuan tidak menghasilkan kandidat
+T22,core_skill,Data Analyst,,contains,Analisis Data,Analisis data adalah kompetensi inti Data Analyst
+T23,core_skill,Data Analyst,,not_contains,Perancangan UI/UX,Desain UI/UX bukan inti Data Analyst
+T24,core_skill,Frontend Developer,,contains,Pengembangan Frontend,Pengembangan frontend inti Frontend Developer
+T25,core_skill,QA Engineer,,contains,Pengujian Perangkat Lunak,Pengujian inti QA Engineer
+T26,core_skill,Business Analyst,,contains,Analisis Kebutuhan,Analisis kebutuhan inti Business Analyst
+T27,core_skill,Data Engineer,,contains,ETL & Pipeline Data,Pipeline data inti Data Engineer
+T28,core_skill,Peran Tidak Ada,,empty,,Peran tanpa data tidak memiliki skill inti
+T29,complementary,Data Analyst,,nonempty,,Peran dengan data memiliki rekomendasi pelengkap
+T30,complementary,Data Analyst,,not_contains,Analisis Data,Skill yang sudah inti tidak direkomendasikan sebagai pelengkap
+T31,complementary_technology,,Python,nonempty,,Python memiliki teknologi yang muncul bersama
+T32,complementary_technology,,Python,not_contains,Python,Tidak ada self-loop pada CO_OCCURS_WITH
