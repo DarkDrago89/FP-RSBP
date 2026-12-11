@@ -133,3 +133,27 @@ untuk Louvain; bandingkan data penuh dengan pengecualian flag kualitas yang dipi
 dan laporkan perubahan. Baris `short` tidak dibuang otomatis.
 
 Prioritas implementasi dan batas setup ada di [desain awal](../plans/2026-11-29-initial-design.md).
+
+## Perubahan cakupan 7 Desember 2026
+
+Atas permintaan pengguna, korpus portal ditambahkan ke pipeline sebagai **korpus tambahan**.
+Tiga berkas baru disalin tanpa diubah ke `resource/` (SHA-256 tercatat di
+`reports/preprocess/summary.json`): `glints_job_data_with_company2.csv` (216 baris),
+`glints_job_data_with_company3.csv` (37 baris, peran Business Analyst) dan
+`job_list_with_description2.csv` (205 baris). Tiga berkas lama yang identik byte demi byte
+dengan unduhan pengguna (`glints_job_data_with_company.csv`, `job_list_with_description.csv`,
+`Dataset_Web Developer.xlsx`) kini juga masuk korpus.
+
+| Keputusan | Isi |
+| --- | --- |
+| Unit | Kalimat untuk deskripsi (Jobstreet, workbook-Jobstreet) dan daftar tag untuk Glints/LinkedIn/Techinasia |
+| Deduplikasi | URL tanpa query/fragment (Glints 104, Jobstreet 69), baris identik workbook (321), deskripsi identik ≥ 200 karakter (56) |
+| Cakupan | 494 lowongan berjudul non-IT dikeluarkan (graphic/fashion/interior designer, digital marketing, data entry, admin); judul berkata kunci IT tetap masuk |
+| Hasil | 9.740 entri dalam cakupan: 776 primer + 8.964 tambahan |
+| Artefak scraping | Workbook-Jobstreet memecah huruf terakhir token (`PH P`, `CS S`, `SAS S`, `React J S`); dipetakan sebagai alias eksplisit |
+| Pelaporan | Analisis jaringan dilaporkan untuk gabungan, primer saja, dan gabungan tanpa baris berflag |
+
+Konsekuensi: batasan proposal 1.5.1 tidak lagi terpenuhi untuk hasil gabungan, sehingga proposal
+atau laporan perlu menyebut perubahan ini. Lisensi dan izin penggunaan data portal belum
+terverifikasi; korpus portal didominasi lowongan data dan web, sehingga peringkat gabungan
+mencerminkan komposisi tersebut, bukan pasar kerja IT Indonesia secara representatif.

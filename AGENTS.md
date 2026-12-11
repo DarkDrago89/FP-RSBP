@@ -7,8 +7,11 @@
   perubahan kecil dalam desain ini tidak memerlukan pemilihan stack ulang.
 - Baca `docs/analysis/dataset-review.md` dan `docs/plans/2026-11-29-initial-design.md`
   sebelum mengubah metode penelitian. Jangan menambahkan UI, scraper atau deep learning.
-- Data primer hanya `resource/mendeley/zzy8v7ggkz-v3/job_sentences.csv`.
-  Raw dan dokumen pengguna tidak boleh ditimpa. Dataset lain tetap terpisah.
+- Data primer: `resource/mendeley/zzy8v7ggkz-v3/job_sentences.csv`. Sejak 7 Desember 2026
+  pengguna menambahkan korpus portal (Glints 1–3, Jobstreet 1–2, workbook Web Developer) sebagai
+  korpus tambahan; selalu laporkan juga hasil "primer saja". Raw dan dokumen pengguna tidak boleh ditimpa.
+- Pembagian tugas lima anggota dan jadwal dua minggu ada di `docs/pembagian-tugas.md`.
+  Split evaluasi `data/annotation/split.csv` sudah beku; jangan dibuat ulang.
 - Gunakan `.venv\Scripts\python.exe`; jalankan tes dengan
   `.venv\Scripts\python.exe -m unittest discover -s tests -v`.
 - Jangan menganggap file `.env` sebagai bahan dokumentasi; jangan mencetak kredensial.

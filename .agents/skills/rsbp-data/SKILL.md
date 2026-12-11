@@ -21,6 +21,9 @@ dan snapshot profil `docs/analysis/resource-profile.json` untuk konteks sumber.
   File tersebut tumpang tindih dengan CSV utama dan tidak boleh ditambahkan sebagai sampel baru.
 - Pertahankan code-mixing dan tanda baca teknologi. Casefold/HTML cleanup dibuat sebagai
   representasi turunan dengan pemetaan ke teks asli agar span evidence tetap benar.
-- Dataset Glints/Jobstreet dan workbook Web Developer tidak masuk eksperimen primer.
-  Jika pengguna mengubah cakupan, dokumentasikan provenance, lisensi, unit dan deduplikasinya.
+- Sejak 7 Des 2026 Glints 1–3, Jobstreet 1–2 dan workbook Web Developer masuk sebagai korpus
+  tambahan (`corpus=tambahan`) melalui `rsbp preprocess`; Mendeley tetap `corpus=primer`.
+  Unit: kalimat (deskripsi) atau daftar tag (Glints/LinkedIn/Techinasia). Deduplikasi: URL
+  ternormalisasi, baris identik, deskripsi identik >= 200 karakter. Judul non-IT dikeluarkan
+  dengan aturan yang tercatat di `postings.csv`. Lisensi data portal belum terverifikasi.
 - Perubahan parser/normalisasi harus punya tes contoh rusak dan contoh teknologi bertanda baca.
