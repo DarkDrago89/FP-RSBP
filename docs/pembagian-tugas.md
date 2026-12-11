@@ -19,7 +19,7 @@ Diperbarui 11 Desember 2026 (tenggat akhir Senin 14 Desember) menindaklanjuti ma
 | Knowledge representation | Memetakan dan mengodekan pengetahuan ke basis pengetahuan: kamus, taksonomi, peran, aturan | `domain/skill/technology/jobrole.csv`, taksonomi `ISA`, aturan Cypher dan aturan peran |
 | Knowledge validation | Memeriksa pengetahuan dengan kasus uji hingga kualitasnya memadai | Kueri uji inferensi (positif + negatif), anotasi silang dan skor P/R/F1, `check-taxonomy`, cek keutuhan graf |
 | Inferencing | Menjalankan aturan agar sistem menghasilkan kesimpulan atau saran | Lima aturan di Neo4j: pewarisan domain, teknologi implisit, skill inti, skill pelengkap, penetapan peran |
-| Explanation & justification | Menunjukkan bagaimana kesimpulan dicapai dari basis pengetahuan | `rsbp explain`: jalur `ISA*`, status eksplisit/kandidat, frekuensi dan proporsi terhadap ambang, pemicu pelengkap, metode penetapan peran, dan kalimat lowongan asli bertanda `[[...]]`; gambar Neo4j |
+| Explanation & justification | Menunjukkan bagaimana kesimpulan dicapai dari basis pengetahuan | `rsbp explain`: jalur `ISA*`, status eksplisit/kandidat, frekuensi dan proporsi terhadap ambang, pemicu pelengkap, metode penetapan peran, dan kalimat lowongan asli bertanda `[[...]]`; `cypher/50-penjelasan.cypher` untuk gambar Neo4j |
 
 ## Irisan per anggota
 

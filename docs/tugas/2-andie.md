@@ -40,7 +40,7 @@ Kamu punya andil di **setiap tahap**. Centang setiap butir saat selesai.
 | Selesai | Tugas | Tenggat |
 | :---: | --- | --- |
 | ☐ | Untuk setiap peran irisanmu, jalankan `rsbp explain --role "<peran>" --teks` (ringkasan) dan `rsbp explain --role "<peran>" --entity <nama> --teks` untuk minimal 3 kesimpulan berbeda aturan, termasuk satu kesimpulan negatif (mengapa *bukan*). Periksa apakah jalur penalaran dan **kalimat lowongan asli** sebagai justifikasi masuk akal, lalu catat yang janggal. | Min 13 Des 21.00 |
-| ☐ | Gambar Neo4j yang memperlihatkan jalur kesimpulan untuk peran irisanmu (mis. kueri S2/S3 di `cypher/40-visualisasi.cypher` dengan nama peranmu), beserta tafsir posisi entitas irisanmu di centrality dan komunitas. | Min 13 Des 21.00 |
+| ☐ | Gambar Neo4j Browser yang memperlihatkan jalur kesimpulan untuk peran irisanmu memakai kueri `graf_penjelasan_teknologi`/`_skill`/`_pelengkap` di `cypher/50-penjelasan.cypher` (tabel pendampingnya: `jelaskan_*`), beserta tafsir posisi entitas irisanmu di centrality dan komunitas. | Min 13 Des 21.00 |
 
 ## Laporan
 

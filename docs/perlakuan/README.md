@@ -30,6 +30,7 @@ Perlakuan berikutnya ditambahkan dengan nomor lanjutan: `NN-YYYY-MM-DD-judul.md`
 | 22 | 11 Des | [Commit per fitur dan lima aktivitas rekayasa pengetahuan](22-2026-12-11-commit-dan-lima-aktivitas.md) | Commit selesai, belum push; pemetaan di-commit di perlakuan 23 |
 | 23 | 11 Des | [Perintah `rsbp explain` (explanation & justification)](23-2026-12-11-rsbp-explain.md) | Selesai |
 | 24 | 11 Des | [Word contoh explain dan uji di Neo4j](24-2026-12-11-word-contoh-explain-dan-neo4j.md) | Selesai |
+| 25 | 11 Des | [Kueri penjelasan Neo4j Browser](25-2026-12-11-kueri-penjelasan-neo4j.md) | Selesai |
 
 Dokumen pendukung di luar folder ini: `docs/review/tinjauan-minggu-1.md` (keputusan Minggu 1),
 `docs/evaluasi/runbook-minggu-2.md` (langkah Minggu 2). Dua dokumen Word ada di folder
