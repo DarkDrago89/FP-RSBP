@@ -1,0 +1,56 @@
+name,parent,level,description
+Software Development,,1,Rekayasa dan pengembangan perangkat lunak
+Data & AI,,1,Pengelolaan analisis rekayasa data dan kecerdasan buatan
+Infrastructure & Operations,,1,Infrastruktur operasi cloud jaringan dan keamanan
+Design,,1,Perancangan antarmuka dan pengalaman pengguna
+Business & Management,,1,Analisis bisnis manajemen proyek dan sistem enterprise
+Professional Skills,,1,Kompetensi umum non-teknis
+Backend,Software Development,2,Logika server API dan integrasi sistem
+Frontend,Software Development,2,Antarmuka web sisi klien
+Mobile Development,Software Development,2,Aplikasi Android iOS dan lintas platform
+Programming Language,Software Development,2,Bahasa pemrograman umum
+Quality Assurance,Software Development,2,Pengujian dan penjaminan mutu perangkat lunak
+Database,Data & AI,2,Penyimpanan dan pengelolaan basis data
+Data Analytics,Data & AI,2,Analisis pelaporan dan visualisasi data
+Data Engineering,Data & AI,2,Pipeline data gudang data dan big data
+Machine Learning & AI,Data & AI,2,Pembelajaran mesin dan kecerdasan buatan
+DevOps,Infrastructure & Operations,2,Otomasi build deploy kontainer dan monitoring
+Cloud Computing,Infrastructure & Operations,2,Platform dan layanan komputasi awan
+Networking & System Administration,Infrastructure & Operations,2,Jaringan sistem operasi dan server
+Cybersecurity,Infrastructure & Operations,2,Keamanan informasi dan aplikasi
+IT Support,Infrastructure & Operations,2,Dukungan teknis dan helpdesk
+UI/UX Design,Design,2,Desain antarmuka riset pengguna dan prototipe
+Project Management,Business & Management,2,Perencanaan dan metodologi proyek
+Business Analysis,Business & Management,2,Analisis kebutuhan dan proses bisnis
+Enterprise Systems,Business & Management,2,ERP CRM dan sistem bisnis terpadu
+Backend Framework,Backend,3,Framework aplikasi sisi server
+Backend Runtime,Backend,3,Runtime eksekusi aplikasi server
+API & Integration,Backend,3,Gaya arsitektur dan protokol API
+Message Broker,Backend,3,Antrian pesan dan event streaming
+CMS,Backend,3,Content management system berbasis server
+Frontend Framework,Frontend,3,Framework dan library antarmuka web
+Web Markup & Styling,Frontend,3,Bahasa markup dan styling web
+Mobile Framework,Mobile Development,3,Framework aplikasi mobile
+Mobile Platform,Mobile Development,3,Sistem operasi perangkat mobile
+Query Language,Database,3,Bahasa kueri basis data
+Relational Database,Database,3,DBMS relasional
+NoSQL Database,Database,3,Basis data non-relasional dan pencarian
+BI & Visualization Tool,Data Analytics,3,Perangkat business intelligence dan visualisasi
+Spreadsheet Tool,Data Analytics,3,Lembar kerja untuk olah data
+Big Data & Pipeline Tool,Data Engineering,3,Pemrosesan terdistribusi orkestrasi dan data warehouse
+ML Library,Machine Learning & AI,3,Library pembelajaran mesin dan sains data
+Container & Orchestration,DevOps,3,Kontainer dan orkestrasi
+CI/CD Tool,DevOps,3,Otomasi integrasi dan deployment
+Version Control,DevOps,3,Manajemen versi kode
+Infrastructure as Code,DevOps,3,Provisioning infrastruktur berbasis kode
+Monitoring Tool,DevOps,3,Observabilitas log dan metrik
+Cloud Platform,Cloud Computing,3,Penyedia layanan cloud
+Operating System,Networking & System Administration,3,Sistem operasi server dan desktop
+Web Server,Networking & System Administration,3,Server web dan reverse proxy
+Network Technology,Networking & System Administration,3,Perangkat dan protokol jaringan
+Security Tool,Cybersecurity,3,Perangkat pengujian dan pengamanan
+Testing Tool,Quality Assurance,3,Perangkat pengujian otomatis dan API
+Design Tool,UI/UX Design,3,Perangkat desain antarmuka
+Project Management Tool,Project Management,3,Perangkat kolaborasi dan pelacakan pekerjaan
+ERP & CRM Platform,Enterprise Systems,3,Platform ERP dan CRM
+Office Tool,Professional Skills,2,Perangkat perkantoran
