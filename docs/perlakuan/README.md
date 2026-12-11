@@ -1,0 +1,45 @@
+# Log perlakuan — Agil (FP-RSBP)
+
+Satu berkas untuk setiap perlakuan terhadap kode, data, paket, atau database. Setiap berkas
+berisi tujuan, yang dilakukan, berkas yang berubah, hasil verifikasi, dan cara mengembalikan.
+Perlakuan berikutnya ditambahkan dengan nomor lanjutan: `NN-YYYY-MM-DD-judul.md`.
+
+| No | Tanggal | Perlakuan | Status |
+| ---: | --- | --- | --- |
+| 01 | 7 Des | [Aturan cakupan dua lapis](01-2026-12-07-aturan-cakupan-dua-lapis.md) | Selesai |
+| 02 | 7 Des | [Perluasan kamus Technology](02-2026-12-07-perluasan-kamus-technology.md) | Selesai |
+| 03 | 7 Des | [Alat validasi dan adjudikasi anotasi](03-2026-12-07-alat-validasi-adjudikasi.md) | Selesai; `resolve_conflict` masih TODO(human) |
+| 04 | 7 Des | [Paket anotasi dan serah-terima](04-2026-12-07-paket-anotasi-serah-terima.md) | Paket siap; pengiriman oleh Agil |
+| 05 | 7 Des | [Koreksi angka duplikat 573 → 550](05-2026-12-07-koreksi-angka-duplikat.md) | Selesai |
+| 06 | 7 Des | [Pasang ulang venv](06-2026-12-07-pasang-ulang-venv.md) | Selesai |
+| 07 | 11 Des | [git pull repo FP-RSBP](07-2026-12-11-git-pull.md) | Sudah terbaru |
+| 08 | 11 Des | [Cek status anotasi](08-2026-12-11-cek-status-anotasi.md) | Menunggu anotasi (Min 13 Des) |
+| 09 | 11 Des | [Skor per korpus, bootstrap, tabel bab](09-2026-12-11-skor-per-korpus-bootstrap.md) | Selesai |
+| 10 | 11 Des | [Skrip alur Minggu 2](10-2026-12-11-skrip-minggu2.md) | Selesai, diuji di salinan |
+| 11 | 11 Des | [Impor graf kamus Agil ke Neo4j](11-2026-12-11-impor-neo4j-kamus-agil.md) | Digantikan oleh 15 |
+| 12 | 11 Des | [Koreksi draf bab dan runbook](12-2026-12-11-koreksi-bab-dan-runbook.md) | Selesai |
+| 13 | 11 Des | [Folder kerja Andie dan Maulana](13-2026-12-11-folder-kerja-andie-maulana.md) | Selesai |
+| 14 | 11 Des | [Kamus Skill dan keputusan domain (Andie)](14-2026-12-11-kamus-skill-andie.md) | Selesai; keputusan domain perlu disahkan tim |
+| 15 | 11 Des | [Graf integrasi dan impor Neo4j](15-2026-12-11-integrasi-dan-impor-neo4j.md) | Selesai |
+| 16 | 11 Des | [Skema, bab skema, paket Andie](16-2026-12-11-skema-dan-bab-andie.md) | Selesai; paket belum dikirim |
+| 17 | 11 Des | [Analisis jaringan (Maulana)](17-2026-12-11-analisis-jaringan-maulana.md) | Selesai |
+| 18 | 11 Des | [Visualisasi S1–S6 dari Neo4j](18-2026-12-11-visualisasi-neo4j-maulana.md) | Selesai |
+| 19 | 11 Des | [Kewajaran dan bab hasil (Maulana)](19-2026-12-11-kewajaran-dan-bab-maulana.md) | Instrumen siap; menunggu penilai |
+| 20 | 11 Des | [Pembagian tugas v2: per irisan pengetahuan](20-2026-12-11-pembagian-tugas-v2.md) | Selesai |
+| 21 | 11 Des | [Penggabungan ke repo FP-RSBP](21-2026-12-11-integrasi-ke-repo.md) | Selesai; belum di-commit/push |
+
+Dokumen pendukung di luar folder ini: `docs/review/tinjauan-minggu-1.md` (keputusan Minggu 1),
+`docs/evaluasi/runbook-minggu-2.md` (langkah Minggu 2). Dua dokumen Word ada di folder
+`RSBP` (induk folder `FP`): `Hasil-Keluaran-Agil-Minggu-1.docx` dan `Pembagian-Tugas-FP-RSBP.docx`.
+
+## Yang tersisa (butuh manusia)
+
+1. **Anotasi silang** (pembagian v2, perlakuan 20): kelima anggota mengisi lembar 40 entri sampai Min 13 Des 12.00,
+   lalu `scripts\anotasi_silang.py gabung` dan `scripts\minggu2.ps1` (perlakuan 10).
+2. Rapat adjudikasi, lalu `scripts\minggu2.ps1 -Final`, lalu tempel `tabel_bab.md` ke draf bab.
+3. Kirim `FP-Andie\serah-terima\serah-terima-Andie-ke-Pradipta.zip` dan paket Agil ke Pradipta
+   untuk pembekuan kamus (kedua kamus dibekukan bersama, lihat perlakuan 14).
+4. Sahkan keputusan domain Andie (Database, CMS, Office Tool) di rapat.
+5. Kirim lembar kewajaran ke 1–2 penilai berlatar TI (perlakuan 19). Setelah kamus beku, buat ulang
+   lembarnya dulu.
+6. Isi `resolve_conflict` di `src/rsbp/evaluate.py` bila ingin ada kebijakan otomatis.
