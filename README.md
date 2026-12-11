@@ -74,15 +74,38 @@ tidak mengganti password database yang sudah tersimpan di volume.
 ## Data dan cakupan
 
 Data primer: [Mendeley v3, DOI 10.17632/zzy8v7ggkz.3](https://data.mendeley.com/datasets/zzy8v7ggkz/3),
-Tri Handayani, CC BY 4.0. Raw lokal di `resource/mendeley/zzy8v7ggkz-v3/`.
-Salinan mentah tidak diubah. Metadata dan manifest merekam atribusi dan checksum.
-File utama berisi 776 kalimat dengan ID posting hasil inferensi, tanpa judul pekerjaan asli.
+Tri Handayani, CC BY 4.0. Raw lokal di `resource/mendeley/zzy8v7ggkz-v3/` (776 kalimat).
+Sejak 7 Desember 2026 korpus tambahan dari portal ikut diproses: Glints (3 berkas),
+Jobstreet (2 berkas) dan workbook Web Developer. Raw tidak diubah; keputusan unit,
+deduplikasi dan cakupan dicatat di [dataset-review](docs/analysis/dataset-review.md#perubahan-cakupan-7-desember-2026).
+Hasil selalu dilaporkan juga untuk korpus primer saja.
 
-Workbook dan dua CSV lain milik pengguna dipertahankan sebagai resource terpisah;
-tidak digabung ke korpus utama karena batasan proposal. Simpan output turunan ke
-`data/processed/` dan laporan eksekusi ke `reports/` (keduanya diabaikan Git).
+## Menjalankan pipeline
 
-Setup menyediakan audit, pemeriksaan koneksi, schema awal, tes, analisis sumber dan skill.
-Kamus entitas, extractor, import, empat aturan inferensi, perhitungan centrality/Louvain,
-dan gold label evaluasi adalah fitur penelitian berikutnya. Rincian ada pada desain.
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\run_pipeline.ps1            # dengan Neo4j
+powershell -ExecutionPolicy Bypass -File scripts\run_pipeline.ps1 -Offline   # tanpa Docker
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+| Tahap | Perintah | Keluaran |
+| --- | --- | --- |
+| Pra-pemrosesan | `rsbp preprocess` | `data/processed/entries.csv`, `postings.csv` |
+| Split evaluasi (sekali) | `rsbp eval-split` | `data/annotation/split.csv`, template anotasi |
+| Validasi taksonomi | `rsbp check-taxonomy` | ringkasan kamus; gagal bila ada siklus/alias bentrok |
+| Ekstraksi | `rsbp extract` | `evidence.csv`, `entry_predictions.csv`, `nodes.csv`, `edges.csv` |
+| Neo4j | `rsbp import --twice`, `rsbp integrity` | `reports/neo4j/` |
+| Inferensi | `rsbp infer` (`--offline` tanpa Neo4j) | `reports/inference/`, kueri uji |
+| Analisis jaringan | `rsbp network [--write-neo4j]` | `reports/network/`, `reports/figures/` |
+| Evaluasi | `rsbp eval-agreement`, `rsbp eval-score` | `reports/evaluation/` (butuh label manual) |
+
+Kamus kurasi ada di `resource/dictionaries/` (domain, technology, skill, jobrole).
+Kueri inferensi bernama ada di `cypher/10-inferensi.cypher` dan dapat ditempel ke Neo4j Browser.
+`data/processed/` dan `reports/` dapat dibuat ulang dan diabaikan Git; `data/annotation/` tidak.
+
+## Pembagian tugas
+
+Pembagian lima anggota, kepemilikan berkas, dan jadwal dua minggu (7–13 dan 14–20 Desember 2026)
+ada di [docs/pembagian-tugas.md](docs/pembagian-tugas.md). Paket zip per anggota dibuat dengan
+`.\.venv\Scripts\python.exe scripts\build_member_zips.py` ke `dist/pembagian/`.
 Commit dilakukan per fitur hanya saat diminta pengguna. Push dilakukan pengguna.
