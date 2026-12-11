@@ -4,11 +4,22 @@ Diperbarui 11 Desember 2026 (tenggat akhir Senin 14 Desember) menindaklanjuti ma
 
 ## Prinsip
 
-1. **Irisan vertikal.** Ke-23 JobRole dibagi ke lima irisan. Setiap anggota mengerjakan irisannya di semua tahap: akuisisi pengetahuan, representasi, pembentukan rule, inferensi, visualisasi, evaluasi, dan laporan.
-2. **Satu aturan per orang.** Empat aturan inferensi ditambah aturan penetapan JobRole menjadi lima aturan, masing-masing dipegang satu anggota dari definisi sampai kueri uji.
-3. **Kepemilikan kamus per domain.** Setiap domain level 2 punya satu pemilik, jadi perubahan kamus tidak saling tabrak. Berkas kamus tetap satu dan digabung oleh Pradipta.
-4. **Anotasi silang.** Setiap anggota melabeli 40 entri, dan setiap entri dilabeli dua anggota berbeda.
-5. **Tanggung jawab lintas** (integrator) tetap ada supaya pipeline utuh, tetapi bukan satu-satunya tugas siapa pun.
+1. **Lima aktivitas rekayasa pengetahuan untuk setiap orang.** Mengikuti slide dosen, setiap anggota punya andil di *knowledge acquisition*, *knowledge representation*, *knowledge validation*, *inferencing*, dan *explanation & justification*, ditambah laporan.
+2. **Irisan vertikal.** Ke-23 JobRole dibagi ke lima irisan, dan setiap anggota membawa irisannya melewati kelima aktivitas itu.
+3. **Satu aturan per orang.** Empat aturan inferensi ditambah aturan penetapan JobRole menjadi lima aturan. Pemiliknya mengodekan (representation), menguji (validation), menjalankan (inferencing), dan menjelaskan (explanation) aturan itu.
+4. **Kepemilikan kamus per domain.** Setiap domain level 2 punya satu pemilik, jadi perubahan kamus tidak saling tabrak. Berkas kamus tetap satu dan digabung oleh Pradipta.
+5. **Validasi bersama.** Setiap anggota menulis kasus uji untuk perannya dan melabeli 40 entri anotasi silang (setiap entri dilabeli dua anggota berbeda).
+6. **Tanggung jawab lintas** (integrator) tetap ada supaya pipeline utuh, tetapi bukan satu-satunya tugas siapa pun.
+
+## Lima aktivitas rekayasa pengetahuan
+
+| Aktivitas | Arti (slide dosen) | Wujud di proyek ini |
+| --- | --- | --- |
+| Knowledge acquisition | Memperoleh pengetahuan dari sumber data (iklan lowongan) dan manusia | Korpus lowongan, tinjauan evidence, usulan kamus |
+| Knowledge representation | Memetakan dan mengodekan pengetahuan ke basis pengetahuan: kamus, taksonomi, peran, aturan | `domain/skill/technology/jobrole.csv`, taksonomi `ISA`, aturan Cypher dan aturan peran |
+| Knowledge validation | Memeriksa pengetahuan dengan kasus uji hingga kualitasnya memadai | Kueri uji inferensi (positif + negatif), anotasi silang dan skor P/R/F1, `check-taxonomy`, cek keutuhan graf |
+| Inferencing | Menjalankan aturan agar sistem menghasilkan kesimpulan atau saran | Lima aturan di Neo4j: pewarisan domain, teknologi implisit, skill inti, skill pelengkap, penetapan peran |
+| Explanation & justification | Menunjukkan bagaimana kesimpulan dicapai dari basis pengetahuan | `rsbp explain`: jalur `ISA*`, status eksplisit/kandidat, frekuensi dan proporsi terhadap ambang, pemicu pelengkap, metode penetapan peran, dan kalimat lowongan asli bertanda `[[...]]`; gambar Neo4j |
 
 ## Irisan per anggota
 
@@ -22,16 +33,15 @@ Diperbarui 11 Desember 2026 (tenggat akhir Senin 14 Desember) menindaklanjuti ma
 
 *Entri* = jumlah entri korpus yang ditetapkan ke peran irisan (graf integrasi 11 Des; 980 entri lainnya `Unknown`). Irisan Infrastruktur & Keamanan berentri paling sedikit, tetapi berisi lima peran yang datanya jarang. Di peran seperti itu, celah kamus dan ambang aturan paling sulit, dan irisan ini juga memegang Neo4j.
 
-## Matriks andil per tahap
+## Matriks andil per aktivitas
 
-| Tahap | Agil | Andie | Pradipta | Hisyam | Maulana |
+| Aktivitas | Agil | Andie | Pradipta | Hisyam | Maulana |
 | --- | --- | --- | --- | --- | --- |
-| **Akuisisi pengetahuan** | Evidence dan kamus domain Data Analytics, Business Analysis… | Evidence dan kamus domain Backend, Frontend… | Evidence dan kamus domain Data Engineering, Machine Learning & AI… | Evidence dan kamus domain DevOps, Cloud Computing… | Evidence dan kamus domain Programming Language, Mobile Development… |
-| **Representasi** | Definisi 4 peran irisan + subpohon domain milik | Definisi 5 peran irisan + subpohon domain milik | Definisi 4 peran irisan + subpohon domain milik | Definisi 5 peran irisan + subpohon domain milik | Definisi 5 peran irisan + subpohon domain milik |
-| **Pembentukan rule** | **R3 Skill inti** + kueri uji peran irisan | **R1 Pewarisan domain** + kueri uji peran irisan | **R5 Penetapan JobRole** + kueri uji peran irisan | **R2 Teknologi implisit** + kueri uji peran irisan | **R4 Skill pelengkap** + kueri uji peran irisan |
-| **Inferensi & kueri** | 4 aturan untuk peran irisan di Neo4j | 4 aturan untuk peran irisan di Neo4j | 4 aturan untuk peran irisan di Neo4j | 4 aturan untuk peran irisan di Neo4j | 4 aturan untuk peran irisan di Neo4j |
-| **Visualisasi & analisis** | Gambar Neo4j peran irisan + tafsir centrality/komunitas | Gambar Neo4j peran irisan + tafsir centrality/komunitas | Gambar Neo4j peran irisan + tafsir centrality/komunitas | Gambar Neo4j peran irisan + tafsir centrality/komunitas | Gambar Neo4j peran irisan + tafsir centrality/komunitas |
-| **Evaluasi** | Anotasi silang 40 entri + analisis galat domain milik | Anotasi silang 40 entri + analisis galat domain milik | Anotasi silang 40 entri + analisis galat domain milik | Anotasi silang 40 entri + analisis galat domain milik | Anotasi silang 40 entri + analisis galat domain milik |
+| **Knowledge acquisition** | Evidence + kamus domain Data Analytics, Business Analysis… | Evidence + kamus domain Backend, Frontend… | Evidence + kamus domain Data Engineering, Machine Learning & AI… | Evidence + kamus domain DevOps, Cloud Computing… | Evidence + kamus domain Programming Language, Mobile Development… |
+| **Knowledge representation** | Definisi 4 peran, subpohon domain, **R3 Skill inti** dikodekan | Definisi 5 peran, subpohon domain, **R1 Pewarisan domain** dikodekan | Definisi 4 peran, subpohon domain, **R5 Penetapan JobRole** dikodekan | Definisi 5 peran, subpohon domain, **R2 Teknologi implisit** dikodekan | Definisi 5 peran, subpohon domain, **R4 Skill pelengkap** dikodekan |
+| **Knowledge validation** | Kueri uji per peran, anotasi silang 40 entri, analisis galat | Kueri uji per peran, anotasi silang 40 entri, analisis galat | Kueri uji per peran, anotasi silang 40 entri, analisis galat | Kueri uji per peran, anotasi silang 40 entri, analisis galat | Kueri uji per peran, anotasi silang 40 entri, analisis galat |
+| **Inferencing** | Semua aturan untuk peran irisan + aturan milik untuk semua peran | Semua aturan untuk peran irisan + aturan milik untuk semua peran | Semua aturan untuk peran irisan + aturan milik untuk semua peran | Semua aturan untuk peran irisan + aturan milik untuk semua peran | Semua aturan untuk peran irisan + aturan milik untuk semua peran |
+| **Explanation & justification** | `rsbp explain` untuk peran irisan: jalur penalaran + kalimat bukti, gambar Neo4j | `rsbp explain` untuk peran irisan: jalur penalaran + kalimat bukti, gambar Neo4j | `rsbp explain` untuk peran irisan: jalur penalaran + kalimat bukti, gambar Neo4j | `rsbp explain` untuk peran irisan: jalur penalaran + kalimat bukti, gambar Neo4j | `rsbp explain` untuk peran irisan: jalur penalaran + kalimat bukti, gambar Neo4j |
 | **Laporan** | Subbab irisan + subbab aturan milik | Subbab irisan + subbab aturan milik | Subbab irisan + subbab aturan milik | Subbab irisan + subbab aturan milik | Subbab irisan + subbab aturan milik |
 
 ## Tanggung jawab lintas (integrator)
@@ -49,11 +59,11 @@ Diperbarui 11 Desember 2026 (tenggat akhir Senin 14 Desember) menindaklanjuti ma
 | Tanggal | Tahap | Keluaran | Dari → ke |
 | --- | --- | --- | --- |
 | Jum 11 Des (malam) | Persiapan + mulai akuisisi | Gabungkan hasil folder FP, FP-Andie, dan FP-Maulana ke repo `FP-RSBP`; bagikan dokumen dan lembar anotasi; mulai tinjau evidence | Agil → semua |
-| Sab 12 Des s.d. 12.00 | Akuisisi + representasi | Tinjauan evidence, usulan kamus domain milik, tinjauan definisi peran | Semua → Pradipta |
-| Sab 12 Des siang–malam | Rule (draf) + anotasi silang | Definisi, parameter, dan Cypher aturan milik; mulai mengisi 40 entri anotasi; lembar kewajaran dikirim ke penilai | Semua |
+| Sab 12 Des s.d. 12.00 | Acquisition + representasi peran | Tinjauan evidence, usulan kamus domain milik, tinjauan definisi peran | Semua → Pradipta |
+| Sab 12 Des siang–malam | Representasi (draf aturan) + validasi (anotasi) | Definisi, parameter, dan Cypher aturan milik; mulai mengisi 40 entri anotasi; lembar kewajaran dikirim ke penilai | Semua |
 | Sab 12 Des 20.00 | Pembekuan | `kamus-v2-final` + ekstraksi (Pradipta), `check-taxonomy` (Andie), impor Neo4j final (Hisyam) | Semua |
-| Min 13 Des s.d. 12.00 | Rule final + anotasi selesai | Aturan milik dan kueri uji per peran; lembar anotasi 40 entri | Kueri → Hisyam; anotasi → Agil |
-| Min 13 Des 13.00–21.00 | Inferensi, visualisasi, evaluasi | Kueri uji semua (Hisyam), jaringan final (Maulana), gambar per peran (semua), kesepakatan + adjudikasi daring + skor (Agil) | Semua |
+| Min 13 Des s.d. 12.00 | Representasi final + validasi | Aturan milik dan kueri uji per peran; lembar anotasi 40 entri | Kueri → Hisyam; anotasi → Agil |
+| Min 13 Des 13.00–21.00 | Inferencing + explanation + skor | Kueri uji semua (Hisyam), jaringan final (Maulana), gambar per peran (semua), kesepakatan + adjudikasi daring + skor (Agil) | Semua |
 | Min 13 Des 23.00 | Draf laporan | Subbab irisan dan aturan masuk ke dokumen laporan | Semua → Agil |
 | Sen 14 Des pagi | Finalisasi + pengumpulan | Analisis galat, hasil kewajaran (bila penilai sudah menjawab), penyuntingan akhir, pengumpulan | Semua |
 
