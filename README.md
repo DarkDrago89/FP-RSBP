@@ -97,7 +97,8 @@ powershell -ExecutionPolicy Bypass -File scripts\run_pipeline.ps1 -Offline   # t
 | Neo4j | `rsbp import --twice`, `rsbp integrity` | `reports/neo4j/` |
 | Inferensi | `rsbp infer` (`--offline` tanpa Neo4j) | `reports/inference/`, kueri uji |
 | Analisis jaringan | `rsbp network [--write-neo4j]` | `reports/network/`, `reports/figures/` |
-| Evaluasi | `rsbp eval-agreement`, `rsbp eval-score` | `reports/evaluation/` (butuh label manual) |
+| Penjelasan (explanation & justification) | `rsbp explain --role "<peran>" [--entity <nama>] [--teks]` | `reports/explanation/*.md`: jalur penalaran 5 aturan + kalimat lowongan asli |
+| Evaluasi | `scripts/anotasi_silang.py gabung`, `scripts/minggu2.ps1 [-Final]` (`eval-validate`, `eval-agreement`, `eval-adjudicate`, `eval-score`, `eval-tables`) | `reports/evaluation/` (butuh label manual) |
 
 Kamus kurasi ada di `resource/dictionaries/` (domain, technology, skill, jobrole).
 Kueri inferensi bernama ada di `cypher/10-inferensi.cypher` dan dapat ditempel ke Neo4j Browser.

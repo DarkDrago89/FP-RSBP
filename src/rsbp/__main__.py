@@ -14,7 +14,7 @@ OWNERS = {
     "eval-agreement": "Agil", "eval-validate": "Agil", "eval-adjudicate": "Agil", "eval-tables": "Agil",
     "check-taxonomy": "Andie", "extract": "Pradipta",
     "unmapped": "Pradipta", "check-db": "Hisyam", "import": "Hisyam", "integrity": "Hisyam",
-    "infer": "Hisyam", "network": "Maulana",
+    "infer": "Hisyam", "network": "Maulana", "explain": "semua anggota (explanation & justification)",
 }
 
 
@@ -133,6 +133,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     network = commands.add_parser("network", help="[Maulana] Centrality, Louvain, tabel dan visualisasi")
     network.add_argument("--write-neo4j", action="store_true", help="Simpan skor ke properti node Neo4j")
+
+    explain = commands.add_parser("explain", help="[Semua] Jelaskan bagaimana kesimpulan untuk sebuah peran dicapai")
+    explain.add_argument("--role", required=True, help='Nama JobRole, mis. "Backend Developer"')
+    explain.add_argument("--entity", help="Skill/Technology yang ditanyakan; kosongkan untuk ringkasan peran")
+    explain.add_argument("--max-evidence", type=int, default=2, help="Jumlah kalimat bukti (default 2)")
+    explain.add_argument("--include-test", action="store_true",
+                         help="Ikutkan kalimat split test (jangan dipakai saat menyetel aturan)")
+    explain.add_argument("--teks", action="store_true", help="Cetak penjelasan sebagai teks, bukan JSON")
     return parser
 
 
@@ -184,6 +192,13 @@ def main(argv=None) -> int:
         elif args.command == "network":
             from rsbp.network import run_network
             result = run_network(write_neo4j=args.write_neo4j)
+        elif args.command == "explain":
+            from rsbp.explain import explain, to_markdown
+            result = explain(args.role, args.entity, include_test=args.include_test,
+                             max_evidence=args.max_evidence)
+            if args.teks:
+                print(to_markdown(result) + f"\n(tersimpan di {result['berkas']})")
+                return 0
         elif args.command in ("import", "integrity", "infer"):
             from neo4j.exceptions import DriverError, Neo4jError
 
