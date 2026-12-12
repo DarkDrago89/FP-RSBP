@@ -1,0 +1,51 @@
+﻿entry_id,split,cuplikan_teks,gold_role_asli,petunjuk,keputusan
+MEN-S0050,dev,Memastikan seluruh komponen sesuai dengan kebutuhan desain untuk streaming,Software Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0068,dev,Melakukan kolaborasi dengan backend developer,Software Engineer,teks menyebut: developer,Unknown
+MEN-S0101,dev,Pengelolaan versi dengan Git,Software Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0102,dev,Deployment menggunakan Docker AWS Ecosystem,DevOps Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0156,dev,Berkolaborasi secara aktif dengan tim front,Software Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0168,dev,Menulis SQL query yang efisien dan berkontribusi pada database design,Database Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0225,dev,Melakukan Pengecekan barang ketika diterima / sebelum di jual,Petugas Pemeriksa Kualitas,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0244,dev,Mengelola Windows Server,Administrator Sistem,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0267,dev,Membuat report pekerjaan & dokumentasi,Spesialis Dukungan TI,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0277,dev,Menangani backup data secara berkala menjaga keamanan data,Administrator Sistem,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0301,dev,Melakukan kunjungan harian ke pelanggan calon pelanggan,Staf Penjualan,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0315,dev,Dapat melakukan proses continuous integration dan version control (Git).,DevOps Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0330,dev,Paham SOAP,Pengembang Backend,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0334,dev,Melakukan Perbaikan Pada Perangkat Komputer,Teknisi Dukungan TI,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0355,dev,Membuat konsep visual hingga menjadi produk digital yang fungsional,Desainer UI/UX,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0388,dev,Menyusun dokumentasi teknis serta laporan terkait kegiatan IT.,Spesialis Dukungan TI,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0401,dev,Membuat Laporan hasil Survey Lokasi Instalasi,Teknisi TI dan Jaringan,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0409,dev,Mendokumentasi prosedur teknis dan menyiapkan laporan,Spesialis Dukungan TI,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0525,dev,"Mengelola dan memantau jaringan komputer agar tetap stabil, aman, dan efisien.",Administrator Jaringan,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0589,dev,Meguasai pengoperasian Microtic,Administrator Jaringan,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0603,dev,Memantau kinerja server secara real-time untuk memastikan uptime maksimal dan menghindari downtime.,Administrator Sistem,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0619,dev,Bertanggungjawab untuk support kebutuhan IT Hardware dan Software semua divisi,Spesialis Dukungan TI,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0630,dev,"Merancang, mengembangkan, dan menerapkan aplikasi web, mobile, dan desktop yang memenuhi kebutuhan bisnis",Pengembang Perangkat Lunak,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0661,dev,Menempuh Pendidikan TI minimal Diploma,Tenaga Profesional TI,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0662,dev,Memperoleh Dasar Metode Agile Development,Software Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0688,dev,Pengalaman dalam penggunaan Git dan SourceTree untuk manajemen kode.,Software Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0696,dev,Mengembangkan aplikasi ERP dengan framework Odoo CE,Pengembang ERP,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0724,dev,Membuat serta mengembangkan pipeline machine learning berbasis data untuk mendukung fitur berbasis AI.,Machine Learning Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0732,dev,Memiliki pengetahuan yang baik tentang metodologi Analisis dan Desain Sistem.,Analis Sistem,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0759,dev,Melakukan Database Management System,Administrator Database,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0012,test,Berkolaborasi erat dengan tim pengembang pemangku kepentingan untuk menerapkan kebutuhan bisnis teknis,Analis Sistem Bisnis,teks menyebut: pengembang,Unknown
+MEN-S0037,test,Mengoptimalkan aplikasi untuk maximum speed,Software Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0085,test,Memahami proses authentication,Security Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0100,test,Berkontribusi dalam proses CI/CD,DevOps Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0154,test,Mengoptimalkan aplikasi untuk kecepatan,Software Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0199,test,Menyusun dokumentasi teknis,Penulis Dokumentasi Teknis,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0201,test,Membuat risk appetite,Manajer Risiko,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0246,test,Mengelola data backup data,Administrator Database,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0270,test,Memastikan perangkat IPOS di toko berfungsi dengan baik,Teknisi Dukungan TI,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0302,test,Menyusun menyampaikan penawaran harga yang kompetitif,Staf Penjualan,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0317,test,"Pengalaman menggunakan RESTful API, Firebase, SQLite",Pengembang Aplikasi,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0396,test,Kelola Dukungan Pengguna dan Pemecahan Masalah,Spesialis Dukungan TI,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0429,test,Melakukan analisis awal terhadap insiden dan eskalasi ke tim DevOps bila perlu.,IT Operations Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0518,test,Membimbing klien selama pelaksanaan uji coba API UAT/Produksi.,Quality Assurance Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0660,test,Instalasi kabel network dan listrik,Teknisi Jaringan,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0672,test,Melakukan analisa kata kunci dan mengembangkan strategi SEO on-page dan off-page,Spesialis SEO,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0675,test,"Melakukan backup, update plugin, dan patch keamanan",Administrator Website,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0680,test,Melakukan pengujian sebelum dan sesudah pembaruan sistem,Quality Assurance Engineer,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0711,test,Melakukan perubahan program sesuai perkembangan dan kebutuhan Perusahaan,Pengembang Perangkat Lunak,tidak ada kata peran di teks -> pedoman: Unknown,Unknown
+MEN-S0718,test,Mengoperasikan dan memonitor sistem database terintegrasi,Administrator Database,tidak ada kata peran di teks -> pedoman: Unknown,Unknown

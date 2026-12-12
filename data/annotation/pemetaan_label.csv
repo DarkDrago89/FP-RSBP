@@ -1,0 +1,397 @@
+﻿jenis,label_asli,jumlah,contoh_entri,usulan,kandidat_lain,dasar_usulan,keputusan,catatan_keputusan
+technology,SQL,12,GLI-331517db-T;GLI-93771d6c-T;JST-82352891-S07,SQL,,nama baku,SQL,
+technology,JavaScript,8,WEB-0477-S01;WEB-0573-S03;WEB-0876-T,JavaScript,,nama baku,JavaScript,
+technology,Python,8,GLI-331517db-T;JST-82352891-S07;JST-83455666-S01,Python,,nama baku,Python,
+technology,Git,7,MEN-S0101;MEN-S0315;MEN-S0688,Git,,nama baku,Git,
+technology,Java,7,WEB-0416-S05;WEB-0464-S01;WEB-0521-S01,Java,,nama baku,Java,
+technology,React.js,7,WEB-0272-S01;WEB-0573-S03;WEB-1584-T,React,,alias di kamus,React,
+technology,CSS,5,WEB-0272-S01;WEB-0477-S01;WEB-0876-T,CSS,,nama baku,CSS,
+technology,HTML,5,WEB-0272-S01;WEB-0477-S01;WEB-0876-T,HTML,,nama baku,HTML,
+technology,Power BI,5,GLI-93771d6c-T;JST-82352891-S07;JST-83455666-S01,Power BI,,nama baku,Power BI,
+technology,.NET,4,GLI-331517db-T;WEB-0083-S02;WEB-0567-S02,.NET,,nama baku,.NET,
+technology,Microsoft Excel,4,GLI-4d1adfb6-T;GLI-93771d6c-T;JST-82352891-S07,Microsoft Excel,,nama baku,Microsoft Excel,
+technology,MySQL,4,WEB-0876-T;WEB-0911-T;WEB-1505-T,MySQL,,nama baku,MySQL,
+technology,Node.js,4,WEB-1584-T;WEB-2003-T;WEB-1597-T,Node.js,,nama baku,Node.js,
+technology,PostgreSQL,4,WEB-0911-T;WEB-2003-T;WEB-1597-T,PostgreSQL,,nama baku,PostgreSQL,
+technology,Laravel,3,WEB-0272-S01;WEB-2003-T;WEB-2620-T,Laravel,,nama baku,Laravel,
+technology,PHP,3,WEB-0272-S01;WEB-0876-T;WEB-2003-T,PHP,,nama baku,PHP,
+technology,RabbitMQ,3,WEB-2003-T;WEB-2227-T;WEB-2576-T,RabbitMQ,,nama baku,RabbitMQ,
+technology,REST API,3,WEB-0573-S03;WEB-1505-T;WEB-2003-T,REST API,,nama baku,REST API,
+technology,Amazon Web Services (AWS),2,MEN-S0102;WEB-2576-T,AWS,REST API,kemiripan kata (perlu dicek),AWS,"diisi Claude, perlu diverifikasi"
+technology,Apache Kafka,2,WEB-2227-T;WEB-2576-T,Kafka,,alias di kamus,Kafka,
+technology,C#,2,WEB-0567-S02;WEB-0573-S03,C#,,nama baku,C#,
+technology,C++,2,WEB-0416-S05;WEB-2620-T,C++,,nama baku,C++,
+technology,Docker,2,MEN-S0102;WEB-2003-T,Docker,,nama baku,Docker,
+technology,Flutter,2,WEB-0573-S03;WEB-0496-S01,Flutter,,nama baku,Flutter,
+technology,Linux,2,WEB-2137-T;GLI-31e88df2-T,Linux,,nama baku,Linux,
+technology,Microsoft Office,2,JST-82590242-S01;WEB-0051-S05,Microsoft Office,,nama baku,Microsoft Office,
+technology,Next.js,2,WEB-1591-T;WEB-2478-T,Next.js,,nama baku,Next.js,
+technology,R,2,JST-82352891-S07;JST-83455666-S01,R,,nama baku,R,
+technology,RDBMS,2,JST-83455666-S01;WEB-0272-S01,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: kategori basis data, bukan teknologi bernama"
+technology,React Native,2,WEB-0573-S03;WEB-1584-T,React Native,,nama baku,React Native,
+technology,Redis,2,WEB-2003-T;WEB-2227-T,Redis,,nama baku,Redis,
+technology,Tableau,2,JST-83455666-S01;GLI-3f2b0a4f-T,Tableau,,nama baku,Tableau,
+technology,Tailwind CSS,2,WEB-2003-T;WEB-2414-T,Tailwind CSS,,nama baku,Tailwind CSS,
+technology,Vue.js,2,WEB-0129-S09;WEB-0573-S03,Vue.js,,nama baku,Vue.js,
+technology,.NET Core,1,WEB-2576-T,.NET,,alias di kamus,.NET,
+technology,Ab Initio,1,GLI-31e88df2-T,,,tidak ada kandidat; BARU atau BUANG?,BARU,"diisi Claude, perlu diverifikasi: perangkat ETL, belum ada di kamus"
+technology,ABAP,1,WEB-0416-S05,ABAP,,nama baku,ABAP,
+technology,Android,1,WEB-0496-S01,Android,,nama baku,Android,
+technology,AngularJS,1,WEB-0272-S01,Angular,,alias di kamus,Angular,
+technology,ASP.NET MVC,1,WEB-0567-S02,.NET,,alias di kamus,.NET,
+technology,Bitbucket,1,WEB-0272-S01,Bitbucket,,nama baku,Bitbucket,
+technology,Clojure,1,WEB-2227-T,,,tidak ada kandidat; BARU atau BUANG?,BARU,"diisi Claude, perlu diverifikasi: bahasa pemrograman, belum ada di kamus"
+technology,CodeIgniter,1,WEB-0272-S01,CodeIgniter,,nama baku,CodeIgniter,
+technology,Dart,1,WEB-0573-S03,Dart,,nama baku,Dart,
+technology,Express.js,1,WEB-1694-T,Express,,alias di kamus,Express,
+technology,Firebase,1,MEN-S0317,Firebase,,nama baku,Firebase,
+technology,GraphQL,1,WEB-1597-T,GraphQL,,nama baku,GraphQL,
+technology,Hadoop,1,GLI-3f2b0a4f-T,Hadoop,,nama baku,Hadoop,
+technology,HTML5,1,WEB-1505-T,HTML,,alias di kamus,HTML,
+technology,iOS,1,WEB-0496-S01,iOS,,nama baku,iOS,
+technology,IPOS,1,MEN-S0270,,,tidak ada kandidat; BARU atau BUANG?,BARU,"diisi Claude, perlu diverifikasi: perangkat lunak kasir (POS), belum ada di kamus"
+technology,Jenkins,1,WEB-2003-T,Jenkins,,nama baku,Jenkins,
+technology,Jira,1,WEB-2137-T,Jira,,nama baku,Jira,
+technology,Maven,1,WEB-2137-T,Maven,,nama baku,Maven,
+technology,Microsoft Azure,1,WEB-2576-T,Microsoft Azure,,nama baku,Microsoft Azure,
+technology,MikroTik,1,MEN-S0589,Mikrotik,,nama baku,Mikrotik,
+technology,MongoDB,1,WEB-2003-T,MongoDB,,nama baku,MongoDB,
+technology,NestJS,1,WEB-1694-T,NestJS,,nama baku,NestJS,
+technology,Odoo,1,WEB-1442-T,Odoo,,nama baku,Odoo,
+technology,Odoo Community Edition,1,MEN-S0696,Odoo,,kemiripan kata (perlu dicek),Odoo,"diisi Claude, perlu diverifikasi: edisi dari Odoo"
+technology,Qt,1,WEB-2620-T,,,tidak ada kandidat; BARU atau BUANG?,BARU,"diisi Claude, perlu diverifikasi: framework C++, belum ada di kamus"
+technology,RESTful API,1,MEN-S0317,REST API,,alias di kamus,REST API,
+technology,SAP,1,WEB-2209-T,SAP,,nama baku,SAP,
+technology,SOAP,1,MEN-S0330,SOAP,,nama baku,SOAP,
+technology,SourceTree,1,MEN-S0688,SourceTree,,nama baku,SourceTree,
+technology,Spring Boot,1,WEB-0573-S03,Spring Boot,,nama baku,Spring Boot,
+technology,Spring Framework,1,WEB-1505-T,Spring Boot,,alias di kamus,Spring Boot,
+technology,SQLite,1,MEN-S0317,SQLite,,nama baku,SQLite,
+technology,TypeScript,1,WEB-1591-T,TypeScript,,nama baku,TypeScript,
+technology,Visual Basic,1,WEB-0416-S05,VB.NET,,alias di kamus,VB.NET,
+technology,Windows Server,1,MEN-S0244,Windows Server,,nama baku,Windows Server,
+technology,XML,1,WEB-0416-S05,XML,,nama baku,XML,
+skill,Komunikasi,8,JST-83455666-S01;MEN-S0301;WEB-0876-T,Komunikasi,,nama baku,Komunikasi,
+skill,Pengembangan backend,8,WEB-0477-S01;WEB-0521-S01;WEB-1505-T,Pengembangan Backend,,nama baku,Pengembangan Backend,
+skill,Pengembangan perangkat lunak,8,WEB-0416-S05;WEB-0521-S01;WEB-2137-T,Pengembangan Perangkat Lunak,,nama baku,Pengembangan Perangkat Lunak,
+skill,Pemrograman,7,GLI-331517db-T;WEB-0416-S05;WEB-0567-S02,Pemrograman Web,,kemiripan kata (perlu dicek),Pengembangan Perangkat Lunak,"diisi Claude, perlu diverifikasi: pemrograman umum; kamus tidak punya skill 'Pemrograman'"
+skill,Pengembangan aplikasi,7,MEN-S0630;WEB-0416-S05;WEB-0464-S01,Pengembangan Perangkat Lunak,,alias di kamus,Pengembangan Perangkat Lunak,
+skill,Pengembangan frontend,7,WEB-0129-S09;WEB-0477-S01;WEB-1584-T,Pengembangan Frontend,,nama baku,Pengembangan Frontend,
+skill,Analisis data,6,GLI-4d1adfb6-T;GLI-93771d6c-T;JST-82352891-S07,Analisis Data,,nama baku,Analisis Data,
+skill,Kerja sama tim,6,MEN-S0068;MEN-S0156;WEB-0272-S01,Kerja Sama Tim,,nama baku,Kerja Sama Tim,
+skill,Pemecahan masalah,6,WEB-0272-S01;WEB-2003-T;WEB-2414-T,Pemecahan Masalah,,nama baku,Pemecahan Masalah,
+skill,Pengembangan API,6,WEB-0477-S01;WEB-0573-S03;WEB-1505-T,Perancangan API,,alias di kamus,Perancangan API,
+skill,Pengembangan aplikasi mobile,6,MEN-S0630;WEB-0573-S03;WEB-1584-T,Pengembangan Aplikasi Mobile,,nama baku,Pengembangan Aplikasi Mobile,
+skill,Pengembangan frontend dan backend,6,WEB-0477-S01;WEB-1584-T;WEB-2003-T,Pengembangan Backend,Pengembangan Frontend,kemiripan kata (perlu dicek),Pengembangan Frontend;Pengembangan Backend,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Penyusunan dokumentasi teknis,6,JST-82238890-S07;MEN-S0267;MEN-S0388,Dokumentasi Teknis,,kemiripan kata (perlu dicek),Dokumentasi Teknis,"diisi Claude, perlu diverifikasi"
+skill,Pengelolaan database,5,MEN-S0759;WEB-2227-T;MEN-S0317,Manajemen Basis Data,,alias di kamus,Manajemen Basis Data,
+skill,Visualisasi data,5,GLI-93771d6c-T;JST-82352891-S07;JST-83455666-S01,Visualisasi Data,,nama baku,Visualisasi Data,
+skill,Integrasi kode secara berkelanjutan,4,MEN-S0315;WEB-2137-T;MEN-S0100,CI/CD,Pengembangan Perangkat Lunak,kemiripan kata (perlu dicek),CI/CD,"diisi Claude, perlu diverifikasi"
+skill,Kemampuan berpikir analitis,4,WEB-0272-S01;WEB-2003-T;JST-82590242-S01,Berpikir Analitis,,kemiripan kata (perlu dicek),Berpikir Analitis,"diisi Claude, perlu diverifikasi"
+skill,Kolaborasi lintas tim,4,JST-82352891-S07;MEN-S0068;MEN-S0156,Kerja Sama Tim,,kemiripan kata (perlu dicek),Kerja Sama Tim,"diisi Claude, perlu diverifikasi"
+skill,Pengambilan data menggunakan query,4,GLI-331517db-T;GLI-93771d6c-T;GLI-31e88df2-T,Optimasi Query,,kemiripan kata (perlu dicek),BARU: Penulisan Query SQL,"diisi Claude, perlu diverifikasi: menulis query belum ada di kamus (Optimasi Query lebih sempit)"
+skill,Pengelolaan versi kode,4,MEN-S0101;MEN-S0315;MEN-S0688,Pengembangan Perangkat Lunak,,kemiripan kata (perlu dicek),BARU: Pengelolaan Versi Kode,"diisi Claude, perlu diverifikasi: version control belum ada sebagai skill"
+skill,Pengembangan aplikasi web,4,WEB-0129-S09;WEB-1505-T;WEB-1591-T,Pengembangan Perangkat Lunak,Pemrograman Web;Pengembangan Aplikasi Mobile;Pengembangan Backend,kemiripan kata (perlu dicek),Pemrograman Web,"diisi Claude, perlu diverifikasi: alias 'aplikasi web'"
+skill,Pengembangan website,4,MEN-S0630;WEB-0573-S03;WEB-1950-T,Pemrograman Web,,alias di kamus,Pemrograman Web,
+skill,Administrasi database,3,MEN-S0759;WEB-0911-T;MEN-S0718,Manajemen Basis Data,,alias di kamus,Manajemen Basis Data,
+skill,Analisis statistik,3,GLI-93771d6c-T;JST-83455666-S01;GLI-06026aad-T,Statistika,,alias di kamus,Statistika,
+skill,Komunikasi teknis,3,MEN-S0388;WEB-0094-S04;MEN-S0518,Komunikasi,,kemiripan kata (perlu dicek),Komunikasi,"diisi Claude, perlu diverifikasi"
+skill,Pemrograman berorientasi objek,3,WEB-0272-S01;WEB-2227-T;WEB-2620-T,Pemrograman Berorientasi Objek,,nama baku,Pemrograman Berorientasi Objek,
+skill,Pencadangan data,3,MEN-S0277;MEN-S0246;MEN-S0675,,,tidak ada kandidat; BARU atau BUANG?,Manajemen Basis Data,"diisi Claude, perlu diverifikasi: alias 'backup data'"
+skill,Penelusuran dan perbaikan kesalahan program,3,WEB-0477-S01;WEB-2478-T;WEB-2205-T,Debugging,,kemiripan kata (perlu dicek),Debugging,"diisi Claude, perlu diverifikasi"
+skill,Penyusunan laporan,3,JST-82338630-S17;MEN-S0388;MEN-S0409,Pelaporan Data,,kemiripan kata (perlu dicek),Pelaporan Data,"diisi Claude, perlu diverifikasi: alias 'menyusun laporan'"
+skill,Administrasi jaringan,2,MEN-S0525;MEN-S0589,Administrasi Jaringan,,nama baku,Administrasi Jaringan,
+skill,Administrasi sistem,2,MEN-S0244;MEN-S0675,Pemeliharaan Aplikasi,Administrasi Server;Administrasi Jaringan;Manajemen Basis Data,kemiripan kata (perlu dicek),Administrasi Server,"diisi Claude, perlu diverifikasi"
+skill,Administrasi sistem Linux,2,WEB-2137-T;GLI-31e88df2-T,,,tidak ada kandidat; BARU atau BUANG?,Administrasi Server,"diisi Claude, perlu diverifikasi"
+skill,Akuntansi,2,GLI-4d1adfb6-T;JST-82590242-S01,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Analisis akar penyebab masalah,2,JST-82238890-S07;WEB-2205-T,Troubleshooting,,kemiripan kata (perlu dicek),Troubleshooting,"diisi Claude, perlu diverifikasi: alias 'akar masalah'"
+skill,Analisis big data,2,JST-83455666-S01;GLI-3f2b0a4f-T,Pemrosesan Big Data,Analisis Data,kemiripan kata (perlu dicek),Pemrosesan Big Data;Analisis Data,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Analisis data menggunakan spreadsheet,2,GLI-4d1adfb6-T;JST-82590242-S01,Pengolahan Spreadsheet,Analisis Data,kemiripan kata (perlu dicek),Analisis Data;Pengolahan Spreadsheet,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Analisis kebutuhan,2,MEN-S0630;MEN-S0732,Analisis Kebutuhan,,nama baku,Analisis Kebutuhan,
+skill,Analisis kebutuhan bisnis,2,WEB-2478-T;MEN-S0012,Analisis Kebutuhan,Analisis Bisnis;Analisis Proses Bisnis,kemiripan kata (perlu dicek),Analisis Kebutuhan,"diisi Claude, perlu diverifikasi: alias 'kebutuhan bisnis'"
+skill,Arsitektur Model-View-Controller (MVC),2,WEB-0272-S01;WEB-2414-T,Pola Arsitektur MVC/MVVM,,kemiripan kata (perlu dicek),Pola Arsitektur MVC/MVVM,"diisi Claude, perlu diverifikasi"
+skill,Desain grafis,2,WEB-0355-S01;WEB-2620-T,Perancangan UI/UX,,kemiripan kata (perlu dicek),BARU: Desain Grafis,"diisi Claude, perlu diverifikasi: desain grafis bukan perancangan UI/UX"
+skill,Dukungan kepada pengguna,2,MEN-S0619;MEN-S0396,,,tidak ada kandidat; BARU atau BUANG?,Dukungan Teknis,"diisi Claude, perlu diverifikasi: alias 'support pengguna'"
+skill,Keamanan data,2,JST-82352891-S07;MEN-S0277,Keamanan Informasi,,alias di kamus,Keamanan Informasi,
+skill,Kolaborasi dengan pemangku kepentingan,2,JST-82238890-S07;MEN-S0012,Kerja Sama Tim,,kemiripan kata (perlu dicek),Kerja Sama Tim,"diisi Claude, perlu diverifikasi"
+skill,Manajemen proyek,2,MEN-S0662;WEB-0876-T,Manajemen Proyek,,nama baku,Manajemen Proyek,
+skill,Optimasi kinerja aplikasi,2,MEN-S0037;MEN-S0154,Optimasi Performa Aplikasi,,kemiripan kata (perlu dicek),Optimasi Performa Aplikasi,"diisi Claude, perlu diverifikasi"
+skill,Optimasi kinerja sistem,2,JST-82238890-S07;WEB-0464-S01,Optimasi Performa Aplikasi,,kemiripan kata (perlu dicek),Optimasi Performa Aplikasi,"diisi Claude, perlu diverifikasi: alias 'kinerja sistem'"
+skill,Pembelajaran mesin,2,GLI-3f2b0a4f-T;WEB-2620-T,Machine Learning,,alias di kamus,Machine Learning,
+skill,Pemeliharaan perangkat lunak,2,WEB-0477-S01;MEN-S0711,Pemeliharaan Aplikasi,Pengembangan Perangkat Lunak;Pengujian Perangkat Lunak;Instalasi Perangkat,kemiripan kata (perlu dicek),Pemeliharaan Aplikasi,"diisi Claude, perlu diverifikasi"
+skill,Pemodelan data,2,JST-82238890-S07;WEB-2227-T,Pemodelan Sistem,Pemodelan Prediktif,kemiripan kata (perlu dicek),Perancangan Basis Data,"diisi Claude, perlu diverifikasi: data modeling = merancang struktur data"
+skill,Penanganan masalah,2,MEN-S0619;MEN-S0429,Troubleshooting,,alias di kamus,Troubleshooting,
+skill,Pengelolaan data,2,MEN-S0759;GLI-06026aad-T,Manajemen Basis Data,,alias di kamus,Manajemen Basis Data,
+skill,Pengelolaan database relasional,2,MEN-S0168;WEB-0911-T,Basis Data Relasional,Manajemen Basis Data;Basis Data NoSQL;Perancangan Basis Data,kemiripan kata (perlu dicek),Manajemen Basis Data;Basis Data Relasional,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Pengelolaan kode sumber,2,MEN-S0101;MEN-S0688,Pengembangan Perangkat Lunak,,kemiripan kata (perlu dicek),BARU: Pengelolaan Versi Kode,"diisi Claude, perlu diverifikasi: teks: version control (Git)"
+skill,Pengelolaan komunikasi antarlayanan,2,WEB-2227-T;WEB-2576-T,Komunikasi,,kemiripan kata (perlu dicek),Integrasi Sistem,"diisi Claude, perlu diverifikasi: teks: Kafka/RabbitMQ (pertukaran pesan antarlayanan)"
+skill,Pengelolaan pencadangan data,2,MEN-S0277;MEN-S0246,Manajemen Basis Data,,kemiripan kata (perlu dicek),Manajemen Basis Data,"diisi Claude, perlu diverifikasi: alias 'backup data'"
+skill,Pengemasan aplikasi dalam container,2,MEN-S0102;WEB-0272-S01,,,tidak ada kandidat; BARU atau BUANG?,Containerization,"diisi Claude, perlu diverifikasi"
+skill,Pengembangan aplikasi lintas platform,2,WEB-0573-S03;WEB-0496-S01,Pengembangan Perangkat Lunak,Pengembangan Aplikasi Mobile,kemiripan kata (perlu dicek),Pengembangan Aplikasi Mobile,"diisi Claude, perlu diverifikasi: teks: Flutter/React Native"
+skill,Pengembangan sistem ERP,2,MEN-S0696;WEB-1442-T,Pengembangan Perangkat Lunak,Sistem ERP,kemiripan kata (perlu dicek),Sistem ERP,"diisi Claude, perlu diverifikasi"
+skill,Pengiriman perangkat lunak secara berkelanjutan,2,MEN-S0100;WEB-1280-T,Pengembangan Perangkat Lunak,Pengujian Perangkat Lunak;Instalasi Perangkat;Arsitektur Perangkat Lunak,kemiripan kata (perlu dicek),CI/CD,"diisi Claude, perlu diverifikasi: continuous delivery"
+skill,Pengolahan dan pengelolaan infrastruktur data,2,GLI-331517db-T;MEN-S0724,Administrasi Server,Analisis Data;Manajemen Basis Data;Pemrosesan Big Data,kemiripan kata (perlu dicek),Rekayasa Data,"diisi Claude, perlu diverifikasi: pekerjaan infrastruktur data"
+skill,Pengujian perangkat lunak,2,WEB-0464-S01;MEN-S0680,Pengujian Perangkat Lunak,,nama baku,Pengujian Perangkat Lunak,
+skill,Penyetelan kinerja sistem,2,MEN-S0037;MEN-S0154,Optimasi Performa Aplikasi,,kemiripan kata (perlu dicek),Optimasi Performa Aplikasi,"diisi Claude, perlu diverifikasi"
+skill,Perancangan database,2,MEN-S0168;WEB-0477-S01,Perancangan Basis Data,,alias di kamus,Perancangan Basis Data,
+skill,Perancangan website responsif,2,WEB-2414-T;WEB-2478-T,Desain Responsif,,kemiripan kata (perlu dicek),Desain Responsif,"diisi Claude, perlu diverifikasi"
+skill,Pola perancangan perangkat lunak,2,WEB-0083-S02;WEB-2576-T,Pengembangan Perangkat Lunak,Pengujian Perangkat Lunak;Instalasi Perangkat;Arsitektur Perangkat Lunak,kemiripan kata (perlu dicek),Arsitektur Perangkat Lunak,"diisi Claude, perlu diverifikasi: design patterns paling dekat ke arsitektur perangkat lunak"
+skill,Rekayasa perangkat lunak,2,WEB-0573-S03;WEB-2227-T,Pengembangan Perangkat Lunak,,alias di kamus,Pengembangan Perangkat Lunak,
+skill,Administrasi server,1,MEN-S0244,Administrasi Server,,nama baku,Administrasi Server,
+skill,Analisis biaya,1,JST-82693621-S08,Berpikir Analitis,,kemiripan kata (perlu dicek),BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Analisis bisnis,1,GLI-243c885c-T,Analisis Bisnis,,nama baku,Analisis Bisnis,
+skill,Analisis insiden,1,MEN-S0429,Berpikir Analitis,,kemiripan kata (perlu dicek),Troubleshooting,"diisi Claude, perlu diverifikasi: analisis awal insiden TI"
+skill,Analisis kebutuhan perangkat lunak,1,GLI-243c885c-T,Analisis Kebutuhan,Pengembangan Perangkat Lunak;Pengujian Perangkat Lunak;Instalasi Perangkat,kemiripan kata (perlu dicek),Analisis Kebutuhan,"diisi Claude, perlu diverifikasi"
+skill,Analisis kebutuhan teknis,1,MEN-S0012,Analisis Kebutuhan,,kemiripan kata (perlu dicek),Analisis Kebutuhan,"diisi Claude, perlu diverifikasi"
+skill,Analisis kinerja bisnis,1,JST-82338630-S17,Analisis Bisnis,Analisis Proses Bisnis;Optimasi Performa Aplikasi,kemiripan kata (perlu dicek),Analisis Bisnis,"diisi Claude, perlu diverifikasi"
+skill,Analisis performa website,1,WEB-1950-T,Optimasi Performa Aplikasi,,kemiripan kata (perlu dicek),Optimasi Performa Aplikasi,"diisi Claude, perlu diverifikasi: alias 'kecepatan web'"
+skill,Analisis sistem,1,MEN-S0732,Pemodelan Sistem,,alias di kamus,Pemodelan Sistem,
+skill,Analisis strategis,1,JST-82338630-S17,Berpikir Analitis,,kemiripan kata (perlu dicek),Analisis Bisnis,"diisi Claude, perlu diverifikasi: rekomendasi strategis bisnis"
+skill,Analisis tren,1,JST-82352891-S07,Berpikir Analitis,,kemiripan kata (perlu dicek),Analisis Data,"diisi Claude, perlu diverifikasi"
+skill,Autentikasi,1,MEN-S0085,,,tidak ada kandidat; BARU atau BUANG?,Keamanan Informasi,"diisi Claude, perlu diverifikasi: autentikasi bagian dari keamanan aplikasi"
+skill,Desain multimedia,1,WEB-0355-S01,Perancangan UI/UX,,kemiripan kata (perlu dicek),BARU: Desain Grafis,"diisi Claude, perlu diverifikasi: desain katalog, foto, video promosi"
+skill,Desain website,1,WEB-2414-T,Perancangan UI/UX,,alias di kamus,Perancangan UI/UX,
+skill,Dukungan perangkat keras TI,1,MEN-S0619,Instalasi Perangkat,,kemiripan kata (perlu dicek),Instalasi Perangkat,"diisi Claude, perlu diverifikasi: alias 'perangkat keras'"
+skill,Dukungan perangkat lunak TI,1,MEN-S0619,Pengembangan Perangkat Lunak,Pengujian Perangkat Lunak;Instalasi Perangkat;Arsitektur Perangkat Lunak,kemiripan kata (perlu dicek),Dukungan Teknis,"diisi Claude, perlu diverifikasi"
+skill,Dukungan sistem kasir (POS),1,MEN-S0270,,,tidak ada kandidat; BARU atau BUANG?,Dukungan Teknis,"diisi Claude, perlu diverifikasi: memastikan perangkat kasir berfungsi"
+skill,Dukungan teknis,1,MEN-S0334,Dukungan Teknis,,nama baku,Dukungan Teknis,
+skill,Dukungan untuk tim proyek,1,WEB-0094-S04,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: teks: konsultasi teknologi untuk tim; terlalu umum"
+skill,Eskalasi penanganan insiden,1,MEN-S0429,,,tidak ada kandidat; BARU atau BUANG?,Troubleshooting,"diisi Claude, perlu diverifikasi"
+skill,Fotografi produk,1,WEB-0355-S01,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Freelance project delivery,1,WEB-1950-T,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: status kerja lepas, bukan skill"
+skill,Identifikasi dan penentuan prioritas insiden,1,MEN-S0429,,,tidak ada kandidat; BARU atau BUANG?,Troubleshooting,"diisi Claude, perlu diverifikasi"
+skill,Ilmu data,1,GLI-3f2b0a4f-T,Sains Data,,alias di kamus,Sains Data,
+skill,Instalasi infrastruktur fisik,1,MEN-S0660,Administrasi Server,Instalasi Perangkat,kemiripan kata (perlu dicek),Instalasi Perangkat,"diisi Claude, perlu diverifikasi"
+skill,Instalasi jaringan,1,MEN-S0660,Administrasi Jaringan,,alias di kamus,Administrasi Jaringan,
+skill,Integrasi API,1,MEN-S0317,Perancangan API,,alias di kamus,Perancangan API,
+skill,Integrasi dan pengiriman berkelanjutan (CI/CD),1,WEB-2003-T,CI/CD,,kemiripan kata (perlu dicek),CI/CD,"diisi Claude, perlu diverifikasi"
+skill,Integrasi layanan web,1,MEN-S0330,Komputasi Awan,,kemiripan kata (perlu dicek),Integrasi Sistem,"diisi Claude, perlu diverifikasi: teks: paham SOAP"
+skill,Keamanan aplikasi,1,MEN-S0085,Keamanan Informasi,,alias di kamus,Keamanan Informasi,
+skill,Keamanan jaringan,1,MEN-S0525,Keamanan Informasi,,alias di kamus,Keamanan Informasi,
+skill,Keamanan sistem,1,WEB-0477-S01,Keamanan Informasi,,alias di kamus,Keamanan Informasi,
+skill,Kemampuan belajar dan beradaptasi dengan cepat,1,JST-83455666-S01,Kemauan Belajar,,kemiripan kata (perlu dicek),Kemauan Belajar,"diisi Claude, perlu diverifikasi: alias 'cepat belajar'"
+skill,Kemampuan beradaptasi dengan teknologi,1,JST-82590242-S01,,,tidak ada kandidat; BARU atau BUANG?,Kemauan Belajar,"diisi Claude, perlu diverifikasi"
+skill,Kemampuan berkomunikasi dalam bahasa Inggris,1,WEB-2209-T,Bahasa Inggris,Komunikasi,kemiripan kata (perlu dicek),Bahasa Inggris;Komunikasi,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Kepemimpinan tim,1,GLI-06026aad-T,Kepemimpinan,Kerja Sama Tim,kemiripan kata (perlu dicek),Kepemimpinan,"diisi Claude, perlu diverifikasi: alias 'memimpin tim'"
+skill,Kepemimpinan tim Agile,1,WEB-1008-T,Kepemimpinan,Metodologi Agile,kemiripan kata (perlu dicek),Kepemimpinan;Metodologi Agile,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Kepemimpinan tim engineering,1,WEB-1008-T,Kepemimpinan,,kemiripan kata (perlu dicek),Kepemimpinan,"diisi Claude, perlu diverifikasi"
+skill,Ketelitian terhadap detail,1,WEB-2512-T,Ketelitian,,kemiripan kata (perlu dicek),Ketelitian,"diisi Claude, perlu diverifikasi"
+skill,Kolaborasi dalam analisis bisnis,1,WEB-0567-S02,Kerja Sama Tim,Analisis Bisnis;Analisis Proses Bisnis,kemiripan kata (perlu dicek),Kerja Sama Tim;Analisis Bisnis,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Kolaborasi dalam analisis sistem,1,WEB-0567-S02,Kerja Sama Tim,Pemodelan Sistem,kemiripan kata (perlu dicek),Kerja Sama Tim;Pemodelan Sistem,"diisi Claude, perlu diverifikasi: label gabungan; alias 'analisis sistem'"
+skill,Kolaborasi dalam pengembangan kode,1,MEN-S0688,Kerja Sama Tim,,kemiripan kata (perlu dicek),Kerja Sama Tim,"diisi Claude, perlu diverifikasi"
+skill,Kolaborasi dengan tim backend,1,MEN-S0068,Kerja Sama Tim,,kemiripan kata (perlu dicek),Kerja Sama Tim,"diisi Claude, perlu diverifikasi"
+skill,Kolaborasi dengan tim DevOps,1,MEN-S0429,Kerja Sama Tim,,kemiripan kata (perlu dicek),Kerja Sama Tim,"diisi Claude, perlu diverifikasi"
+skill,Kolaborasi dengan tim frontend,1,MEN-S0156,Kerja Sama Tim,,kemiripan kata (perlu dicek),Kerja Sama Tim,"diisi Claude, perlu diverifikasi"
+skill,Komputasi awan,1,WEB-2576-T,Komputasi Awan,,nama baku,Komputasi Awan,
+skill,Komunikasi dengan pemangku kepentingan,1,WEB-2209-T,Komunikasi,,kemiripan kata (perlu dicek),Komunikasi,"diisi Claude, perlu diverifikasi"
+skill,Komunikasi penjualan,1,MEN-S0302,Komunikasi,,kemiripan kata (perlu dicek),BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Komunikasi tertulis,1,MEN-S0267,Komunikasi,,kemiripan kata (perlu dicek),Komunikasi,"diisi Claude, perlu diverifikasi"
+skill,Konfigurasi aplikasi,1,WEB-2209-T,Administrasi Server,Administrasi Jaringan,kemiripan kata (perlu dicek),Sistem ERP,"diisi Claude, perlu diverifikasi: teks: konfigurasi produk SAP"
+skill,Konfigurasi perangkat jaringan,1,MEN-S0589,Administrasi Jaringan,,kemiripan kata (perlu dicek),Administrasi Jaringan,"diisi Claude, perlu diverifikasi: alias 'konfigurasi jaringan'"
+skill,Konfigurasi sistem,1,WEB-2137-T,Administrasi Server,Administrasi Jaringan;Pemeliharaan Aplikasi,kemiripan kata (perlu dicek),Administrasi Server,"diisi Claude, perlu diverifikasi"
+skill,Konfigurasi sistem ERP,1,WEB-1442-T,Sistem ERP,,kemiripan kata (perlu dicek),Sistem ERP,"diisi Claude, perlu diverifikasi"
+skill,Konsultasi teknologi,1,WEB-0094-S04,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: terlalu umum"
+skill,Konversi model machine learning untuk dijalankan langsung pada perangkat,1,JST-81292043-S13,,,tidak ada kandidat; BARU atau BUANG?,Machine Learning,"diisi Claude, perlu diverifikasi: on-device model conversion"
+skill,Koordinasi dengan pihak bisnis,1,WEB-2209-T,Kerja Sama Tim,,kemiripan kata (perlu dicek),Kerja Sama Tim,"diisi Claude, perlu diverifikasi: alias 'koordinasi'"
+skill,Kunjungan ke pelanggan,1,MEN-S0301,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Kustomisasi Odoo,1,MEN-S0696,,,tidak ada kandidat; BARU atau BUANG?,Sistem ERP,"diisi Claude, perlu diverifikasi: Odoo sudah dicatat di kolom teknologi"
+skill,Manajemen rekayasa perangkat lunak,1,WEB-1008-T,Pengembangan Perangkat Lunak,Instalasi Perangkat;Pengujian Perangkat Lunak;Arsitektur Perangkat Lunak,kemiripan kata (perlu dicek),Kepemimpinan;Pengembangan Perangkat Lunak,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Mendengarkan secara aktif,1,WEB-2205-T,Komunikasi,,kemiripan kata (perlu dicek),Komunikasi,"diisi Claude, perlu diverifikasi: alias 'mendengarkan aktif'"
+skill,Mengajar,1,JST-83455666-S01,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Migrasi database,1,WEB-0911-T,Manajemen Basis Data,Perancangan Basis Data;Basis Data Relasional;Optimasi Query,kemiripan kata (perlu dicek),Manajemen Basis Data,"diisi Claude, perlu diverifikasi"
+skill,Negosiasi komersial,1,MEN-S0302,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Operasional data,1,GLI-31e88df2-T,Dukungan Teknis,,kemiripan kata (perlu dicek),Entri dan Administrasi Data,"diisi Claude, perlu diverifikasi: operasi data harian"
+skill,Operasional database,1,MEN-S0718,Manajemen Basis Data,Perancangan Basis Data;Dukungan Teknis;Basis Data Relasional,kemiripan kata (perlu dicek),Manajemen Basis Data,"diisi Claude, perlu diverifikasi"
+skill,Operasional sistem terintegrasi,1,MEN-S0718,Dukungan Teknis,,kemiripan kata (perlu dicek),Monitoring Sistem;Manajemen Basis Data,"diisi Claude, perlu diverifikasi: teks: mengoperasikan dan memonitor sistem database"
+skill,Operasional TI di lingkungan ritel,1,MEN-S0270,,,tidak ada kandidat; BARU atau BUANG?,Dukungan Teknis,"diisi Claude, perlu diverifikasi: alias 'operasional it'"
+skill,Optimasi aplikasi lintas platform,1,WEB-0477-S01,Optimasi Performa Aplikasi,,kemiripan kata (perlu dicek),Optimasi Performa Aplikasi,"diisi Claude, perlu diverifikasi"
+skill,Optimasi mesin pencari (SEO),1,MEN-S0672,Optimasi Mesin Pencari,,kemiripan kata (perlu dicek),Optimasi Mesin Pencari,"diisi Claude, perlu diverifikasi"
+skill,Optimasi model,1,JST-81292043-S13,Optimasi Performa Aplikasi,Perancangan Basis Data;Optimasi Query,kemiripan kata (perlu dicek),Machine Learning,"diisi Claude, perlu diverifikasi"
+skill,Optimasi query SQL,1,MEN-S0168,Optimasi Query,,kemiripan kata (perlu dicek),Optimasi Query,"diisi Claude, perlu diverifikasi"
+skill,Optimasi SEO pada halaman website (on-page),1,MEN-S0672,,,tidak ada kandidat; BARU atau BUANG?,Optimasi Mesin Pencari,"diisi Claude, perlu diverifikasi"
+skill,Otomatisasi deployment,1,MEN-S0102,Deployment Aplikasi,,kemiripan kata (perlu dicek),Deployment Aplikasi;CI/CD,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Otomatisasi proses build,1,WEB-2137-T,Analisis Proses Bisnis,,kemiripan kata (perlu dicek),CI/CD,"diisi Claude, perlu diverifikasi: build automation"
+skill,Otomatisasi rilis perangkat lunak,1,MEN-S0100,Pengembangan Perangkat Lunak,Pengujian Perangkat Lunak;Instalasi Perangkat;Arsitektur Perangkat Lunak,kemiripan kata (perlu dicek),CI/CD,"diisi Claude, perlu diverifikasi"
+skill,Pelaksanaan dan penyelesaian proyek,1,WEB-2209-T,,,tidak ada kandidat; BARU atau BUANG?,Manajemen Proyek,"diisi Claude, perlu diverifikasi"
+skill,Pelaporan,1,JST-82352891-S07,Pelaporan Data,,alias di kamus,Pelaporan Data,
+skill,Pelaporan pekerjaan,1,MEN-S0267,Pelaporan Data,,kemiripan kata (perlu dicek),Pelaporan Data,"diisi Claude, perlu diverifikasi"
+skill,Pelatihan pengguna,1,WEB-0567-S02,,,tidak ada kandidat; BARU atau BUANG?,Dukungan Teknis,"diisi Claude, perlu diverifikasi"
+skill,Pelayanan pelanggan,1,MEN-S0396,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pemahaman platform mobile,1,WEB-0496-S01,Pengembangan Aplikasi Mobile,,kemiripan kata (perlu dicek),Pengembangan Aplikasi Mobile,"diisi Claude, perlu diverifikasi"
+skill,Pemantauan dan evaluasi,1,GLI-06026aad-T,Monitoring Sistem,,kemiripan kata (perlu dicek),Monitoring Sistem,"diisi Claude, perlu diverifikasi: teks: monitoring and evaluation; alternatif BUANG (konteks program, bukan sistem)"
+skill,Pemantauan database,1,MEN-S0718,Manajemen Basis Data,Monitoring Sistem;Perancangan Basis Data;Basis Data Relasional,kemiripan kata (perlu dicek),Monitoring Sistem;Manajemen Basis Data,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Pemantauan jaringan,1,MEN-S0525,Monitoring Sistem,Administrasi Jaringan,kemiripan kata (perlu dicek),Monitoring Sistem;Administrasi Jaringan,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Pemantauan kinerja sistem,1,MEN-S0603,Monitoring Sistem,Optimasi Performa Aplikasi,kemiripan kata (perlu dicek),Monitoring Sistem,"diisi Claude, perlu diverifikasi"
+skill,Pemantauan server,1,MEN-S0603,Monitoring Sistem,Administrasi Server,kemiripan kata (perlu dicek),Monitoring Sistem;Administrasi Server,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Pemasangan kabel jaringan,1,MEN-S0660,,,tidak ada kandidat; BARU atau BUANG?,Administrasi Jaringan,"diisi Claude, perlu diverifikasi: alias 'instalasi jaringan'"
+skill,Pemasangan kabel listrik,1,MEN-S0660,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pemasaran,1,WEB-0876-T,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pembuatan materi promosi,1,WEB-0355-S01,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pemeliharaan plugin,1,MEN-S0675,Pemeliharaan Aplikasi,,kemiripan kata (perlu dicek),Pemeliharaan Aplikasi,"diisi Claude, perlu diverifikasi"
+skill,Pemeliharaan website,1,MEN-S0675,Pemeliharaan Aplikasi,Pemrograman Web,kemiripan kata (perlu dicek),Pemeliharaan Aplikasi;Pemrograman Web,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Pemeriksaan barang,1,MEN-S0225,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pemeriksaan inventaris,1,MEN-S0225,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pemeriksaan perubahan sistem,1,MEN-S0680,,,tidak ada kandidat; BARU atau BUANG?,Pengujian Perangkat Lunak,"diisi Claude, perlu diverifikasi: pengujian setelah pembaruan sistem"
+skill,Pemrograman dengan pemeriksaan tipe data,1,WEB-1591-T,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: turunan dari TypeScript yang sudah di kolom teknologi"
+skill,Pemrograman frontend,1,WEB-0051-S05,Pengembangan Frontend,Pemrograman Web,kemiripan kata (perlu dicek),Pengembangan Frontend,"diisi Claude, perlu diverifikasi"
+skill,Pemrograman PHP,1,WEB-0272-S01,Pemrograman Web,,kemiripan kata (perlu dicek),Pengembangan Backend,"diisi Claude, perlu diverifikasi: PHP sudah di kolom teknologi"
+skill,Pemrograman web,1,WEB-0083-S02,Pemrograman Web,,nama baku,Pemrograman Web,
+skill,Pemrosesan data,1,JST-82352891-S07,Pemrosesan Big Data,,kemiripan kata (perlu dicek),Analisis Data,"diisi Claude, perlu diverifikasi: alias 'pengolahan data'"
+skill,Penanganan masalah perangkat keras dan perangkat lunak,1,MEN-S0270,Troubleshooting,Instalasi Perangkat,kemiripan kata (perlu dicek),Troubleshooting,"diisi Claude, perlu diverifikasi"
+skill,Penanganan masalah perangkat keras komputer,1,MEN-S0334,Troubleshooting,Instalasi Perangkat,kemiripan kata (perlu dicek),Troubleshooting;Instalasi Perangkat,"diisi Claude, perlu diverifikasi: alias 'perbaikan komputer'"
+skill,Penanganan masalah teknis,1,MEN-S0396,Troubleshooting,,kemiripan kata (perlu dicek),Troubleshooting,"diisi Claude, perlu diverifikasi"
+skill,Pencarian calon pelanggan,1,MEN-S0301,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pencegahan insiden,1,MEN-S0603,,,tidak ada kandidat; BARU atau BUANG?,Monitoring Sistem,"diisi Claude, perlu diverifikasi: teks: memantau server untuk menghindari downtime"
+skill,Pendampingan klien,1,MEN-S0518,,,tidak ada kandidat; BARU atau BUANG?,Dukungan Teknis,"diisi Claude, perlu diverifikasi"
+skill,Pendidikan di bidang teknologi informasi,1,MEN-S0661,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: syarat pendidikan, bukan skill"
+skill,Penentuan harga,1,MEN-S0302,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Penerapan aplikasi di layanan cloud,1,MEN-S0102,Komputasi Awan,Deployment Aplikasi,kemiripan kata (perlu dicek),Deployment Aplikasi;Komputasi Awan,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Penerapan model machine learning,1,MEN-S0724,Machine Learning,,kemiripan kata (perlu dicek),Machine Learning,"diisi Claude, perlu diverifikasi"
+skill,Penerapan pembaruan keamanan,1,MEN-S0675,,,tidak ada kandidat; BARU atau BUANG?,Keamanan Informasi,"diisi Claude, perlu diverifikasi"
+skill,Penerapan perubahan sistem,1,MEN-S0711,Deployment Aplikasi,,kemiripan kata (perlu dicek),Pemeliharaan Aplikasi,"diisi Claude, perlu diverifikasi: teks: perubahan program sesuai kebutuhan"
+skill,Penerapan sistem AI,1,JST-81292043-S13,Kecerdasan Buatan,Deployment Aplikasi,kemiripan kata (perlu dicek),Kecerdasan Buatan,"diisi Claude, perlu diverifikasi"
+skill,Penetapan batas toleransi risiko,1,MEN-S0201,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pengalaman pelanggan,1,WEB-2205-T,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pengelolaan hubungan dengan klien,1,MEN-S0301,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pengelolaan hubungan dengan pemangku kepentingan,1,GLI-243c885c-T,,,tidak ada kandidat; BARU atau BUANG?,Komunikasi,"diisi Claude, perlu diverifikasi"
+skill,Pengelolaan identitas dan hak akses,1,MEN-S0085,Dukungan Teknis,,kemiripan kata (perlu dicek),Keamanan Informasi,"diisi Claude, perlu diverifikasi: teks: authentication"
+skill,Pengelolaan ketersediaan sistem,1,MEN-S0603,,,tidak ada kandidat; BARU atau BUANG?,Monitoring Sistem,"diisi Claude, perlu diverifikasi: uptime server"
+skill,Pengelolaan kinerja jaringan,1,MEN-S0525,Administrasi Jaringan,Optimasi Performa Aplikasi,kemiripan kata (perlu dicek),Administrasi Jaringan,"diisi Claude, perlu diverifikasi"
+skill,Pengelolaan konfigurasi,1,WEB-2137-T,Administrasi Server,Administrasi Jaringan;Manajemen Basis Data,kemiripan kata (perlu dicek),BARU: Manajemen Konfigurasi,"diisi Claude, perlu diverifikasi: configuration management (DevOps)"
+skill,Pengelolaan konfigurasi perangkat lunak,1,MEN-S0315,Instalasi Perangkat,Pengembangan Perangkat Lunak;Pengujian Perangkat Lunak;Arsitektur Perangkat Lunak,kemiripan kata (perlu dicek),CI/CD;BARU: Pengelolaan Versi Kode,"diisi Claude, perlu diverifikasi: teks: continuous integration dan version control"
+skill,Pengelolaan perjanjian tingkat layanan (SLA),1,WEB-2205-T,,,tidak ada kandidat; BARU atau BUANG?,Dukungan Teknis,"diisi Claude, perlu diverifikasi: SLA layanan TI"
+skill,Pengelolaan pipeline data,1,GLI-31e88df2-T,ETL & Pipeline Data,Manajemen Basis Data;CI/CD,kemiripan kata (perlu dicek),ETL & Pipeline Data,"diisi Claude, perlu diverifikasi"
+skill,Pengelolaan produk,1,WEB-0876-T,Manajemen Proyek,Manajemen Basis Data,kemiripan kata (perlu dicek),Manajemen Proyek,"diisi Claude, perlu diverifikasi: pola 'product management' di Project Manager"
+skill,Pengelolaan risiko,1,MEN-S0201,Manajemen Basis Data,,kemiripan kata (perlu dicek),BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pengelolaan server,1,MEN-S0244,Administrasi Server,,alias di kamus,Administrasi Server,
+skill,Pengelolaan teknologi informasi,1,WEB-1505-T,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: IT management terlalu umum"
+skill,Pengelolaan tim lintas fungsi,1,WEB-1008-T,,,tidak ada kandidat; BARU atau BUANG?,Kepemimpinan,"diisi Claude, perlu diverifikasi"
+skill,Pengelolaan website,1,WEB-1950-T,Pemrograman Web,Manajemen Basis Data;Perancangan UI/UX;Administrasi Server,kemiripan kata (perlu dicek),Pemeliharaan Aplikasi;Pemrograman Web,"diisi Claude, perlu diverifikasi: website management"
+skill,Pengembangan AI,1,JST-83433731-S06,Perancangan API,Kecerdasan Buatan;Generative AI,kemiripan kata (perlu dicek),Kecerdasan Buatan,"diisi Claude, perlu diverifikasi"
+skill,Pengembangan aplikasi desktop,1,MEN-S0630,Pengembangan Perangkat Lunak,Pengembangan Aplikasi Mobile,kemiripan kata (perlu dicek),Pengembangan Perangkat Lunak,"diisi Claude, perlu diverifikasi"
+skill,Pengembangan aplikasi mobile dan backend,1,MEN-S0317,Pengembangan Aplikasi Mobile,Pengembangan Backend;Pengembangan Perangkat Lunak,kemiripan kata (perlu dicek),Pengembangan Aplikasi Mobile;Pengembangan Backend,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Pengembangan aplikasi perusahaan,1,MEN-S0696,Pengembangan Perangkat Lunak,Pengembangan Aplikasi Mobile,kemiripan kata (perlu dicek),Pengembangan Perangkat Lunak,"diisi Claude, perlu diverifikasi"
+skill,Pengembangan aplikasi web dengan Java,1,WEB-0521-S01,Pemrograman Web,Pengembangan Perangkat Lunak,kemiripan kata (perlu dicek),Pemrograman Web,"diisi Claude, perlu diverifikasi: Java sudah di kolom teknologi"
+skill,Pengembangan bisnis,1,WEB-0876-T,Analisis Bisnis,Analisis Kebutuhan;Analisis Proses Bisnis;Business Intelligence,kemiripan kata (perlu dicek),BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Pengembangan dengan framework,1,WEB-0083-S02,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: terlalu umum"
+skill,Pengembangan dengan JavaScript,1,WEB-1584-T,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: turunan dari teknologi JavaScript/React yang sudah di kolom teknologi"
+skill,Pengembangan fitur berbasis AI,1,MEN-S0724,,,tidak ada kandidat; BARU atau BUANG?,Kecerdasan Buatan,"diisi Claude, perlu diverifikasi"
+skill,Pengembangan JavaScript di sisi server,1,WEB-1694-T,Pengembangan Backend,,kemiripan kata (perlu dicek),Pengembangan Backend,"diisi Claude, perlu diverifikasi: alias 'sisi server'"
+skill,Pengembangan komponen yang dapat digunakan kembali,1,WEB-0083-S02,,,tidak ada kandidat; BARU atau BUANG?,Clean Code,"diisi Claude, perlu diverifikasi: reusable components; alternatif BUANG"
+skill,Pengembangan konsep,1,MEN-S0355,Pemrograman Berorientasi Objek,Pola Arsitektur MVC/MVVM,kemiripan kata (perlu dicek),BUANG,"diisi Claude, perlu diverifikasi: terlalu umum"
+skill,Pengembangan layanan RESTful,1,WEB-0477-S01,,,tidak ada kandidat; BARU atau BUANG?,Perancangan API,"diisi Claude, perlu diverifikasi"
+skill,Pengembangan perangkat lunak dengan metode Agile,1,MEN-S0662,Pengembangan Perangkat Lunak,Metodologi Agile;SDLC,kemiripan kata (perlu dicek),Pengembangan Perangkat Lunak;Metodologi Agile,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Pengembangan perangkat lunak perusahaan,1,WEB-1442-T,Pengembangan Perangkat Lunak,SDLC;Pengujian Perangkat Lunak;Instalasi Perangkat,kemiripan kata (perlu dicek),Pengembangan Perangkat Lunak,"diisi Claude, perlu diverifikasi"
+skill,Pengembangan pipeline data,1,JST-82238890-S07,ETL & Pipeline Data,Perancangan Basis Data;CI/CD,kemiripan kata (perlu dicek),ETL & Pipeline Data,"diisi Claude, perlu diverifikasi"
+skill,Pengembangan pipeline machine learning,1,MEN-S0724,Machine Learning,,kemiripan kata (perlu dicek),Machine Learning,"diisi Claude, perlu diverifikasi"
+skill,Pengembangan platform pelanggan,1,WEB-2227-T,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: nama tim/produk di judul, bukan skill"
+skill,Pengembangan Progressive Web App (PWA),1,WEB-0129-S09,Pengembangan Aplikasi Mobile,,kemiripan kata (perlu dicek),Pemrograman Web,"diisi Claude, perlu diverifikasi: PWA adalah aplikasi web"
+skill,Pengembangan REST API,1,WEB-0272-S01,Perancangan API,,kemiripan kata (perlu dicek),Perancangan API,"diisi Claude, perlu diverifikasi"
+skill,Pengembangan secara bertahap dan berulang,1,MEN-S0662,,,tidak ada kandidat; BARU atau BUANG?,Metodologi Agile,"diisi Claude, perlu diverifikasi: teks: Agile Development"
+skill,Pengembangan sepanjang siklus hidup perangkat lunak,1,WEB-0464-S01,SDLC,Pengembangan Perangkat Lunak,kemiripan kata (perlu dicek),SDLC,"diisi Claude, perlu diverifikasi"
+skill,Pengendalian kualitas,1,MEN-S0225,Pembersihan Data,,kemiripan kata (perlu dicek),BUANG,"diisi Claude, perlu diverifikasi: teks: pengecekan barang, bukan QA perangkat lunak"
+skill,Penggunaan aplikasi perkantoran,1,WEB-0051-S05,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: tercakup teknologi Microsoft Office di kolom teknologi"
+skill,Penggunaan sistem SAP,1,WEB-2209-T,,,tidak ada kandidat; BARU atau BUANG?,Sistem ERP,"diisi Claude, perlu diverifikasi"
+skill,Pengujian API,1,MEN-S0518,Perancangan API,Pengujian Perangkat Lunak,kemiripan kata (perlu dicek),Pengujian Perangkat Lunak,"diisi Claude, perlu diverifikasi"
+skill,Pengujian penerimaan pengguna (UAT),1,MEN-S0518,Penyusunan Test Case,,kemiripan kata (perlu dicek),Pengujian Perangkat Lunak,"diisi Claude, perlu diverifikasi: UAT"
+skill,Pengujian regresi,1,MEN-S0680,Pengujian Perangkat Lunak,,kemiripan kata (perlu dicek),Pengujian Perangkat Lunak,"diisi Claude, perlu diverifikasi"
+skill,Pengumpulan data,1,JST-82352891-S07,Entri dan Administrasi Data,,alias di kamus,Entri dan Administrasi Data,
+skill,Penilaian lokasi instalasi,1,MEN-S0401,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Penilaian risiko,1,MEN-S0201,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Peninjauan kode program,1,WEB-2003-T,Pengembangan Perangkat Lunak,,kemiripan kata (perlu dicek),Code Review,"diisi Claude, perlu diverifikasi: alias 'meninjau kode'"
+skill,Peninjauan produk,1,WEB-2205-T,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Penjaminan kualitas,1,WEB-2205-T,Pembersihan Data,,kemiripan kata (perlu dicek),Pengujian Perangkat Lunak,"diisi Claude, perlu diverifikasi: Quality Assurance"
+skill,Penjualan,1,WEB-0876-T,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Penulisan dan penggunaan query SQL,1,JST-83455666-S01,,,tidak ada kandidat; BARU atau BUANG?,BARU: Penulisan Query SQL,"diisi Claude, perlu diverifikasi: sama dengan 'Pengambilan data menggunakan query'"
+skill,Penulisan dokumentasi teknis,1,MEN-S0199,Dokumentasi Teknis,,kemiripan kata (perlu dicek),Dokumentasi Teknis,"diisi Claude, perlu diverifikasi"
+skill,Penyesuaian terhadap kebutuhan,1,MEN-S0711,Analisis Kebutuhan,,kemiripan kata (perlu dicek),Analisis Kebutuhan,"diisi Claude, perlu diverifikasi"
+skill,Penyusunan anggaran,1,JST-82693621-S08,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Penyusunan dan penyampaian presentasi,1,JST-82338630-S17,Presentasi,,kemiripan kata (perlu dicek),Presentasi,"diisi Claude, perlu diverifikasi"
+skill,Penyusunan laporan data,1,GLI-06026aad-T,Pelaporan Data,,kemiripan kata (perlu dicek),Pelaporan Data,"diisi Claude, perlu diverifikasi"
+skill,Penyusunan laporan teknis,1,MEN-S0401,Pelaporan Data,,kemiripan kata (perlu dicek),Pelaporan Data,"diisi Claude, perlu diverifikasi"
+skill,Penyusunan penawaran harga,1,MEN-S0302,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Penyusunan prosedur kerja,1,MEN-S0409,Kerja Sama Tim,,kemiripan kata (perlu dicek),Dokumentasi Teknis,"diisi Claude, perlu diverifikasi: teks: mendokumentasi prosedur teknis"
+skill,Penyusunan strategi SEO,1,MEN-S0672,Optimasi Mesin Pencari,,kemiripan kata (perlu dicek),Optimasi Mesin Pencari,"diisi Claude, perlu diverifikasi"
+skill,Perancangan aplikasi web,1,WEB-0477-S01,Pemrograman Web,Pemodelan Sistem,kemiripan kata (perlu dicek),Pemrograman Web;Pemodelan Sistem,"diisi Claude, perlu diverifikasi: alias 'aplikasi web' dan 'perancangan sistem'"
+skill,Perancangan perangkat lunak,1,WEB-2512-T,Pengembangan Perangkat Lunak,Pengujian Perangkat Lunak;Instalasi Perangkat;Arsitektur Perangkat Lunak,kemiripan kata (perlu dicek),Arsitektur Perangkat Lunak,"diisi Claude, perlu diverifikasi"
+skill,Perancangan produk digital,1,MEN-S0355,,,tidak ada kandidat; BARU atau BUANG?,Perancangan UI/UX,"diisi Claude, perlu diverifikasi: teks: konsep visual menjadi produk digital"
+skill,Perancangan sistem,1,MEN-S0732,Pemodelan Sistem,,alias di kamus,Pemodelan Sistem,
+skill,Perancangan sistem dengan ketersediaan tinggi,1,WEB-0464-S01,Pemodelan Sistem,,kemiripan kata (perlu dicek),Arsitektur Perangkat Lunak,"diisi Claude, perlu diverifikasi"
+skill,Perancangan sistem dengan latensi rendah,1,WEB-0464-S01,Pemodelan Sistem,,kemiripan kata (perlu dicek),Arsitektur Perangkat Lunak,"diisi Claude, perlu diverifikasi"
+skill,Perancangan sistem streaming,1,MEN-S0050,Pemodelan Sistem,,kemiripan kata (perlu dicek),Arsitektur Perangkat Lunak,"diisi Claude, perlu diverifikasi"
+skill,Perancangan sistem yang mudah dikembangkan,1,WEB-0477-S01,Pemodelan Sistem,,kemiripan kata (perlu dicek),Arsitektur Perangkat Lunak,"diisi Claude, perlu diverifikasi"
+skill,Perancangan tampilan responsif,1,WEB-0477-S01,Desain Responsif,,kemiripan kata (perlu dicek),Desain Responsif,"diisi Claude, perlu diverifikasi"
+skill,Perancangan visual,1,MEN-S0355,Pemodelan Sistem,,kemiripan kata (perlu dicek),Perancangan UI/UX,"diisi Claude, perlu diverifikasi: alias 'rancangan tampilan'"
+skill,Perancangan yang berfokus pada kebutuhan pengguna,1,MEN-S0355,Analisis Kebutuhan,,kemiripan kata (perlu dicek),Riset Pengguna;Perancangan UI/UX,"diisi Claude, perlu diverifikasi: user-centered design"
+skill,Perbaikan perangkat keras,1,MEN-S0334,Instalasi Perangkat,,kemiripan kata (perlu dicek),Instalasi Perangkat,"diisi Claude, perlu diverifikasi: alias 'perbaikan komputer'"
+skill,Perencanaan keuangan,1,JST-82693621-S08,Manajemen Proyek,,kemiripan kata (perlu dicek),BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Perkiraan biaya,1,JST-82693621-S08,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Perlindungan data,1,MEN-S0246,,,tidak ada kandidat; BARU atau BUANG?,Keamanan Informasi,"diisi Claude, perlu diverifikasi: alias 'pengamanan data'"
+skill,Praktik DevOps,1,WEB-2137-T,Praktik DevOps,,nama baku,Praktik DevOps,
+skill,Prinsip akuntansi,1,WEB-2209-T,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Produksi video,1,WEB-0355-S01,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Protokol komunikasi API,1,MEN-S0330,Komunikasi,,kemiripan kata (perlu dicek),Perancangan API,"diisi Claude, perlu diverifikasi: teks: paham SOAP"
+skill,Rekayasa database,1,WEB-0911-T,Rekayasa Data,Manajemen Basis Data;Perancangan Basis Data;Basis Data Relasional,kemiripan kata (perlu dicek),Manajemen Basis Data;Perancangan Basis Data,"diisi Claude, perlu diverifikasi: label gabungan"
+skill,Rekayasa kecerdasan buatan,1,JST-83433731-S06,Kecerdasan Buatan,Generative AI,kemiripan kata (perlu dicek),Kecerdasan Buatan,"diisi Claude, perlu diverifikasi"
+skill,Riset kata kunci,1,MEN-S0672,,,tidak ada kandidat; BARU atau BUANG?,Optimasi Mesin Pencari,"diisi Claude, perlu diverifikasi: riset kata kunci SEO"
+skill,Riset lokasi,1,JST-82338630-S17,Riset Pengguna,,kemiripan kata (perlu dicek),BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,SEO di luar halaman website (off-page),1,MEN-S0672,,,tidak ada kandidat; BARU atau BUANG?,Optimasi Mesin Pencari,"diisi Claude, perlu diverifikasi"
+skill,Siklus hidup pengembangan perangkat lunak,1,WEB-1280-T,SDLC,,alias di kamus,SDLC,
+skill,Sistem informasi sumber daya manusia,1,WEB-0051-S05,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: dari judul HRIS; teks hanya menyebut Microsoft Office"
+skill,Survei lokasi,1,MEN-S0401,,,tidak ada kandidat; BARU atau BUANG?,BUANG,"diisi Claude, perlu diverifikasi: di luar cakupan kamus TI"
+skill,Technical specification implementation,1,WEB-0521-S01,,,tidak ada kandidat; BARU atau BUANG?,Pengembangan Perangkat Lunak,"diisi Claude, perlu diverifikasi: mengembangkan aplikasi sesuai spesifikasi teknis"
+skill,Validasi kebutuhan,1,MEN-S0050,Pembersihan Data,Analisis Kebutuhan,kemiripan kata (perlu dicek),Analisis Kebutuhan,"diisi Claude, perlu diverifikasi"
+skill,Validasi sistem,1,MEN-S0680,Pembersihan Data,Pemeliharaan Aplikasi,kemiripan kata (perlu dicek),Pengujian Perangkat Lunak,"diisi Claude, perlu diverifikasi: alias 'pengujian sistem'"
+skill,Validasi sistem di lingkungan produksi,1,MEN-S0518,,,tidak ada kandidat; BARU atau BUANG?,Pengujian Perangkat Lunak,"diisi Claude, perlu diverifikasi: teks: uji coba API UAT/produksi"
+role,Software Engineer,12,MEN-S0050;MEN-S0068;MEN-S0101,Software Engineer,,nama baku,Software Engineer,
+role,Analis Data,5,GLI-4d1adfb6-T;GLI-93771d6c-T;JST-82338630-S17,Data Analyst,,terjemahan kata peran (perlu dicek),Data Analyst,"diisi Claude, perlu diverifikasi"
+role,Pengembang Full Stack,5,WEB-0477-S01;WEB-1584-T;WEB-2003-T,Full Stack Developer,Software Engineer,terjemahan kata peran (perlu dicek),Full Stack Developer,"diisi Claude, perlu diverifikasi"
+role,Spesialis Dukungan TI,5,MEN-S0267;MEN-S0388;MEN-S0409,IT Support Specialist,,terjemahan kata peran (perlu dicek),IT Support Specialist,"diisi Claude, perlu diverifikasi"
+role,DevOps Engineer,4,MEN-S0102;MEN-S0315;WEB-2137-T,DevOps Engineer,,nama baku,DevOps Engineer,
+role,Pengembang Frontend,4,WEB-0129-S09;WEB-1591-T;WEB-0051-S05,Frontend Developer,Software Engineer,terjemahan kata peran (perlu dicek),Frontend Developer,"diisi Claude, perlu diverifikasi"
+role,Administrator Database,3,MEN-S0759;MEN-S0246;MEN-S0718,Database Administrator,,terjemahan kata peran (perlu dicek),Database Administrator,"diisi Claude, perlu diverifikasi"
+role,Administrator Sistem,3,MEN-S0244;MEN-S0277;MEN-S0603,Network & System Administrator,,terjemahan kata peran (perlu dicek),Network & System Administrator,"diisi Claude, perlu diverifikasi"
+role,Pengembang Aplikasi,3,WEB-0416-S05;MEN-S0317;WEB-1597-T,Software Engineer,,terjemahan kata peran (perlu dicek),Software Engineer,"diisi Claude, perlu diverifikasi: pola 'application developer'"
+role,Teknisi Dukungan TI,3,MEN-S0334;MEN-S0270;WEB-2205-T,IT Support Specialist,,terjemahan kata peran (perlu dicek),IT Support Specialist,"diisi Claude, perlu diverifikasi"
+role,Administrator Jaringan,2,MEN-S0525;MEN-S0589,Network & System Administrator,,terjemahan kata peran (perlu dicek),Network & System Administrator,"diisi Claude, perlu diverifikasi"
+role,Data Engineer,2,GLI-331517db-T;JST-82238890-S07,Data Engineer,,nama baku,Data Engineer,
+role,Database Engineer,2,MEN-S0168;WEB-0911-T,Database Administrator,,terjemahan kata peran (perlu dicek),Database Administrator,"diisi Claude, perlu diverifikasi: pola 'database engineer' di jobrole.csv"
+role,Insinyur AI,2,JST-83433731-S06;JST-81292043-S13,AI/ML Engineer,,terjemahan kata peran (perlu dicek),AI/ML Engineer,"diisi Claude, perlu diverifikasi"
+role,Pengembang Backend,2,MEN-S0330;WEB-1694-T,Backend Developer,Software Engineer,terjemahan kata peran (perlu dicek),Backend Developer,"diisi Claude, perlu diverifikasi"
+role,Pengembang ERP,2,MEN-S0696;WEB-1442-T,ERP Developer,Software Engineer,terjemahan kata peran (perlu dicek),ERP Developer,"diisi Claude, perlu diverifikasi"
+role,Pengembang Java,2,WEB-0464-S01;WEB-1505-T,Backend Developer,Software Engineer,terjemahan kata peran (perlu dicek),Backend Developer,"diisi Claude, perlu diverifikasi: pola 'java developer' di jobrole.csv"
+role,Pengembang Perangkat Lunak,2,MEN-S0630;MEN-S0711,Software Engineer,,terjemahan kata peran (perlu dicek),Software Engineer,"diisi Claude, perlu diverifikasi"
+role,Pengembang Website,2,WEB-1950-T;WEB-2414-T,Web Developer,Software Engineer,terjemahan kata peran (perlu dicek),Web Developer,"diisi Claude, perlu diverifikasi"
+role,Quality Assurance Engineer,2,MEN-S0518;MEN-S0680,QA Engineer,,terjemahan kata peran (perlu dicek),QA Engineer,"diisi Claude, perlu diverifikasi"
+role,Staf Penjualan,2,MEN-S0301;MEN-S0302,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: bukan peran TI di kamus"
+role,Administrator Website,1,MEN-S0675,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: tidak ada peran kamus yang setara; alternatif Web Developer"
+role,Analis Biaya,1,JST-82693621-S08,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: bukan peran TI di kamus"
+role,Analis Bisnis,1,GLI-243c885c-T,Business Analyst,,terjemahan kata peran (perlu dicek),Business Analyst,"diisi Claude, perlu diverifikasi"
+role,Analis Sistem,1,MEN-S0732,Business Analyst,,terjemahan kata peran (perlu dicek),Business Analyst,"diisi Claude, perlu diverifikasi: pola 'analis sistem' di jobrole.csv"
+role,Analis Sistem Bisnis,1,MEN-S0012,Business Analyst,,terjemahan kata peran (perlu dicek),Business Analyst,"diisi Claude, perlu diverifikasi: pola 'business system analyst'"
+role,Data Operations Engineer,1,GLI-31e88df2-T,Data Engineer,,terjemahan kata peran (perlu dicek),Data Engineer,"diisi Claude, perlu diverifikasi"
+role,Data Scientist,1,GLI-3f2b0a4f-T,Data Scientist,,nama baku,Data Scientist,
+role,Desainer Multimedia,1,WEB-0355-S01,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: desain multimedia bukan UI/UX"
+role,Desainer UI/UX,1,MEN-S0355,UI/UX Designer,,terjemahan kata peran (perlu dicek),UI/UX Designer,"diisi Claude, perlu diverifikasi"
+role,Direktur Engineering,1,WEB-1008-T,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: tidak ada peran kamus yang setara; alternatif Project Manager"
+role,Instruktur Analisis Data,1,JST-83455666-S01,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: peran pengajar; alternatif Data Analyst"
+role,IT Operations Engineer,1,MEN-S0429,IT Support Specialist,,terjemahan kata peran (perlu dicek),IT Support Specialist,"diisi Claude, perlu diverifikasi: pola 'it operations' di jobrole.csv"
+role,IT Solutions Engineer,1,WEB-2209-T,IT Consultant,,terjemahan kata peran (perlu dicek),IT Consultant,"diisi Claude, perlu diverifikasi: pola 'solutions engineer' di jobrole.csv"
+role,Konsultan TI,1,WEB-0094-S04,IT Consultant,,terjemahan kata peran (perlu dicek),IT Consultant,"diisi Claude, perlu diverifikasi"
+role,Koordinator Data,1,GLI-06026aad-T,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: judul 'Data Lead' tidak ada di kamus; alternatif Data Analyst"
+role,Machine Learning Engineer,1,MEN-S0724,AI/ML Engineer,,terjemahan kata peran (perlu dicek),AI/ML Engineer,"diisi Claude, perlu diverifikasi"
+role,Manajer Proyek TI,1,WEB-0876-T,Project Manager,,terjemahan kata peran (perlu dicek),Project Manager,"diisi Claude, perlu diverifikasi"
+role,Manajer Risiko,1,MEN-S0201,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: bukan peran TI di kamus"
+role,Pengembang .NET,1,WEB-2576-T,Backend Developer,Software Engineer,terjemahan kata peran (perlu dicek),Backend Developer,"diisi Claude, perlu diverifikasi: pola '.net developer' di jobrole.csv"
+role,Pengembang Aplikasi Mobile,1,WEB-0496-S01,Mobile Developer,Software Engineer,terjemahan kata peran (perlu dicek),Mobile Developer,"diisi Claude, perlu diverifikasi"
+role,Pengembang Backend Java,1,WEB-0521-S01,Backend Developer,Software Engineer,terjemahan kata peran (perlu dicek),Backend Developer,"diisi Claude, perlu diverifikasi"
+role,Pengembang PHP,1,WEB-0272-S01,Backend Developer,Software Engineer,terjemahan kata peran (perlu dicek),Backend Developer,"diisi Claude, perlu diverifikasi: pola 'php developer' di jobrole.csv"
+role,Pengembang Web .NET,1,WEB-0083-S02,Backend Developer,Web Developer;Software Engineer,terjemahan kata peran (perlu dicek),Web Developer,"diisi Claude, perlu diverifikasi: label menyebut 'Web'; alternatif Backend Developer (pola '.net')"
+role,Penulis Dokumentasi Teknis,1,MEN-S0199,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: tidak ada peran kamus yang setara"
+role,Petugas Pemeriksa Kualitas,1,MEN-S0225,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: pemeriksaan barang, bukan QA perangkat lunak"
+role,Programmer .NET,1,WEB-0567-S02,Backend Developer,Software Engineer,terjemahan kata peran (perlu dicek),Backend Developer,"diisi Claude, perlu diverifikasi: pola '.net developer' di jobrole.csv"
+role,Security Engineer,1,MEN-S0085,Security Engineer,,nama baku,Security Engineer,
+role,Spesialis SEO,1,MEN-S0672,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: tidak ada peran SEO di kamus"
+role,Teknisi Jaringan,1,MEN-S0660,,,tidak ada peran kamus yang cocok; Unknown?,Network & System Administrator,"diisi Claude, perlu diverifikasi: alternatif IT Support Specialist (pola 'teknisi')"
+role,Teknisi TI dan Jaringan,1,MEN-S0401,IT Support Specialist,,terjemahan kata peran (perlu dicek),IT Support Specialist,"diisi Claude, perlu diverifikasi"
+role,Tenaga Profesional TI,1,MEN-S0661,,,tidak ada peran kamus yang cocok; Unknown?,Unknown,"diisi Claude, perlu diverifikasi: terlalu umum"
