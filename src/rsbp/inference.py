@@ -22,6 +22,8 @@ KEY_COLUMN = {
 }
 MIN_WEIGHT = 3
 LIMIT = 10
+# R4: skor = jumlah NPMI lima pemicu terkuat, yaitu persis pemicu yang ditampilkan sebagai alasan ("karena").
+TOP_TRIGGERS = 5
 # Ambang R3 (lihat core_skill_threshold dan docs/laporan/bab-irisan-agil.md untuk uji sensitivitas).
 CORE_QUANTILE = 0.75
 CORE_MIN_FREQUENCY = 3
@@ -66,7 +68,7 @@ def core_skill_threshold(frequencies: list[int], role_entries: int) -> tuple[int
 
 
 def _count_entries(path: Path) -> int:
-    """N untuk lift R4: jumlah entri dalam cakupan (basis frekuensi simpul dan bobot co-occurrence)."""
+    """N untuk skor R4: jumlah entri dalam cakupan (basis frekuensi simpul dan bobot co-occurrence)."""
     if not path.exists():
         return 0
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -76,6 +78,18 @@ def _count_entries(path: Path) -> int:
 def lift(weight: int, freq_x: int, freq_y: int, total: int) -> float:
     """Berapa kali x dan y muncul bersama dibanding bila keduanya independen."""
     return weight * total / (freq_x * freq_y) if freq_x and freq_y else 0.0
+
+
+def npmi(weight: int, freq_x: int, freq_y: int, total: int) -> float:
+    """PMI ternormalisasi (Bouma, 2009): ln(lift) / ln(N / bobot), dalam rentang [-1, 1].
+
+    1 = x dan y selalu muncul bersama, 0 = independen, negatif = saling menghindari. Pembagi
+    ln(N / bobot) membesar untuk pasangan langka, sehingga lift tinggi dari segelintir entri
+    (efek AJAX) tidak lagi mendominasi, dan nilai per pemicu terbatas di 1.
+    """
+    if not (weight and freq_x and freq_y) or weight >= total:
+        return 0.0
+    return math.log(lift(weight, freq_x, freq_y, total)) / math.log(total / weight)
 
 
 class OfflineGraph:
@@ -154,10 +168,12 @@ class OfflineGraph:
 
     def complementary(self, role: str, min_frequency: int, min_weight: int, limit: int,
                       total_entries: int | None = None, **_):
-        """R4: skor = jumlah lift y terhadap setiap kebutuhan kuat x (bobot >= min_weight).
+        """R4: skor = jumlah NPMI y terhadap lima kebutuhan kuat x terkuatnya (bobot >= min_weight).
 
-        Bobot mentah memihak skill generik (hub) yang muncul di mana-mana; lift membaginya dengan
-        frekuensi kedua entitas sehingga yang naik adalah asosiasi yang lebih kuat dari kebetulan.
+        Bobot mentah memihak skill generik (hub). Jumlah lift memihak entitas langka yang ikut di
+        daftar tag panjang (efek AJAX: 21 entri, 19 pemicu). NPMI menormalkan kelangkaan, dan hanya
+        TOP_TRIGGERS pemicu terkuat yang dijumlahkan sehingga keluasan dukungan tidak mendominasi
+        (Objective-C tetap pelengkap Mobile Developer). Skor = jumlah nilai pemicu di kolom "karena".
         """
         total = total_entries or self.total_entries
         freq = lambda node: int(self.nodes[node]["frequency"] or 0)
@@ -166,16 +182,19 @@ class OfflineGraph:
             for end, e in self._role_edges(role, kind):
                 required[end] = int(e["frequency"])
         triggers = [node for node, f in required.items() if f >= min_frequency]
-        scores, reasons = defaultdict(float), defaultdict(dict)
+        reasons = defaultdict(dict)
         for x in triggers:
             for y, weight in self.cooc.get(x, {}).items():
                 if weight >= min_weight and required.get(y, 0) < min_frequency:
-                    value = lift(weight, freq(x), freq(y), total)
-                    scores[y] += value
-                    reasons[y][x[1]] = value
-        rows = [{"rekomendasi": y[1], "jenis": y[0], "skor": round(s, 3), "jumlah_pemicu": len(reasons[y]),
-                 "karena": [n for n, _ in sorted(reasons[y].items(), key=lambda t: (-t[1], t[0]))][:5]}
-                for y, s in scores.items()]
+                    reasons[y][x[1]] = npmi(weight, freq(x), freq(y), total)
+        rows = []
+        for y, by_trigger in reasons.items():
+            ranked = sorted(by_trigger.items(), key=lambda t: (-t[1], t[0]))[:TOP_TRIGGERS]
+            score = 0.0
+            for _, value in ranked:          # urutan penjumlahan sama dengan reduce() di Cypher
+                score += value
+            rows.append({"rekomendasi": y[1], "jenis": y[0], "skor": round(score, 3),
+                         "jumlah_pemicu": len(by_trigger), "karena": [name for name, _ in ranked]})
         return sorted(rows, key=lambda r: (-r["skor"], r["rekomendasi"]))[:limit]
 
     def top_skills(self, role: str, **_):

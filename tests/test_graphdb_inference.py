@@ -6,7 +6,8 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from rsbp.graphdb import SCHEMA, check_graph_csv, edge_query, import_graph, node_query, schema_statements
-from rsbp.inference import KEY_COLUMN, OfflineGraph, core_skill_threshold, evaluate_tests, load_queries
+from rsbp.inference import (KEY_COLUMN, OfflineGraph, core_skill_threshold, evaluate_tests, lift,
+                            load_queries, npmi, TOP_TRIGGERS)
 
 NODE_FIELDS = ["label", "name", "level", "frequency", "frequency_primary", "entries", "origin"]
 EDGE_FIELDS = ["type", "start_label", "start_name", "end_label", "end_name", "frequency",
@@ -123,9 +124,9 @@ class InferenceTests(unittest.TestCase):
         recs = self.graph.complementary("Backend Developer", min_frequency=3, min_weight=3, limit=10)
         self.assertEqual({r["rekomendasi"] for r in recs}, {"MySQL", "React"})
 
-    def test_complementary_ranks_by_lift_not_hub_weight(self):
+    def test_complementary_ranks_by_npmi_not_hub_weight(self):
         # Hub: Komunikasi muncul di 100 dari 200 entri dan bersama kedua pemicu (bobot mentah 5+5=10).
-        # Redis spesifik: 4 entri, bersama Laravel 3 kali (bobot mentah 3). Lift membalik urutannya.
+        # Redis spesifik: 4 entri, bersama Laravel 3 kali (bobot mentah 3). NPMI membalik urutannya.
         nodes = NODES + [("Skill", "Komunikasi", "", 100), ("Technology", "Redis", "", 4)]
         edges = EDGES + [("CO_OCCURS_WITH", "Skill", "Perancangan API", "Skill", "Komunikasi", 5),
                          ("CO_OCCURS_WITH", "Technology", "Laravel", "Skill", "Komunikasi", 5),
@@ -137,8 +138,48 @@ class InferenceTests(unittest.TestCase):
         order = [r["rekomendasi"] for r in recs]
         self.assertLess(order.index("Redis"), order.index("Komunikasi"))
         redis = next(r for r in recs if r["rekomendasi"] == "Redis")
-        self.assertAlmostEqual(redis["skor"], round(3 * 200 / (8 * 4), 3))   # lift = w·N/(f_Laravel·f_Redis)
+        self.assertAlmostEqual(redis["skor"], round(npmi(3, 8, 4, 200), 3))   # f_Laravel = 8, f_Redis = 4
         self.assertEqual(redis["karena"], ["Laravel"])
+
+    def test_complementary_does_not_favour_rare_tag_list_entity(self):
+        # Efek AJAX: entitas langka (5 entri) yang selalu ikut di daftar tag bersama kedua pemicu
+        # menang dengan jumlah lift (6 + 6 > 5 + 5), padahal MongoDB didukung 20 entri per pemicu.
+        freq = {"Perancangan API": 100, "Laravel": 100}
+        nodes = [(lb, n, lv, freq.get(n, f)) for lb, n, lv, f in NODES]
+        nodes += [("Technology", "AJAX", "", 5), ("Technology", "MongoDB", "", 40)]
+        edges = EDGES + [("CO_OCCURS_WITH", "Skill", "Perancangan API", "Technology", "AJAX", 3),
+                         ("CO_OCCURS_WITH", "Technology", "Laravel", "Technology", "AJAX", 3),
+                         ("CO_OCCURS_WITH", "Skill", "Perancangan API", "Technology", "MongoDB", 20),
+                         ("CO_OCCURS_WITH", "Technology", "Laravel", "Technology", "MongoDB", 20)]
+        self.assertGreater(2 * lift(3, 100, 5, 1000), 2 * lift(20, 100, 40, 1000))
+        with tempfile.TemporaryDirectory() as folder:
+            graph = OfflineGraph(*write_graph(Path(folder), nodes, edges), total_entries=1000)
+            recs = graph.complementary("Backend Developer", min_frequency=3, min_weight=3, limit=10)
+        order = [r["rekomendasi"] for r in recs]
+        self.assertLess(order.index("MongoDB"), order.index("AJAX"))
+
+    def test_complementary_sums_only_strongest_triggers(self):
+        # Tujuh pemicu (frekuensi 100); Go muncul bersama semuanya. Skor = jumlah NPMI lima terkuat,
+        # dan kelima pemicu itulah yang menjadi alasan.
+        names = [f"Skill {i}" for i in range(7)]
+        weights = [9, 8, 7, 6, 5, 4, 3]
+        nodes = NODES + [("Skill", n, "", 100) for n in names] + [("Technology", "Go", "", 50)]
+        edges = EDGES + [("REQUIRES_SKILL", "JobRole", "Backend Developer", "Skill", n, 5) for n in names]
+        edges += [("CO_OCCURS_WITH", "Skill", n, "Technology", "Go", w) for n, w in zip(names, weights)]
+        with tempfile.TemporaryDirectory() as folder:
+            graph = OfflineGraph(*write_graph(Path(folder), nodes, edges), total_entries=1000)
+            recs = graph.complementary("Backend Developer", min_frequency=3, min_weight=3, limit=10)
+        go = next(r for r in recs if r["rekomendasi"] == "Go")
+        self.assertEqual(go["jumlah_pemicu"], 7)
+        self.assertEqual(go["karena"], names[:TOP_TRIGGERS])
+        expected = sum(npmi(w, 100, 50, 1000) for w in weights[:TOP_TRIGGERS])
+        self.assertAlmostEqual(go["skor"], round(expected, 3))
+
+    def test_npmi_bounds(self):
+        self.assertAlmostEqual(npmi(10, 10, 10, 1000), 1.0)          # selalu bersama
+        self.assertAlmostEqual(npmi(10, 100, 100, 1000), 0.0)        # independen: lift 1
+        self.assertLess(npmi(3, 500, 500, 1000), 0)                  # lebih jarang dari kebetulan
+        self.assertEqual(npmi(0, 10, 10, 1000), 0.0)
 
     def test_default_threshold_has_floor(self):
         self.assertEqual(core_skill_threshold([1, 1, 2], 10)[0], 3)

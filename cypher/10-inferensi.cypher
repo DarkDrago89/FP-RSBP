@@ -42,8 +42,10 @@ ORDER BY frekuensi DESC, skill;
 // name: complementary
 // Aturan 4 - Skill/teknologi pelengkap: berasosiasi kuat (CO_OCCURS_WITH) dengan entitas yang
 // dibutuhkan peran, tetapi entitas itu sendiri belum menjadi kebutuhan kuat peran tersebut.
-// Skor = jumlah lift terhadap setiap pemicu: lift = bobot * N / (frek_x * frek_y), N = $total_entries.
-// Bobot mentah memihak skill generik (hub); lift membaginya dengan frekuensi kedua entitas.
+// Skor = jumlah NPMI lima pemicu terkuat (persis yang ditampilkan di kolom karena), dengan
+// NPMI = ln(lift) / ln(N / bobot), lift = bobot * N / (frek_x * frek_y) dan N = $total_entries.
+// Bobot mentah memihak skill generik (hub); jumlah lift memihak entitas langka dari daftar tag
+// panjang (efek AJAX); NPMI terbatas di [-1, 1], dan lima pemicu membatasi pengaruh keluasan.
 MATCH (r:JobRole {name: $role})-[q:REQUIRES_SKILL|USES_TECH]->(x)
 WHERE q.frequency >= $min_frequency
 MATCH (x)-[c:CO_OCCURS_WITH]-(y)
@@ -51,10 +53,13 @@ WHERE (y:Skill OR y:Technology) AND c.weight >= $min_weight
 OPTIONAL MATCH (r)-[q2:REQUIRES_SKILL|USES_TECH]->(y)
 WITH y, c, x, q2
 WHERE q2 IS NULL OR q2.frequency < $min_frequency
-WITH y, x, toFloat(c.weight) * $total_entries / (x.frequency * y.frequency) AS lift
-ORDER BY lift DESC, x.name
-RETURN y.name AS rekomendasi, labels(y)[0] AS jenis, round(sum(lift), 3) AS skor,
-       count(DISTINCT x) AS jumlah_pemicu, collect(x.name)[..5] AS karena
+WITH y, x, log(toFloat(c.weight) * $total_entries / (x.frequency * y.frequency))
+            / log(toFloat($total_entries) / c.weight) AS npmi
+ORDER BY npmi DESC, x.name
+WITH y, collect(npmi) AS nilai, collect(x.name) AS pemicu
+RETURN y.name AS rekomendasi, labels(y)[0] AS jenis,
+       round(reduce(s = 0.0, v IN nilai[..5] | s + v), 3) AS skor,
+       size(pemicu) AS jumlah_pemicu, pemicu[..5] AS karena
 ORDER BY skor DESC, rekomendasi
 LIMIT $limit;
 

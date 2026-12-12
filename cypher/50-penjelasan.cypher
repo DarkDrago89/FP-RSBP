@@ -63,8 +63,9 @@ RETURN s.name AS skill, r.name AS peran, frekuensi, r.frequency AS entri_peran, 
             ELSE 'Proporsi di bawah ambang' END AS alasan;
 
 // name: jelaskan_pelengkap
-// E4 - Pelengkap: skor = jumlah lift terhadap kebutuhan kuat peran (frekuensi >= ambang), dengan
-// lift = bobot * N / (frek_x * frek_y) dan N = $total_entries; pemicu diurutkan dari lift terbesar.
+// E4 - Pelengkap: skor = jumlah NPMI lima kebutuhan kuat peran (frekuensi >= ambang) terkuat, dengan
+// NPMI = ln(lift) / ln(N / bobot), lift = bobot * N / (frek_x * frek_y) dan N = $total_entries;
+// pemicu diurutkan dari NPMI terbesar, dan lima teratas itulah yang ditampilkan sebagai alasan.
 // Peringkat dihitung di antara semua calon seperti aturan complementary (urut skor lalu nama).
 MATCH (r:JobRole {name: $role}), (y {name: $entity}) WHERE y:Skill OR y:Technology
 CALL (r) {
@@ -72,9 +73,11 @@ CALL (r) {
   MATCH (x)-[c:CO_OCCURS_WITH]-(z) WHERE (z:Skill OR z:Technology) AND c.weight >= $min_weight
   OPTIONAL MATCH (r)-[q2:REQUIRES_SKILL|USES_TECH]->(z)
   WITH z, x, c, q2 WHERE q2 IS NULL OR q2.frequency < $min_frequency
-  WITH z, x, toFloat(c.weight) * $total_entries / (x.frequency * z.frequency) AS lift
-  ORDER BY lift DESC, x.name
-  RETURN z.name AS nama, round(sum(lift), 3) AS skor, collect(x.name) AS pemicu
+  WITH z, x, log(toFloat(c.weight) * $total_entries / (x.frequency * z.frequency))
+             / log(toFloat($total_entries) / c.weight) AS npmi
+  ORDER BY npmi DESC, x.name
+  WITH z, collect(npmi) AS nilai, collect(x.name) AS pemicu
+  RETURN z.name AS nama, round(reduce(s = 0.0, v IN nilai[..5] | s + v), 3) AS skor, pemicu
 }
 WITH r, y, collect({nama: nama, skor: skor, pemicu: pemicu}) AS semua
 WITH r, y, semua, head([s IN semua WHERE s.nama = y.name]) AS e
@@ -114,8 +117,12 @@ OPTIONAL MATCH p = (s)-[:PART_OF]->(:Domain)-[:ISA*0..]->(akar:Domain) WHERE NOT
 RETURN r, s, q, p;
 
 // name: graf_penjelasan_pelengkap
-// Gambar E4: kebutuhan kuat peran yang memicu rekomendasi, dan bobot co-occurrence-nya
-// (lift tiap pasangan ada di tabel jelaskan_pelengkap).
+// Gambar E4: lima kebutuhan kuat peran terkuat (NPMI tertinggi) yang membentuk skor rekomendasi,
+// beserta bobot co-occurrence-nya; sama dengan kolom karena di tabel jelaskan_pelengkap.
 MATCH (r:JobRole {name: $role})-[q:REQUIRES_SKILL|USES_TECH]->(x)-[c:CO_OCCURS_WITH]-(y {name: $entity})
 WHERE q.frequency >= $min_frequency AND c.weight >= $min_weight
+WITH r, q, x, c, y, log(toFloat(c.weight) * $total_entries / (x.frequency * y.frequency))
+                    / log(toFloat($total_entries) / c.weight) AS npmi
+ORDER BY npmi DESC, x.name
+LIMIT 5
 RETURN r, q, x, c, y;
