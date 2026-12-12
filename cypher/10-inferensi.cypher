@@ -7,6 +7,7 @@
 //   :param min_share => 0.05
 //   :param min_weight => 3
 //   :param limit => 10
+//   :param total_entries => 9710
 // Hasil inferensi dihitung saat kueri (tidak disimpan sebagai relasi baru) agar
 // kandidat hasil penalaran tidak tercampur dengan bukti eksplisit.
 
@@ -39,8 +40,10 @@ RETURN s.name AS skill, q.frequency AS frekuensi, round(proporsi, 4) AS proporsi
 ORDER BY frekuensi DESC, skill;
 
 // name: complementary
-// Aturan 4 - Skill/teknologi pelengkap: berbobot CO_OCCURS_WITH tinggi dengan entitas yang
+// Aturan 4 - Skill/teknologi pelengkap: berasosiasi kuat (CO_OCCURS_WITH) dengan entitas yang
 // dibutuhkan peran, tetapi entitas itu sendiri belum menjadi kebutuhan kuat peran tersebut.
+// Skor = jumlah lift terhadap setiap pemicu: lift = bobot * N / (frek_x * frek_y), N = $total_entries.
+// Bobot mentah memihak skill generik (hub); lift membaginya dengan frekuensi kedua entitas.
 MATCH (r:JobRole {name: $role})-[q:REQUIRES_SKILL|USES_TECH]->(x)
 WHERE q.frequency >= $min_frequency
 MATCH (x)-[c:CO_OCCURS_WITH]-(y)
@@ -48,8 +51,10 @@ WHERE (y:Skill OR y:Technology) AND c.weight >= $min_weight
 OPTIONAL MATCH (r)-[q2:REQUIRES_SKILL|USES_TECH]->(y)
 WITH y, c, x, q2
 WHERE q2 IS NULL OR q2.frequency < $min_frequency
-RETURN y.name AS rekomendasi, labels(y)[0] AS jenis, sum(c.weight) AS skor,
-       count(DISTINCT x) AS jumlah_pemicu, collect(DISTINCT x.name)[..5] AS karena
+WITH y, x, toFloat(c.weight) * $total_entries / (x.frequency * y.frequency) AS lift
+ORDER BY lift DESC, x.name
+RETURN y.name AS rekomendasi, labels(y)[0] AS jenis, round(sum(lift), 3) AS skor,
+       count(DISTINCT x) AS jumlah_pemicu, collect(x.name)[..5] AS karena
 ORDER BY skor DESC, rekomendasi
 LIMIT $limit;
 

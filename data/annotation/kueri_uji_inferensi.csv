@@ -31,3 +31,84 @@ T29,complementary,Data Analyst,,nonempty,,Peran dengan data memiliki rekomendasi
 T30,complementary,Data Analyst,,not_contains,Analisis Data,Skill yang sudah inti tidak direkomendasikan sebagai pelengkap
 T31,complementary_technology,,Python,nonempty,,Python memiliki teknologi yang muncul bersama
 T32,complementary_technology,,Python,not_contains,Python,Tidak ada self-loop pada CO_OCCURS_WITH
+T33,domain_inheritance,,Kotlin,contains,Programming Language,R1 multi-induk: Kotlin juga mewarisi induk pertamanya (Programming Language)
+T34,domain_inheritance,,Kotlin,contains,Software Development,R1 multi-induk: kedua jalur Kotlin bertemu di domain akar Software Development
+T35,domain_inheritance,,Firebase,contains,Cloud Computing,R1 multi-induk: Firebase ISA Cloud Platform ISA Cloud Computing
+T36,domain_inheritance,,Firebase,contains,Mobile Development,R1 multi-induk: Firebase juga ISA Mobile Development
+T37,domain_inheritance,,Splunk,contains,Cybersecurity,R1 multi-induk: Splunk ISA Security Tool ISA Cybersecurity
+T38,domain_inheritance,,Docker,not_contains,Cloud Computing,R1 negatif: Docker hanya di bawah DevOps; Cloud Computing bukan leluhurnya
+T39,domain_inheritance,,Figma,not_contains,Software Development,R1 negatif: Figma berada di pohon Design bukan Software Development
+T40,implicit_technology,Backend Developer,,eksplisit,Laravel,R2 status: Laravel lazim disebut di lowongan backend sehingga harus eksplisit
+T41,implicit_technology,DevOps Engineer,,eksplisit,Docker,R2 status: Docker lazim disebut di lowongan DevOps sehingga harus eksplisit
+T42,implicit_technology,Data Analyst,,eksplisit,Looker Studio,R2 status: Looker Studio disebut di lowongan analis data
+T43,implicit_technology,DevOps Engineer,,kandidat,Mercurial,R2 status: Mercurial hampir tidak dipakai; hanya kandidat dari taksonomi bukan kebutuhan pasti
+T44,implicit_technology,Data Analyst,,contains,Microsoft Excel,Spreadsheet Tool di bawah Data Analytics
+T45,core_skill,Data Analyst,,contains,Visualisasi Data,Visualisasi data adalah kompetensi utama analis data
+T46,implicit_technology,Data Analyst,,not_contains,Docker,Docker ada di DevOps bukan domain Data Analyst
+T47,implicit_technology,Business Analyst,,contains,Jira,Business Analyst REQUIRES_DOMAIN Project Management (Project Management Tool)
+T48,core_skill,Business Analyst,,contains,Analisis Proses Bisnis,Pemetaan proses bisnis inti Business Analyst
+T49,implicit_technology,Business Analyst,,not_contains,Kubernetes,Kubernetes ada di DevOps
+T50,core_skill,Project Manager,,contains,Manajemen Proyek,Manajemen proyek inti Project Manager
+T51,implicit_technology,Project Manager,,contains,Jira,Jira adalah Project Management Tool
+T52,core_skill,Project Manager,,not_contains,Pengembangan Frontend,Pengembangan frontend bukan inti Project Manager
+T53,core_skill,Data Annotator,,contains,Anotasi Data,Anotasi data inti Data Annotator
+T54,implicit_technology,Data Annotator,,contains,Label Studio,Label Studio adalah ML Library di bawah Machine Learning & AI
+T55,implicit_technology,Data Annotator,,not_contains,Laravel,Laravel ada di Backend
+T56,core_skill,Backend Developer,,contains,Pengembangan Backend,Pengembangan backend inti Backend Developer
+T57,core_skill,Backend Developer,,not_contains,Perancangan UI/UX,Desain UI/UX bukan inti Backend Developer
+T58,implicit_technology,Frontend Developer,,contains,React,React ISA Frontend Framework ISA Frontend
+T59,implicit_technology,Frontend Developer,,not_contains,Kubernetes,Kubernetes ada di DevOps
+T60,implicit_technology,Full Stack Developer,,contains,React,Full Stack REQUIRES_DOMAIN Frontend
+T61,core_skill,Full Stack Developer,,contains,Pengembangan Full Stack,Pengembangan full stack inti Full Stack Developer
+T62,implicit_technology,Full Stack Developer,,not_contains,Figma,Figma ada di UI/UX Design yang bukan domain Full Stack
+T63,implicit_technology,Web Developer,,contains,WordPress,WordPress adalah CMS di bawah Backend
+T64,core_skill,Web Developer,,contains,Pemrograman Web,Pemrograman web inti Web Developer
+T65,implicit_technology,Web Developer,,not_contains,Flutter,Flutter ada di Mobile Development
+T66,core_skill,UI/UX Designer,,contains,Perancangan UI/UX,Perancangan UI/UX inti UI/UX Designer
+T67,implicit_technology,UI/UX Designer,,contains,Adobe XD,Adobe XD adalah Design Tool
+T68,core_skill,UI/UX Designer,,not_contains,Pengembangan Backend,Pengembangan backend bukan inti desainer
+T69,implicit_technology,Data Engineer,,contains,Apache Airflow,Airflow adalah Big Data & Pipeline Tool
+T70,core_skill,Data Engineer,,contains,Data Warehousing,Gudang data inti Data Engineer
+T71,implicit_technology,Data Engineer,,not_contains,Figma,Figma ada di UI/UX Design
+T72,core_skill,Data Scientist,,contains,Machine Learning,Machine learning inti Data Scientist
+T73,implicit_technology,Data Scientist,,contains,Scikit-learn,Scikit-learn adalah ML Library
+T74,implicit_technology,Data Scientist,,not_contains,Laravel,Laravel ada di Backend
+T75,core_skill,AI/ML Engineer,,contains,Machine Learning,Machine learning inti AI/ML Engineer
+T76,implicit_technology,AI/ML Engineer,,contains,PyTorch,PyTorch adalah ML Library
+T77,implicit_technology,AI/ML Engineer,,not_contains,Tableau,Tableau ada di Data Analytics yang bukan domain AI/ML Engineer
+T78,core_skill,Database Administrator,,contains,Manajemen Basis Data,Manajemen basis data inti DBA
+T79,implicit_technology,Database Administrator,,contains,PostgreSQL,PostgreSQL adalah Relational Database
+T80,implicit_technology,Database Administrator,,not_contains,React,React ada di Frontend
+T81,core_skill,DevOps Engineer,,contains,CI/CD,CI/CD inti DevOps Engineer
+T82,implicit_technology,DevOps Engineer,,contains,Terraform,Terraform adalah Infrastructure as Code
+T83,implicit_technology,DevOps Engineer,,not_contains,Figma,Figma ada di UI/UX Design
+T84,core_skill,Cloud Engineer,,contains,Komputasi Awan,Komputasi awan inti Cloud Engineer
+T85,implicit_technology,Cloud Engineer,,contains,Google Cloud Platform,GCP adalah Cloud Platform
+T86,implicit_technology,Cloud Engineer,,not_contains,Tableau,Tableau ada di Data Analytics
+T87,core_skill,Security Engineer,,contains,Keamanan Informasi,Keamanan informasi inti Security Engineer
+T88,implicit_technology,Security Engineer,,contains,Burp Suite,Burp Suite adalah Security Tool
+T89,implicit_technology,Security Engineer,,not_contains,React,React ada di Frontend
+T90,core_skill,Network & System Administrator,,contains,Administrasi Jaringan,Administrasi jaringan inti peran ini
+T91,implicit_technology,Network & System Administrator,,contains,Mikrotik,Mikrotik adalah Network Technology
+T92,implicit_technology,Network & System Administrator,,not_contains,Tableau,Tableau ada di Data Analytics
+T93,core_skill,IT Support Specialist,,contains,Dukungan Teknis,Dukungan teknis inti IT Support
+T94,core_skill,IT Support Specialist,,contains,Troubleshooting,Troubleshooting inti IT Support
+T95,implicit_technology,IT Support Specialist,,not_contains,Apache Spark,Spark ada di Data Engineering
+T96,core_skill,Software Engineer,,contains,Pengembangan Perangkat Lunak,Pengembangan perangkat lunak inti Software Engineer
+T97,implicit_technology,Software Engineer,,contains,Java,Java adalah Programming Language
+T98,implicit_technology,Software Engineer,,not_contains,Figma,Figma ada di UI/UX Design
+T99,core_skill,Mobile Developer,,contains,Pengembangan Aplikasi Mobile,Pengembangan aplikasi mobile inti Mobile Developer
+T100,implicit_technology,Mobile Developer,,contains,Flutter,Flutter adalah Mobile Framework
+T101,implicit_technology,Mobile Developer,,not_contains,Tableau,Tableau ada di Data Analytics
+T102,implicit_technology,QA Engineer,,contains,Selenium,Selenium adalah Testing Tool
+T103,core_skill,QA Engineer,,contains,Pengujian Otomatis,Otomasi pengujian lazim diminta untuk QA
+T104,implicit_technology,QA Engineer,,not_contains,Laravel,Laravel ada di Backend
+T105,core_skill,ERP Developer,,contains,Sistem ERP,Sistem ERP inti ERP Developer
+T106,implicit_technology,ERP Developer,,contains,Odoo,Odoo adalah ERP & CRM Platform
+T107,implicit_technology,ERP Developer,,not_contains,Figma,Figma ada di UI/UX Design
+T108,core_skill,IT Consultant,,contains,Komunikasi,Konsultan TI harus berkomunikasi dengan klien
+T109,implicit_technology,IT Consultant,,contains,SAP,SAP adalah ERP & CRM Platform
+T110,implicit_technology,IT Consultant,,not_contains,Docker,Docker ada di DevOps
+T111,complementary,Backend Developer,,not_contains,Analisis Data,R4 negatif: skill generik (hub) tidak boleh menjadi pelengkap Backend Developer
+T112,complementary,Data Analyst,,not_contains,Pengembangan Perangkat Lunak,R4 negatif: skill generik (hub) tidak boleh menjadi pelengkap Data Analyst
+T113,complementary,Frontend Developer,,nonempty,,R4: peran dengan data memiliki pelengkap

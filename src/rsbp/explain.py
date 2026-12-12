@@ -31,6 +31,10 @@ def _read(path: Path) -> list[dict]:
         return list(csv.DictReader(stream))
 
 
+def _num(value: float) -> str:
+    return f"{value:.1f}".replace(".", ",")
+
+
 def _fmt(value: float) -> str:
     return f"{value:.1%}".replace(".", ",")
 
@@ -125,9 +129,9 @@ class Explainer:
         rows = {r["rekomendasi"]: r for r in self.graph.complementary(**params)}
         if name in rows:
             row = rows[name]
-            text = (f"{name} sering muncul bersama kebutuhan kuat {role} ({', '.join(row['karena'])}) dengan "
-                    f"skor bobot co-occurrence {row['skor']}, tetapi belum menjadi kebutuhan kuat peran ini, "
-                    f"sehingga direkomendasikan sebagai pelengkap.")
+            text = (f"{name} berasosiasi kuat dengan kebutuhan kuat {role} ({', '.join(row['karena'])}): "
+                    f"jumlah lift {_num(row['skor'])}, artinya muncul bersama lebih sering daripada kebetulan. "
+                    f"Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap.")
             return {"aturan": RULES["R4"], "hasil": True, "alasan": text,
                     "angka": {"skor": row["skor"], "karena": row["karena"], "jumlah_pemicu": row["jumlah_pemicu"]}}
         kind = "REQUIRES_SKILL" if label == "Skill" else "USES_TECH"
@@ -136,7 +140,7 @@ class Explainer:
             text = f"{name} sudah menjadi kebutuhan kuat {role} (frekuensi {freq}), jadi bukan pelengkap."
         else:
             text = (f"{name} tidak masuk {params['limit']} pelengkap teratas {role}: bobot co-occurrence-nya "
-                    f"dengan kebutuhan kuat peran ini kurang dari {params['min_weight']} atau kalah skor.")
+                    f"dengan kebutuhan kuat peran ini kurang dari {params['min_weight']} atau jumlah lift-nya kalah.")
         return {"aturan": RULES["R4"], "hasil": False, "alasan": text, "angka": {"frekuensi_peran": freq}}
 
     def _r5(self, role: str, limit: int = 1) -> dict:
@@ -223,7 +227,7 @@ class Explainer:
                           or "tidak ada") + "."},
             {"aturan": RULES["R4"], "hasil": bool(complementary), "angka": {"pelengkap": complementary},
              "alasan": "Pelengkap teratas: " + ("; ".join(
-                 f"{r['rekomendasi']} (skor {r['skor']}, karena {', '.join(r['karena'][:3])})"
+                 f"{r['rekomendasi']} (lift {_num(r['skor'])}, karena {', '.join(r['karena'][:3])})"
                  for r in complementary) or "tidak ada") + "."},
         ]
         return {"pertanyaan": f"Apa kebutuhan peran {role}, dan mengapa?", "peran": role, "entitas": None,

@@ -123,6 +123,23 @@ class InferenceTests(unittest.TestCase):
         recs = self.graph.complementary("Backend Developer", min_frequency=3, min_weight=3, limit=10)
         self.assertEqual({r["rekomendasi"] for r in recs}, {"MySQL", "React"})
 
+    def test_complementary_ranks_by_lift_not_hub_weight(self):
+        # Hub: Komunikasi muncul di 100 dari 200 entri dan bersama kedua pemicu (bobot mentah 5+5=10).
+        # Redis spesifik: 4 entri, bersama Laravel 3 kali (bobot mentah 3). Lift membalik urutannya.
+        nodes = NODES + [("Skill", "Komunikasi", "", 100), ("Technology", "Redis", "", 4)]
+        edges = EDGES + [("CO_OCCURS_WITH", "Skill", "Perancangan API", "Skill", "Komunikasi", 5),
+                         ("CO_OCCURS_WITH", "Technology", "Laravel", "Skill", "Komunikasi", 5),
+                         ("CO_OCCURS_WITH", "Technology", "Laravel", "Technology", "Redis", 3)]
+        with tempfile.TemporaryDirectory() as folder:
+            graph = OfflineGraph(*write_graph(Path(folder), nodes, edges), total_entries=200)
+            recs = graph.complementary("Backend Developer", min_frequency=3, min_weight=3, limit=10,
+                                       total_entries=200)
+        order = [r["rekomendasi"] for r in recs]
+        self.assertLess(order.index("Redis"), order.index("Komunikasi"))
+        redis = next(r for r in recs if r["rekomendasi"] == "Redis")
+        self.assertAlmostEqual(redis["skor"], round(3 * 200 / (8 * 4), 3))   # lift = w·N/(f_Laravel·f_Redis)
+        self.assertEqual(redis["karena"], ["Laravel"])
+
     def test_default_threshold_has_floor(self):
         self.assertEqual(core_skill_threshold([1, 1, 2], 10)[0], 3)
         self.assertEqual(core_skill_threshold([], 0)[1], 1.0)

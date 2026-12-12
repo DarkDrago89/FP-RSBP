@@ -43,7 +43,8 @@ def main() -> int:
         for role in roles:
             params = role_parameters(x.graph, role)
             base = {"role": role, "min_frequency": params["min_frequency"], "min_share": params["min_share"],
-                    "min_weight": params["min_weight"], "limit": params["limit"]}
+                    "min_weight": params["min_weight"], "limit": params["limit"],
+                    "total_entries": params["total_entries"]}
             summary = {c["aturan"][:2]: c for c in x.explain(role)["kesimpulan"]}
             e5 = run("jelaskan_peran", **base)
             if {r["domain"] for r in e5} != set(summary["R1"]["angka"]["domain_peran"]) or \

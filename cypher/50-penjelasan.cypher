@@ -63,16 +63,18 @@ RETURN s.name AS skill, r.name AS peran, frekuensi, r.frequency AS entri_peran, 
             ELSE 'Proporsi di bawah ambang' END AS alasan;
 
 // name: jelaskan_pelengkap
-// E4 - Pelengkap: skor = jumlah bobot CO_OCCURS_WITH dengan kebutuhan kuat peran (frekuensi >= ambang),
-// peringkat dihitung di antara semua calon seperti aturan complementary (urut skor lalu nama).
+// E4 - Pelengkap: skor = jumlah lift terhadap kebutuhan kuat peran (frekuensi >= ambang), dengan
+// lift = bobot * N / (frek_x * frek_y) dan N = $total_entries; pemicu diurutkan dari lift terbesar.
+// Peringkat dihitung di antara semua calon seperti aturan complementary (urut skor lalu nama).
 MATCH (r:JobRole {name: $role}), (y {name: $entity}) WHERE y:Skill OR y:Technology
 CALL (r) {
   MATCH (r)-[q:REQUIRES_SKILL|USES_TECH]->(x) WHERE q.frequency >= $min_frequency
   MATCH (x)-[c:CO_OCCURS_WITH]-(z) WHERE (z:Skill OR z:Technology) AND c.weight >= $min_weight
   OPTIONAL MATCH (r)-[q2:REQUIRES_SKILL|USES_TECH]->(z)
   WITH z, x, c, q2 WHERE q2 IS NULL OR q2.frequency < $min_frequency
-  WITH z, x, c ORDER BY x.name
-  RETURN z.name AS nama, sum(c.weight) AS skor, collect(DISTINCT x.name) AS pemicu
+  WITH z, x, toFloat(c.weight) * $total_entries / (x.frequency * z.frequency) AS lift
+  ORDER BY lift DESC, x.name
+  RETURN z.name AS nama, round(sum(lift), 3) AS skor, collect(x.name) AS pemicu
 }
 WITH r, y, collect({nama: nama, skor: skor, pemicu: pemicu}) AS semua
 WITH r, y, semua, head([s IN semua WHERE s.nama = y.name]) AS e
@@ -112,7 +114,8 @@ OPTIONAL MATCH p = (s)-[:PART_OF]->(:Domain)-[:ISA*0..]->(akar:Domain) WHERE NOT
 RETURN r, s, q, p;
 
 // name: graf_penjelasan_pelengkap
-// Gambar E4: kebutuhan kuat peran yang memicu rekomendasi, dan bobot co-occurrence-nya.
+// Gambar E4: kebutuhan kuat peran yang memicu rekomendasi, dan bobot co-occurrence-nya
+// (lift tiap pasangan ada di tabel jelaskan_pelengkap).
 MATCH (r:JobRole {name: $role})-[q:REQUIRES_SKILL|USES_TECH]->(x)-[c:CO_OCCURS_WITH]-(y {name: $entity})
 WHERE q.frequency >= $min_frequency AND c.weight >= $min_weight
 RETURN r, q, x, c, y;

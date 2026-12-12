@@ -151,7 +151,7 @@ class ExplanationCypherTests(unittest.TestCase):
                     "jelaskan_pelengkap", "jelaskan_peran", "graf_penjelasan_teknologi",
                     "graf_penjelasan_skill", "graf_penjelasan_pelengkap"}
         self.assertEqual(set(queries), expected)
-        allowed = {"role", "entity", "min_frequency", "min_share", "min_weight", "limit"}
+        allowed = {"role", "entity", "min_frequency", "min_share", "min_weight", "limit", "total_entries"}
         for name, query in queries.items():
             self.assertTrue(set(re.findall(r"\$(\w+)", query)) <= allowed, name)
             self.assertNotIn("CALL {", query, f"{name}: pakai CALL (var) {{...}} (Neo4j 5)")
