@@ -1,9 +1,8 @@
 # Draf Bab — Skema Semantic Network
 
-Penulis bagian: Andie. Angka diambil dari Neo4j sesudah impor graf integrasi pra-beku
-(kamus Technology Agil + kamus Skill Andie, 11 Desember 2026, `import_version 3d535a55a29c4bad`).
-Angka final diperbarui setelah Pradipta membekukan `kamus-v2-final` dan Hisyam melakukan impor
-final. Jalankan ulang `scripts/gambar_skema.py`, maka gambar dan tabel diperbarui otomatis.
+Penulis bagian: Andie. Angka diambil dari Neo4j sesudah impor final kamus beku v2
+(12 Desember 2026, `import_version 75bd87253a232b1d`) dan dicocokkan dengan keluaran
+`scripts/gambar_skema.py` (`reports/skema_neo4j.md`).
 
 ## 3.4 Skema Semantic Network
 
@@ -14,28 +13,28 @@ final. Jalankan ulang `scripts/gambar_skema.py`, maka gambar dan tabel diperbaru
 | --- | ---: | --- |
 | JobRole | 23 | Backend Developer, Data Analyst, QA Engineer |
 | Domain | 55 | Backend, Data Analytics, Backend Framework |
-| Skill | 89 | Perancangan API, Manajemen Basis Data, Rekayasa Data |
-| Technology | 287 | Laravel, PostgreSQL, Docker, Python |
+| Skill | 90 | Perancangan API, Manajemen Basis Data, Rekayasa Data |
+| Technology | 294 | Laravel, PostgreSQL, Docker, Python |
 
 **Relasi.**
 
 | Relasi | Asal → Tujuan | Jumlah | Asal data | Properti |
 | --- | --- | ---: | --- | --- |
-| `ISA` | Technology → Domain | 295 | Kurasi taksonomi | — |
+| `ISA` | Technology → Domain | 302 | Kurasi taksonomi | — |
 | `ISA` | Domain → Domain | 49 | Kurasi taksonomi | — |
-| `PART_OF` | Skill → Domain | 89 | Kurasi kamus skill | — |
+| `PART_OF` | Skill → Domain | 90 | Kurasi kamus skill | — |
 | `REQUIRES_DOMAIN` | JobRole → Domain | 46 | Aturan peran (kurasi) | — |
-| `REQUIRES_SKILL` | JobRole → Skill | 975 | Agregasi entri | `frequency`, `frequency_primary`, `explicit_frequency` |
-| `USES_TECH` | JobRole → Technology | 1.045 | Agregasi entri | `frequency` |
-| `USES_TECH` | Skill → Technology | 335 | Pola "skill + menggunakan + teknologi" | `frequency` |
-| `CO_OCCURS_WITH` | Skill/Technology ↔ Skill/Technology | 10.044 | Satu pasangan unik per entri | `weight` |
+| `REQUIRES_SKILL` | JobRole → Skill | 988 | Agregasi entri | `frequency`, `frequency_primary`, `explicit_frequency` |
+| `USES_TECH` | JobRole → Technology | 1.059 | Agregasi entri | `frequency` |
+| `USES_TECH` | Skill → Technology | 336 | Pola "skill + menggunakan + teknologi" | `frequency` |
+| `CO_OCCURS_WITH` | Skill/Technology ↔ Skill/Technology | 10.087 | Satu pasangan unik per entri | `weight` |
 
 ![Skema semantic network di Neo4j](../../reports/figures/skema_neo4j.png)
 
 *Gambar 3.x. Skema yang diambil dari Neo4j (`db.schema.visualization()` beserta jumlah relasi per
 pasangan label). `CO_OCCURS_WITH` disimpan sekali per pasangan dengan urutan kanonis, sehingga
 panahnya hanya menunjukkan arah penyimpanan. Secara makna relasi ini tak berarah. Rinciannya:
-Skill–Skill 2.116, Skill–Technology 4.666, Technology–Technology 3.262.*
+Skill–Skill 2.115, Skill–Technology 4.663, Technology–Technology 3.309.*
 
 **Taksonomi tiga tingkat.**
 - Level 1 terdiri atas 6 domain akar: Software Development, Data & AI, Infrastructure &

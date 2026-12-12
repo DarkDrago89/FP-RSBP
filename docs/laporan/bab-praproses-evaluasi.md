@@ -88,7 +88,7 @@ yang ditemukan dipetakan sebagai alias eksplisit di kamus.
 
 ## 3.3 (bagian) Kamus Technology
 
-Kamus Technology (`resource/dictionaries/technology.csv`) berisi **287 teknologi** dengan nama
+Kamus Technology (`resource/dictionaries/technology.csv`) berisi **294 teknologi** (kamus beku v2, 12 Des 2026) dengan nama
 baku, daftar alias, dan satu atau dua kategori induk (`ISA`) pada taksonomi domain. Contohnya,
 `JS`, `Javascript`, dan `Java Script` dinormalisasi menjadi **JavaScript**, sedangkan `Lavarel`
 menjadi **Laravel**. Alias pendek yang ambigu (Go, R, C) hanya diterima bila muncul sebagai item
