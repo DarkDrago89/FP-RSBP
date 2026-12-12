@@ -311,9 +311,13 @@ def validate_annotation(path: Path, knowledge=None, split_path: Path = ANNOTATIO
 
 
 def resolve_conflict(kind: str, a: set[str], b: set[str]) -> set[str] | None:
-    """Kebijakan pra-isi saat anotator A dan B berbeda. ``None`` = harus didiskusikan."""
-    # TODO(human): tentukan kebijakan adjudikasi untuk perbedaan anotator.
-    # Default sementara: semua perbedaan dibiarkan kosong untuk didiskusikan bersama.
+    """Kebijakan pra-isi saat anotator A dan B berbeda. ``None`` = harus didiskusikan.
+
+    Ditetapkan 12 Des 2026: **tidak ada perbedaan yang diputuskan otomatis**, untuk semua jenis label.
+    Irisan A∩B akan menurunkan recall gold secara sistematis, gabungan A∪B menaikkan entitas yang hanya
+    dilihat satu orang, dan keduanya berarti label gold dibuat tanpa keputusan anotator. Baris yang
+    sepakat sudah terisi otomatis; perbedaan diputuskan bersama dengan pedoman anotasi.
+    """
     return None
 
 
