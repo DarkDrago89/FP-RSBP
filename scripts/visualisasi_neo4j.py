@@ -143,8 +143,10 @@ def draw(graph: nx.MultiGraph, key: str, title: str, out: Path, note: str | None
             ax.text(x * 1.06, y * 1.06, name, rotation=angle + (180 if flip else 0), rotation_mode="anchor",
                     ha="right" if flip else "left", va="center", fontsize=8.5, color=INK)
         elif key in ("S1", "S3"):  # di bawah simpul, berlatar putih supaya tidak tertimpa garis
-            ax.text(x, y - 0.025, name, ha="center", va="top", fontsize=8.5, color=INK,
-                    bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.9))
+            # jarak dalam poin (bukan satuan data) agar label tidak menutupi simpul pada gambar pendek
+            ax.annotate(name, (x, y), xytext=(0, -11), textcoords="offset points", ha="center", va="top",
+                        fontsize=8.5, color=INK,
+                        bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.9))
         else:
             ax.text(x, y - 0.06, name, ha="center", va="top", fontsize=8, color=INK,
                     bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.8))
