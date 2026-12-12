@@ -98,6 +98,8 @@ powershell -ExecutionPolicy Bypass -File scripts\run_pipeline.ps1 -Offline   # t
 | Inferensi | `rsbp infer` (`--offline` tanpa Neo4j) | `reports/inference/`, kueri uji |
 | Analisis jaringan | `rsbp network [--write-neo4j]` | `reports/network/`, `reports/figures/` |
 | Penjelasan (explanation & justification) | `rsbp explain --role "<peran>" [--entity <nama>] [--teks]` | `reports/explanation/*.md`: jalur penalaran 5 aturan + kalimat lowongan asli. Versi Neo4j Browser: `cypher/50-penjelasan.cypher` (`jelaskan_*` tabel, `graf_*` gambar), dicek dengan `scripts/cek_kueri_penjelasan.py`. Panduan: `docs/panduan/penjelasan-rsbp-explain.md` (perintah, penjelasan ke-23 peran, contoh per entitas) dan `docs/panduan/kueri-penjelasan-neo4j.md` (Neo4j Browser) |
+| Hasil per irisan (pembagian v2) | `scripts/kerja_irisan.py`, `scripts/tulis_bab_irisan.py` (butuh Neo4j) | `docs/laporan/irisan/<n>-<anggota>.md` (semua aturan, kesimpulan janggal, penjelasan, gambar jalur, sentralitas) dan draf `docs/laporan/bab-irisan-<anggota>.md` |
+| Perubahan kamus v2 | `scripts/perubahan_kamus_irisan.py` (idempoten) | kamus beku; dasar keputusan di `docs/review/tinjauan-evidence-irisan.md` |
 | Evaluasi | `scripts/anotasi_silang.py gabung`, `scripts/minggu2.ps1 [-Final]` (`eval-validate`, `eval-agreement`, `eval-adjudicate`, `eval-score`, `eval-tables`) | `reports/evaluation/` (butuh label manual) |
 
 Kamus kurasi ada di `resource/dictionaries/` (domain, technology, skill, jobrole).
