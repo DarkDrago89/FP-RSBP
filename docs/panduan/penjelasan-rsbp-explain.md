@@ -1,8 +1,9 @@
 # Panduan `rsbp explain`: explanation & justification
 
 > Panduan memakai perintah `rsbp explain` untuk menjawab *mengapa* sistem menyimpulkan sebuah
-> kebutuhan peran, lengkap dengan penjelasan semua peran dan contoh per entitas. Versi Word (contoh):
-> `Contoh-Hasil-Explain-FP-RSBP.docx`. Penjelasan yang sama di Neo4j Browser ada di
+> kebutuhan peran, lengkap dengan penjelasan semua peran dan contoh per entitas. Versi Word
+> `Contoh-Hasil-Explain-FP-RSBP.docx` dibuat sebelum R4 diganti ke NPMI (12 Des), jadi angka dan
+> pelengkap R4 di sana sudah usang; pakai panduan ini. Penjelasan yang sama di Neo4j Browser ada di
 > [kueri-penjelasan-neo4j.md](kueri-penjelasan-neo4j.md).
 
 Data: kamus beku v2, 12 Desember 2026 (23 JobRole, 90 Skill, 294 Technology). Semua contoh
@@ -100,8 +101,10 @@ rsbp explain --role "Cloud Engineer" --entity "Git" --teks > hasil-git.md
   (minimal 3), dan proporsi minimal 5%. Karena itu Data Analyst memakai ambang 20, sedangkan QA Engineer 3.
 - **Status R2:** *eksplisit* berarti teknologi pernah disebut bersama peran (ada bukti); *kandidat*
   berarti hanya disimpulkan dari taksonomi dan **bukan kebutuhan pasti**.
-- **Skor R4** adalah jumlah *lift* terhadap kebutuhan kuat peran: lift = bobot × N / (frekuensi x × frekuensi y).
-  Nilai di atas 1 berarti dua entitas muncul bersama lebih sering daripada kebetulan.
+- **Skor R4** adalah jumlah *NPMI* terhadap lima kebutuhan kuat peran terkuat, yaitu pemicu yang ditulis
+  di dalam kurung. NPMI = ln(lift) / ln(N / bobot), dengan lift = bobot × N / (frekuensi x × frekuensi y).
+  NPMI per pemicu bernilai −1 sampai 1: 0 berarti independen, positif berarti muncul bersama lebih sering
+  daripada kebetulan, 1 berarti selalu bersama. Karena itu skor R4 paling besar 5.
 - Di bagian justifikasi, kata yang **ditebalkan** (`[[...]]` pada keluaran teks) adalah penyebutan yang dikenali
   sistem pada kalimat asli. Kalimat korpus primer didahulukan, dan kalimat split test tidak ditampilkan.
 - Salah eja di kalimat asli tetap dikenali lewat alias kamus (contoh: *Lavarel* → Laravel).
@@ -114,28 +117,28 @@ lengkapnya. *Ambang R3* adalah frekuensi minimal dan proporsi minimal agar sebua
 | Peran | Irisan (anggota) | Entri | Domain | Teknologi eksplisit / kandidat | Ambang R3 | Skill inti | Pelengkap teratas |
 |---|---|---:|---|:---:|---|---:|---|
 | [AI/ML Engineer](#peran-ai-ml-engineer) | Data Engineering & AI (Pradipta) | 616 | Machine Learning & AI, Programming Language | 30 / 22 | ≥ 12; ≥ 5% | 8 | Keras |
-| [Backend Developer](#peran-backend-developer) | Web & Desain (Andie) | 960 | Backend, Database, Programming Language | 63 / 26 | ≥ 26; ≥ 5% | 5 | AJAX |
-| [Business Analyst](#peran-business-analyst) | Data & Bisnis (Agil) | 75 | Business Analysis, Project Management | 1 / 8 | ≥ 6; ≥ 5% | 11 | Jira |
-| [Cloud Engineer](#peran-cloud-engineer) | Infrastruktur & Keamanan (Hisyam) | 17 | Cloud Computing, DevOps | 6 / 29 | ≥ 3; ≥ 5% | 3 | Amazon Redshift |
+| [Backend Developer](#peran-backend-developer) | Web & Desain (Andie) | 960 | Backend, Database, Programming Language | 63 / 26 | ≥ 26; ≥ 5% | 5 | jQuery |
+| [Business Analyst](#peran-business-analyst) | Data & Bisnis (Agil) | 75 | Business Analysis, Project Management | 1 / 8 | ≥ 6; ≥ 5% | 11 | Arsitektur Perangkat Lunak |
+| [Cloud Engineer](#peran-cloud-engineer) | Infrastruktur & Keamanan (Hisyam) | 17 | Cloud Computing, DevOps | 6 / 29 | ≥ 3; ≥ 5% | 3 | Kubernetes |
 | [Data Analyst](#peran-data-analyst) | Data & Bisnis (Agil) | 1812 | Data Analytics, Database | 23 / 13 | ≥ 21; ≥ 5% | 6 | Matplotlib |
-| [Data Annotator](#peran-data-annotator) | Data & Bisnis (Agil) | 16 | Machine Learning & AI | 0 / 25 | ≥ 6; ≥ 5% | 2 | Hugging Face |
+| [Data Annotator](#peran-data-annotator) | Data & Bisnis (Agil) | 16 | Machine Learning & AI | 0 / 25 | ≥ 6; ≥ 5% | 2 | Machine Learning |
 | [Data Engineer](#peran-data-engineer) | Data Engineering & AI (Pradipta) | 1002 | Cloud Computing, Data Engineering, Database | 38 / 11 | ≥ 20; ≥ 5% | 6 | Amazon Redshift |
-| [Data Scientist](#peran-data-scientist) | Data Engineering & AI (Pradipta) | 791 | Data Analytics, Machine Learning & AI | 19 / 26 | ≥ 14; ≥ 5% | 6 | Matplotlib |
-| [Database Administrator](#peran-database-administrator) | Data Engineering & AI (Pradipta) | 54 | Database | 8 / 8 | ≥ 3; ≥ 5% | 3 | Cassandra |
+| [Data Scientist](#peran-data-scientist) | Data Engineering & AI (Pradipta) | 791 | Data Analytics, Machine Learning & AI | 19 / 26 | ≥ 14; ≥ 5% | 6 | Microsoft Excel |
+| [Database Administrator](#peran-database-administrator) | Data Engineering & AI (Pradipta) | 54 | Database | 8 / 8 | ≥ 3; ≥ 5% | 3 | Optimasi Query |
 | [DevOps Engineer](#peran-devops-engineer) | Infrastruktur & Keamanan (Hisyam) | 56 | Cloud Computing, DevOps | 12 / 23 | ≥ 3; ≥ 5% | 13 | Kubernetes |
-| [ERP Developer](#peran-erp-developer) | Rekayasa PL & Enterprise (Maulana) | 171 | Backend, Enterprise Systems | 12 / 41 | ≥ 4; ≥ 5% | 3 | Phabricator |
-| [Frontend Developer](#peran-frontend-developer) | Web & Desain (Andie) | 504 | Frontend, Programming Language, UI/UX Design | 32 / 23 | ≥ 9; ≥ 5% | 5 | AJAX |
-| [Full Stack Developer](#peran-full-stack-developer) | Web & Desain (Andie) | 422 | Backend, Database, Frontend | 46 / 36 | ≥ 9; ≥ 5% | 6 | AJAX |
-| [IT Consultant](#peran-it-consultant) | Rekayasa PL & Enterprise (Maulana) | 246 | Business Analysis, Enterprise Systems | 2 / 5 | ≥ 5; ≥ 5% | 4 | Hugging Face |
-| [IT Support Specialist](#peran-it-support-specialist) | Infrastruktur & Keamanan (Hisyam) | 84 | IT Support, Networking & System Administration | 3 / 16 | ≥ 3; ≥ 5% | 4 | jQuery |
+| [ERP Developer](#peran-erp-developer) | Rekayasa PL & Enterprise (Maulana) | 171 | Backend, Enterprise Systems | 12 / 41 | ≥ 4; ≥ 5% | 3 | jQuery |
+| [Frontend Developer](#peran-frontend-developer) | Web & Desain (Andie) | 504 | Frontend, Programming Language, UI/UX Design | 32 / 23 | ≥ 9; ≥ 5% | 5 | Laravel |
+| [Full Stack Developer](#peran-full-stack-developer) | Web & Desain (Andie) | 422 | Backend, Database, Frontend | 46 / 36 | ≥ 9; ≥ 5% | 6 | Bootstrap |
+| [IT Consultant](#peran-it-consultant) | Rekayasa PL & Enterprise (Maulana) | 246 | Business Analysis, Enterprise Systems | 2 / 5 | ≥ 5; ≥ 5% | 4 | Amazon Redshift |
+| [IT Support Specialist](#peran-it-support-specialist) | Infrastruktur & Keamanan (Hisyam) | 84 | IT Support, Networking & System Administration | 3 / 16 | ≥ 3; ≥ 5% | 4 | JavaScript |
 | [Mobile Developer](#peran-mobile-developer) | Rekayasa PL & Enterprise (Maulana) | 401 | Mobile Development, Programming Language | 22 / 15 | ≥ 9; ≥ 5% | 2 | Objective-C |
-| [Network & System Administrator](#peran-network-system-administrator) | Infrastruktur & Keamanan (Hisyam) | 66 | Networking & System Administration | 11 / 8 | ≥ 3; ≥ 5% | 7 | Bash |
-| [Project Manager](#peran-project-manager) | Data & Bisnis (Agil) | 68 | Business Analysis, Project Management | 2 / 7 | ≥ 5; ≥ 5% | 8 | Jira |
-| [QA Engineer](#peran-qa-engineer) | Rekayasa PL & Enterprise (Maulana) | 51 | Quality Assurance | 7 / 10 | ≥ 3; ≥ 5% | 8 | Praktik DevOps |
-| [Security Engineer](#peran-security-engineer) | Infrastruktur & Keamanan (Hisyam) | 59 | Cybersecurity, Networking & System Administration | 4 / 24 | ≥ 3; ≥ 5% | 6 | Firewall |
-| [Software Engineer](#peran-software-engineer) | Rekayasa PL & Enterprise (Maulana) | 912 | Backend, Database, Programming Language | 59 / 30 | ≥ 15; ≥ 5% | 5 | C |
-| [UI/UX Designer](#peran-ui-ux-designer) | Web & Desain (Andie) | 76 | UI/UX Design | 6 / 2 | ≥ 3; ≥ 5% | 3 | Canva |
-| [Web Developer](#peran-web-developer) | Web & Desain (Andie) | 337 | Backend, Frontend | 31 / 35 | ≥ 8; ≥ 5% | 7 | AJAX |
+| [Network & System Administrator](#peran-network-system-administrator) | Infrastruktur & Keamanan (Hisyam) | 66 | Networking & System Administration | 11 / 8 | ≥ 3; ≥ 5% | 7 | Instalasi Perangkat |
+| [Project Manager](#peran-project-manager) | Data & Bisnis (Agil) | 68 | Business Analysis, Project Management | 2 / 7 | ≥ 5; ≥ 5% | 8 | CSS |
+| [QA Engineer](#peran-qa-engineer) | Rekayasa PL & Enterprise (Maulana) | 51 | Quality Assurance | 7 / 10 | ≥ 3; ≥ 5% | 8 | Troubleshooting |
+| [Security Engineer](#peran-security-engineer) | Infrastruktur & Keamanan (Hisyam) | 59 | Cybersecurity, Networking & System Administration | 4 / 24 | ≥ 3; ≥ 5% | 6 | Arsitektur Microservices |
+| [Software Engineer](#peran-software-engineer) | Rekayasa PL & Enterprise (Maulana) | 912 | Backend, Database, Programming Language | 59 / 30 | ≥ 15; ≥ 5% | 5 | Bootstrap |
+| [UI/UX Designer](#peran-ui-ux-designer) | Web & Desain (Andie) | 76 | UI/UX Design | 6 / 2 | ≥ 3; ≥ 5% | 3 | JavaScript |
+| [Web Developer](#peran-web-developer) | Web & Desain (Andie) | 337 | Backend, Frontend | 31 / 35 | ≥ 8; ≥ 5% | 7 | Bootstrap |
 
 <a id="peran-ai-ml-engineer"></a>
 
@@ -153,7 +156,7 @@ rsbp explain --role "AI/ML Engineer" --teks
 | R1 Pewarisan domain | ✓ ya | AI/ML Engineer membutuhkan domain Machine Learning & AI → Data & AI; Programming Language → Software Development. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 30 teknologi eksplisit (disebut bersama peran), misalnya Python (46), PyTorch (31), TensorFlow (30), Scikit-learn (18), Keras (11); 22 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 12 dan proporsi ≥ 5,0%): Kecerdasan Buatan (230; 37,3%), Machine Learning (116; 18,8%), Kerja Sama Tim (52; 8,4%), Computer Vision (50; 8,1%), Deployment Aplikasi (42; 6,8%), Generative AI (34; 5,5%), Komunikasi (33; 5,4%), Analisis Data (31; 5,0%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Keras (lift 543,7, karena PyTorch, TensorFlow, Scikit-learn); OpenCV (lift 334,9, karena PyTorch, TensorFlow); XGBoost (lift 330,0, karena Scikit-learn, Python); OpenAI API (lift 151,0, karena Generative AI, Microsoft Azure, AWS); Pandas (lift 125,5, karena Scikit-learn, Python, Machine Learning). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Keras (NPMI 2,8, karena PyTorch, TensorFlow, Scikit-learn); OpenAI API (NPMI 1,9, karena Generative AI, Microsoft Azure, Kecerdasan Buatan); Apache Spark (NPMI 1,9, karena Google Cloud Platform, Microsoft Azure, AWS); Hadoop (NPMI 1,9, karena Google Cloud Platform, Python, Microsoft Azure); R (NPMI 1,9, karena Python, Scikit-learn, Analisis Data). |
 
 <a id="peran-backend-developer"></a>
 
@@ -171,7 +174,7 @@ rsbp explain --role "Backend Developer" --teks
 | R1 Pewarisan domain | ✓ ya | Backend Developer membutuhkan domain Backend → Software Development; Database → Data & AI; Programming Language → Software Development. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 63 teknologi eksplisit (disebut bersama peran), misalnya Java (130), .NET (88), JavaScript (87), SQL (86), PHP (78); 26 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 26 dan proporsi ≥ 5,0%): Pengembangan Perangkat Lunak (160; 16,7%), Pengembangan Backend (154; 16,0%), Komunikasi (59; 6,2%), Pemrograman Berorientasi Objek (55; 5,7%), Manajemen Basis Data (50; 5,2%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: AJAX (lift 235,2, karena Perancangan API, Pemrograman Berorientasi Objek, Laravel); MongoDB (lift 230,3, karena Basis Data NoSQL, Node.js, PostgreSQL); Hibernate (lift 220,0, karena Spring Boot, Pemrograman Berorientasi Objek, Java); RabbitMQ (lift 210,8, karena Spring Boot, Go, Clean Code); JSON (lift 210,7, karena Perancangan API, REST API, Pemrograman Berorientasi Objek). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: jQuery (NPMI 2,5, karena CSS, JavaScript, HTML); MongoDB (NPMI 2,4, karena Basis Data NoSQL, Node.js, PostgreSQL); Hibernate (NPMI 2,3, karena Spring Boot, Java, Pemrograman Berorientasi Objek); Bootstrap (NPMI 2,2, karena CSS, JavaScript, HTML); CodeIgniter (NPMI 2,2, karena PHP, Laravel, CSS). |
 
 <a id="peran-business-analyst"></a>
 
@@ -189,7 +192,7 @@ rsbp explain --role "Business Analyst" --teks
 | R1 Pewarisan domain | ✓ ya | Business Analyst membutuhkan domain Business Analysis → Business & Management; Project Management → Business & Management. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 1 teknologi eksplisit (disebut bersama peran), misalnya Jira (4); 8 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 6 dan proporsi ≥ 5,0%): Analisis Bisnis (20; 26,7%), Analisis Kebutuhan (19; 25,3%), Komunikasi (11; 14,7%), Analisis Proses Bisnis (10; 13,3%), Kerja Sama Tim (8; 10,7%), Manajemen Proyek (7; 9,3%), Metodologi Agile (7; 9,3%), Analisis Data (6; 8,0%), Bahasa Inggris (6; 8,0%), Pemodelan Sistem (6; 8,0%), Sistem ERP (6; 8,0%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Jira (lift 90,7, karena Analisis Bisnis, Metodologi Agile); Odoo (lift 85,6, karena Sistem ERP); Jenkins (lift 48,2, karena Manajemen Proyek, Metodologi Agile, SQL); Arsitektur Perangkat Lunak (lift 43,2, karena Analisis Kebutuhan, Pemodelan Sistem, Metodologi Agile); Confluence (lift 41,3, karena Metodologi Agile). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Arsitektur Perangkat Lunak (NPMI 1,3, karena Analisis Kebutuhan, Pemodelan Sistem, Metodologi Agile); Statistika (NPMI 1,3, karena Analisis Data, Analisis Bisnis, SQL); Microsoft Excel (NPMI 1,2, karena Analisis Data, SQL, Analisis Bisnis); Python (NPMI 1,2, karena SQL, Analisis Data, Sistem ERP); Clean Code (NPMI 1,1, karena Metodologi Agile, Analisis Kebutuhan, Pemodelan Sistem). |
 
 <a id="peran-cloud-engineer"></a>
 
@@ -207,7 +210,7 @@ rsbp explain --role "Cloud Engineer" --teks
 | R1 Pewarisan domain | ✓ ya | Cloud Engineer membutuhkan domain Cloud Computing → Infrastructure & Operations; DevOps → Infrastructure & Operations. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 6 teknologi eksplisit (disebut bersama peran), misalnya AWS (4), Google Cloud Platform (3), Microsoft Azure (3), Kubernetes (2), Grafana (1); 29 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 3 dan proporsi ≥ 5,0%): Komunikasi (6; 35,3%), Komputasi Awan (5; 29,4%), Bahasa Inggris (3; 17,6%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Amazon Redshift (lift 113,6, karena AWS, Microsoft Azure, Google Cloud Platform); Google BigQuery (lift 104,9, karena Komputasi Awan, Google Cloud Platform, AWS); Amazon Kinesis (lift 104,0, karena Microsoft Azure, AWS); Containerization (lift 84,8, karena Google Cloud Platform, Komputasi Awan, AWS); Kubernetes (lift 76,3, karena Google Cloud Platform, Microsoft Azure, Komputasi Awan). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Kubernetes (NPMI 1,9, karena Google Cloud Platform, AWS, Microsoft Azure); Google BigQuery (NPMI 1,8, karena Google Cloud Platform, Komputasi Awan, AWS); Docker (NPMI 1,8, karena Google Cloud Platform, AWS, Komputasi Awan); Containerization (NPMI 1,6, karena Google Cloud Platform, AWS, Komputasi Awan); Apache Spark (NPMI 1,5, karena Google Cloud Platform, Microsoft Azure, AWS). |
 
 <a id="peran-data-analyst"></a>
 
@@ -225,7 +228,7 @@ rsbp explain --role "Data Analyst" --teks
 | R1 Pewarisan domain | ✓ ya | Data Analyst membutuhkan domain Data Analytics → Data & AI; Database → Data & AI. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 23 teknologi eksplisit (disebut bersama peran), misalnya Microsoft Excel (150), SQL (142), Power BI (88), Tableau (76), Looker Studio (22); 13 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 21 dan proporsi ≥ 5,0%): Analisis Data (444; 24,5%), Statistika (191; 10,5%), Komunikasi (148; 8,2%), Pelaporan Data (143; 7,9%), Visualisasi Data (127; 7,0%), Kerja Sama Tim (125; 6,9%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Matplotlib (lift 197,6, karena R, Tableau, Power BI); Google Sheets (lift 195,9, karena Looker Studio, Microsoft Excel, Entri dan Administrasi Data); Google Workspace (lift 190,6, karena Microsoft Office, Microsoft Excel, Statistika); SAS (lift 180,3, karena R, Tableau, Microsoft Excel); Metabase (lift 179,4, karena Looker Studio, Tableau, Power BI). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Matplotlib (NPMI 2,3, karena R, Tableau, Power BI); Google Sheets (NPMI 2,3, karena Microsoft Excel, Looker Studio, Entri dan Administrasi Data); Metabase (NPMI 2,2, karena Looker Studio, Tableau, Visualisasi Data); SAS (NPMI 2,1, karena R, SQL, Python); Looker (NPMI 2,1, karena Tableau, Power BI, Visualisasi Data). |
 
 <a id="peran-data-annotator"></a>
 
@@ -243,7 +246,7 @@ rsbp explain --role "Data Annotator" --teks
 | R1 Pewarisan domain | ✓ ya | Data Annotator membutuhkan domain Machine Learning & AI → Data & AI. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 0 teknologi eksplisit (disebut bersama peran), misalnya ; 25 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 6 dan proporsi ≥ 5,0%): Anotasi Data (6; 37,5%), Kecerdasan Buatan (6; 37,5%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Hugging Face (lift 21,6, karena Kecerdasan Buatan); LangChain (lift 20,2, karena Kecerdasan Buatan); OpenAI API (lift 13,5, karena Kecerdasan Buatan); Amazon SageMaker (lift 11,6, karena Kecerdasan Buatan); Computer Vision (lift 10,6, karena Kecerdasan Buatan). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Machine Learning (NPMI 0,4, karena Kecerdasan Buatan); Hugging Face (NPMI 0,4, karena Kecerdasan Buatan); Generative AI (NPMI 0,4, karena Kecerdasan Buatan); Computer Vision (NPMI 0,4, karena Kecerdasan Buatan); OpenAI API (NPMI 0,4, karena Kecerdasan Buatan). |
 
 <a id="peran-data-engineer"></a>
 
@@ -261,7 +264,7 @@ rsbp explain --role "Data Engineer" --teks
 | R1 Pewarisan domain | ✓ ya | Data Engineer membutuhkan domain Cloud Computing → Infrastructure & Operations; Data Engineering → Data & AI; Database → Data & AI. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 38 teknologi eksplisit (disebut bersama peran), misalnya SQL (89), AWS (39), Apache Spark (33), Google Cloud Platform (31), Hadoop (29); 11 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 20 dan proporsi ≥ 5,0%): ETL & Pipeline Data (163; 16,3%), Analisis Data (93; 9,3%), Rekayasa Data (81; 8,1%), Data Warehousing (72; 7,2%), Kerja Sama Tim (68; 6,8%), Perancangan Basis Data (60; 6,0%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Amazon Redshift (lift 504,8, karena Google BigQuery, Apache Spark, Apache Airflow); Apache Hive (lift 451,6, karena Hadoop, Apache Spark, Pemrosesan Big Data); dbt (lift 341,5, karena Apache Airflow, Google BigQuery, Apache Spark); Kafka (lift 270,0, karena Apache Spark, Apache Airflow, Hadoop); Talend (lift 239,6, karena Apache Airflow, Hadoop, ETL & Pipeline Data). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Amazon Redshift (NPMI 2,9, karena Google BigQuery, AWS, Apache Spark); Apache Hive (NPMI 2,8, karena Hadoop, Apache Spark, Pemrosesan Big Data); Kafka (NPMI 2,5, karena Apache Spark, Hadoop, Apache Airflow); Power BI (NPMI 2,4, karena Tableau, Visualisasi Data, SQL); dbt (NPMI 2,4, karena Apache Airflow, Google BigQuery, Apache Spark). |
 
 <a id="peran-data-scientist"></a>
 
@@ -279,7 +282,7 @@ rsbp explain --role "Data Scientist" --teks
 | R1 Pewarisan domain | ✓ ya | Data Scientist membutuhkan domain Data Analytics → Data & AI; Machine Learning & AI → Data & AI. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 19 teknologi eksplisit (disebut bersama peran), misalnya Power BI (17), Tableau (15), Scikit-learn (12), TensorFlow (11), PyTorch (11); 26 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 14 dan proporsi ≥ 5,0%): Analisis Data (116; 14,7%), Sains Data (86; 10,9%), Statistika (74; 9,4%), Machine Learning (69; 8,7%), Komunikasi (49; 6,2%), Kecerdasan Buatan (41; 5,2%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Matplotlib (lift 186,9, karena R, Tableau, Power BI); Looker (lift 164,4, karena Tableau, Power BI, Visualisasi Data); SAS (lift 152,8, karena R, Tableau, SQL); Streamlit (lift 149,4, karena Tableau, Power BI); Looker Studio (lift 130,1, karena Tableau, Power BI, Visualisasi Data). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Microsoft Excel (NPMI 2,3, karena Statistika, Power BI, Analisis Data); Matplotlib (NPMI 2,3, karena R, Tableau, Power BI); Looker Studio (NPMI 2,1, karena Tableau, Visualisasi Data, Power BI); Looker (NPMI 2,1, karena Tableau, Power BI, Visualisasi Data); SAS (NPMI 2,1, karena R, SQL, Python). |
 
 <a id="peran-database-administrator"></a>
 
@@ -297,7 +300,7 @@ rsbp explain --role "Database Administrator" --teks
 | R1 Pewarisan domain | ✓ ya | Database Administrator membutuhkan domain Database → Data & AI. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 8 teknologi eksplisit (disebut bersama peran), misalnya SQL (16), MySQL (15), PostgreSQL (13), Microsoft SQL Server (9), Oracle Database (5); 8 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 3 dan proporsi ≥ 5,0%): Manajemen Basis Data (26; 48,1%), Perancangan Basis Data (5; 9,3%), Basis Data NoSQL (4; 7,4%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Cassandra (lift 106,6, karena MongoDB, Basis Data NoSQL); Struts (lift 92,8, karena Oracle Database, MySQL); Jenkins (lift 92,6, karena Oracle Database, MongoDB, Basis Data NoSQL); Redis (lift 79,7, karena MongoDB, MySQL, Basis Data NoSQL); Optimasi Query (lift 76,0, karena Microsoft SQL Server, Perancangan Basis Data, Manajemen Basis Data). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Optimasi Query (NPMI 1,8, karena Microsoft SQL Server, Perancangan Basis Data, Manajemen Basis Data); Redis (NPMI 1,8, karena MongoDB, MySQL, PostgreSQL); Jenkins (NPMI 1,8, karena Basis Data NoSQL, Oracle Database, MongoDB); Basis Data Relasional (NPMI 1,8, karena PostgreSQL, Basis Data NoSQL, SQL); Node.js (NPMI 1,7, karena MongoDB, Basis Data NoSQL, PostgreSQL). |
 
 <a id="peran-devops-engineer"></a>
 
@@ -315,7 +318,7 @@ rsbp explain --role "DevOps Engineer" --teks
 | R1 Pewarisan domain | ✓ ya | DevOps Engineer membutuhkan domain Cloud Computing → Infrastructure & Operations; DevOps → Infrastructure & Operations. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 12 teknologi eksplisit (disebut bersama peran), misalnya Git (9), Docker (8), AWS (4), Google Cloud Platform (3), Jenkins (3); 23 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 3 dan proporsi ≥ 5,0%): Monitoring Sistem (10; 17,9%), CI/CD (9; 16,1%), Deployment Aplikasi (9; 16,1%), Pengembangan Perangkat Lunak (9; 16,1%), Praktik DevOps (8; 14,3%), Komunikasi (7; 12,5%), Troubleshooting (4; 7,1%), Containerization (3; 5,4%), Dokumentasi Teknis (3; 5,4%), Keamanan Informasi (3; 5,4%), Kerja Sama Tim (3; 5,4%), Pemecahan Masalah (3; 5,4%), Pengujian Otomatis (3; 5,4%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Kubernetes (lift 329,2, karena Containerization, Docker, Jenkins); Virtualisasi (lift 254,3, karena Containerization, Docker); GitLab (lift 181,0, karena Jenkins, Git, Pengembangan Perangkat Lunak); Microsoft Azure (lift 157,9, karena Google Cloud Platform, AWS, Containerization); Penyusunan Test Case (lift 124,0, karena Pengujian Otomatis, Komunikasi, Pengembangan Perangkat Lunak). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Kubernetes (NPMI 2,9, karena Docker, Containerization, Google Cloud Platform); Microsoft Azure (NPMI 2,4, karena Google Cloud Platform, AWS, Containerization); Komputasi Awan (NPMI 2,0, karena Google Cloud Platform, AWS, Docker); RabbitMQ (NPMI 1,8, karena Docker, Git, Keamanan Informasi); MongoDB (NPMI 1,7, karena Docker, Jenkins, Containerization). |
 
 <a id="peran-erp-developer"></a>
 
@@ -333,7 +336,7 @@ rsbp explain --role "ERP Developer" --teks
 | R1 Pewarisan domain | ✓ ya | ERP Developer membutuhkan domain Backend → Software Development; Enterprise Systems → Business & Management. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 12 teknologi eksplisit (disebut bersama peran), misalnya Odoo (17), Salesforce (16), SAP (7), ABAP (6), Laravel (4); 41 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 4 dan proporsi ≥ 5,0%): Pengembangan Perangkat Lunak (19; 11,1%), Sistem ERP (18; 10,5%), Komunikasi (12; 7,0%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Phabricator (lift 150,6, karena Basis Data Relasional, Pengembangan Perangkat Lunak); SOAP (lift 114,6, karena Salesforce, CSS, HTML); CodeIgniter (lift 108,6, karena Laravel, PHP, CSS); jQuery (lift 103,3, karena CSS, HTML, PHP); AJAX (lift 96,5, karena Laravel, CSS, HTML). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: jQuery (NPMI 2,5, karena CSS, JavaScript, HTML); MySQL (NPMI 2,4, karena PostgreSQL, PHP, Laravel); CodeIgniter (NPMI 2,1, karena PHP, Laravel, CSS); Bootstrap (NPMI 2,1, karena CSS, JavaScript, HTML); React (NPMI 2,0, karena JavaScript, HTML, CSS). |
 
 <a id="peran-frontend-developer"></a>
 
@@ -351,7 +354,7 @@ rsbp explain --role "Frontend Developer" --teks
 | R1 Pewarisan domain | ✓ ya | Frontend Developer membutuhkan domain Frontend → Software Development; Programming Language → Software Development; UI/UX Design → Design. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 32 teknologi eksplisit (disebut bersama peran), misalnya JavaScript (126), React (116), HTML (114), CSS (113), Angular (43); 23 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 9 dan proporsi ≥ 5,0%): Pengembangan Frontend (95; 18,9%), Perancangan UI/UX (41; 8,1%), Pemrograman Web (36; 7,1%), Pengembangan Perangkat Lunak (36; 7,1%), Desain Responsif (26; 5,2%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: AJAX (lift 251,6, karena jQuery, Bootstrap, Pemrograman Berorientasi Objek); Firebase (lift 220,7, karena Desain Responsif, React Native, TypeScript); Webpack (lift 216,4, karena Redux, React); CodeIgniter (lift 202,7, karena jQuery, PHP, Bootstrap); XML (lift 197,0, karena Pemrograman Berorientasi Objek, Bootstrap, jQuery). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Laravel (NPMI 2,4, karena PHP, Node.js, MySQL); AJAX (NPMI 2,3, karena jQuery, Bootstrap, CSS); Firebase (NPMI 2,3, karena Desain Responsif, React Native, Angular); CodeIgniter (NPMI 2,3, karena jQuery, PHP, Bootstrap); Pengembangan Full Stack (NPMI 2,1, karena Pengembangan Backend, Pengembangan Frontend, TypeScript). |
 
 <a id="peran-full-stack-developer"></a>
 
@@ -369,7 +372,7 @@ rsbp explain --role "Full Stack Developer" --teks
 | R1 Pewarisan domain | ✓ ya | Full Stack Developer membutuhkan domain Backend → Software Development; Database → Data & AI; Frontend → Software Development. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 46 teknologi eksplisit (disebut bersama peran), misalnya HTML (52), CSS (46), React (42), MySQL (41), Laravel (33); 36 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 9 dan proporsi ≥ 5,0%): Pengembangan Perangkat Lunak (71; 16,8%), Pengembangan Frontend (62; 14,7%), Pengembangan Backend (58; 13,7%), Komunikasi (40; 9,5%), Pengembangan Full Stack (40; 9,5%), Pemrograman Web (25; 5,9%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: AJAX (lift 277,6, karena jQuery, Pemrograman Berorientasi Objek, Laravel); Bootstrap (lift 254,6, karena jQuery, CSS, HTML); CodeIgniter (lift 245,0, karena jQuery, Laravel, PHP); XML (lift 227,0, karena Pemrograman Berorientasi Objek, jQuery, CSS); JSON (lift 225,8, karena jQuery, REST API, Pemrograman Berorientasi Objek). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Bootstrap (NPMI 2,5, karena jQuery, CSS, JavaScript); CodeIgniter (NPMI 2,4, karena jQuery, PHP, Laravel); Hibernate (NPMI 2,3, karena Spring Boot, Java, Pemrograman Berorientasi Objek); AJAX (NPMI 2,2, karena jQuery, CSS, Pemrograman Berorientasi Objek); Sass (NPMI 2,2, karena CSS, HTML, React). |
 
 <a id="peran-it-consultant"></a>
 
@@ -387,7 +390,7 @@ rsbp explain --role "IT Consultant" --teks
 | R1 Pewarisan domain | ✓ ya | IT Consultant membutuhkan domain Business Analysis → Business & Management; Enterprise Systems → Business & Management. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 2 teknologi eksplisit (disebut bersama peran), misalnya SAP (2), Microsoft Dynamics (1); 5 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 5 dan proporsi ≥ 5,0%): Analisis Data (36; 14,6%), Kecerdasan Buatan (36; 14,6%), Komunikasi (26; 10,6%), Kerja Sama Tim (15; 6,1%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Hugging Face (lift 434,9, karena OpenAI API, Generative AI, Kecerdasan Buatan); Amazon Redshift (lift 352,4, karena Snowflake, AWS, Data Warehousing); Google Cloud Platform (lift 171,1, karena Microsoft Azure, AWS, Snowflake); Google BigQuery (lift 160,0, karena Snowflake, Data Warehousing, AWS); Amazon EMR (lift 146,1, karena Data Warehousing, AWS). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Amazon Redshift (NPMI 2,7, karena Snowflake, AWS, Data Warehousing); Google Cloud Platform (NPMI 2,5, karena Microsoft Azure, AWS, Deployment Aplikasi); Google BigQuery (NPMI 2,1, karena Snowflake, Data Warehousing, AWS); Apache Spark (NPMI 2,0, karena Data Warehousing, Snowflake, Microsoft Azure); Apache Airflow (NPMI 2,0, karena ETL & Pipeline Data, Snowflake, Data Warehousing). |
 
 <a id="peran-it-support-specialist"></a>
 
@@ -405,7 +408,7 @@ rsbp explain --role "IT Support Specialist" --teks
 | R1 Pewarisan domain | ✓ ya | IT Support Specialist membutuhkan domain IT Support → Infrastructure & Operations; Networking & System Administration → Infrastructure & Operations. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 3 teknologi eksplisit (disebut bersama peran), misalnya Windows Server (2), Linux (1), Unix (1); 16 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 3 dan proporsi ≥ 5,0%): Instalasi Perangkat (47; 56,0%), Troubleshooting (23; 27,4%), Dukungan Teknis (21; 25,0%), Pemeliharaan Aplikasi (10; 11,9%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: jQuery (lift 48,0, karena CSS, HTML, MySQL); AJAX (lift 45,2, karena CSS, MySQL, HTML); Sass (lift 43,8, karena CSS, HTML); Bootstrap (lift 40,1, karena CSS, HTML, MySQL); Tailwind CSS (lift 36,9, karena HTML, CSS, MySQL). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: JavaScript (NPMI 1,8, karena CSS, HTML, MySQL); jQuery (NPMI 1,6, karena CSS, HTML, MySQL); PHP (NPMI 1,6, karena MySQL, CSS, HTML); Laravel (NPMI 1,3, karena MySQL, CSS, HTML); Bootstrap (NPMI 1,3, karena CSS, HTML, MySQL). |
 
 <a id="peran-mobile-developer"></a>
 
@@ -423,7 +426,7 @@ rsbp explain --role "Mobile Developer" --teks
 | R1 Pewarisan domain | ✓ ya | Mobile Developer membutuhkan domain Mobile Development → Software Development; Programming Language → Software Development. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 22 teknologi eksplisit (disebut bersama peran), misalnya Android (67), iOS (46), Java (39), Flutter (30), Kotlin (29); 15 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 9 dan proporsi ≥ 5,0%): Pengembangan Aplikasi Mobile (85; 21,2%), Pengembangan Perangkat Lunak (65; 16,2%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Objective-C (lift 406,9, karena Swift, iOS, Pola Arsitektur MVC/MVVM); XML (lift 211,7, karena JSON, Pemrograman Berorientasi Objek, Perancangan API); Dart (lift 181,7, karena Flutter, iOS, Android); AJAX (lift 168,3, karena Perancangan API, JSON, Pemrograman Berorientasi Objek); jQuery (lift 156,9, karena JSON, CSS, HTML). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Objective-C (NPMI 2,6, karena Swift, iOS, Pola Arsitektur MVC/MVVM); jQuery (NPMI 2,4, karena CSS, JavaScript, HTML); XML (NPMI 2,3, karena JSON, Pemrograman Berorientasi Objek, CSS); Bootstrap (NPMI 2,2, karena CSS, JavaScript, HTML); Sass (NPMI 2,2, karena CSS, HTML, React). |
 
 <a id="peran-network-system-administrator"></a>
 
@@ -441,7 +444,7 @@ rsbp explain --role "Network & System Administrator" --teks
 | R1 Pewarisan domain | ✓ ya | Network & System Administrator membutuhkan domain Networking & System Administration → Infrastructure & Operations. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 11 teknologi eksplisit (disebut bersama peran), misalnya Linux (13), Windows Server (7), LAN/WAN (7), Cisco (2), DNS (2); 8 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 3 dan proporsi ≥ 5,0%): Administrasi Jaringan (22; 33,3%), Administrasi Server (12; 18,2%), Troubleshooting (10; 15,2%), Komunikasi (8; 12,1%), Pemeliharaan Aplikasi (6; 9,1%), Keamanan Informasi (5; 7,6%), Internet of Things (4; 6,1%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Bash (lift 80,6, karena Linux); Unix (lift 70,6, karena Linux); Instalasi Perangkat (lift 58,4, karena Windows Server, Administrasi Jaringan, Pemeliharaan Aplikasi); SIEM (lift 48,0, karena Keamanan Informasi); Firewall (lift 43,2, karena Keamanan Informasi). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Instalasi Perangkat (NPMI 1,5, karena Pemeliharaan Aplikasi, Windows Server, Administrasi Jaringan); Pemecahan Masalah (NPMI 1,3, karena Berpikir Analitis, Komunikasi, Troubleshooting); Kemauan Belajar (NPMI 1,2, karena Berpikir Analitis, Komunikasi, Linux); MySQL (NPMI 1,1, karena Microsoft SQL Server, Windows Server, Linux); Monitoring Sistem (NPMI 1,0, karena Troubleshooting, Pemeliharaan Aplikasi, Linux). |
 
 <a id="peran-project-manager"></a>
 
@@ -459,7 +462,7 @@ rsbp explain --role "Project Manager" --teks
 | R1 Pewarisan domain | ✓ ya | Project Manager membutuhkan domain Business Analysis → Business & Management; Project Management → Business & Management. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 2 teknologi eksplisit (disebut bersama peran), misalnya Jira (1), Confluence (1); 7 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 5 dan proporsi ≥ 5,0%): Manajemen Proyek (14; 20,6%), Metodologi Agile (14; 20,6%), Komunikasi (11; 16,2%), Kecerdasan Buatan (7; 10,3%), Pengembangan Perangkat Lunak (7; 10,3%), Kepemimpinan (5; 7,3%), Kerja Sama Tim (5; 7,3%), Pemecahan Masalah (5; 7,3%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Jira (lift 50,4, karena Metodologi Agile, PHP, JavaScript); Jenkins (lift 48,7, karena Manajemen Proyek, Metodologi Agile, Pengembangan Perangkat Lunak); JSON (lift 44,3, karena Manajemen Proyek, Metodologi Agile, PHP); Confluence (lift 41,3, karena Metodologi Agile); CodeIgniter (lift 39,8, karena PHP, JavaScript, Pengembangan Perangkat Lunak). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: CSS (NPMI 1,7, karena JavaScript, PHP, Metodologi Agile); HTML (NPMI 1,7, karena JavaScript, PHP, Metodologi Agile); MySQL (NPMI 1,5, karena PHP, JavaScript, Manajemen Proyek); JSON (NPMI 1,5, karena Metodologi Agile, JavaScript, PHP); jQuery (NPMI 1,5, karena JavaScript, PHP, Metodologi Agile). |
 
 <a id="peran-qa-engineer"></a>
 
@@ -477,7 +480,7 @@ rsbp explain --role "QA Engineer" --teks
 | R1 Pewarisan domain | ✓ ya | QA Engineer membutuhkan domain Quality Assurance → Software Development. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 7 teknologi eksplisit (disebut bersama peran), misalnya Appium (2), Postman (1), Selenium (1), Mockito (1), Cucumber (1); 10 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 3 dan proporsi ≥ 5,0%): Pengujian Perangkat Lunak (19; 37,2%), Penyusunan Test Case (15; 29,4%), Komunikasi (5; 9,8%), Pengujian Otomatis (4; 7,8%), Debugging (3; 5,9%), Dokumentasi Teknis (3; 5,9%), Pemeliharaan Aplikasi (3; 5,9%), Pengembangan Perangkat Lunak (3; 5,9%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Praktik DevOps (lift 121,6, karena Pengujian Otomatis, Pengembangan Perangkat Lunak, Komunikasi); Jest (lift 63,9, karena Pengujian Perangkat Lunak); Troubleshooting (lift 28,9, karena Debugging, Dokumentasi Teknis, Pengujian Perangkat Lunak); Postman (lift 28,3, karena Pengujian Perangkat Lunak, Pengembangan Perangkat Lunak); Code Review (lift 26,9, karena Pengujian Perangkat Lunak, Debugging, Pengembangan Perangkat Lunak). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Troubleshooting (NPMI 1,2, karena Debugging, Dokumentasi Teknis, Pengujian Perangkat Lunak); Code Review (NPMI 1,1, karena Pengujian Perangkat Lunak, Pengembangan Perangkat Lunak, Debugging); Clean Code (NPMI 1,1, karena Pengembangan Perangkat Lunak, Pengujian Perangkat Lunak, Debugging); Deployment Aplikasi (NPMI 0,9, karena Pengujian Perangkat Lunak, Dokumentasi Teknis, Pemeliharaan Aplikasi); Unit Testing (NPMI 0,9, karena Pengembangan Perangkat Lunak, Dokumentasi Teknis, Pengujian Perangkat Lunak). |
 
 <a id="peran-security-engineer"></a>
 
@@ -495,7 +498,7 @@ rsbp explain --role "Security Engineer" --teks
 | R1 Pewarisan domain | ✓ ya | Security Engineer membutuhkan domain Cybersecurity → Infrastructure & Operations; Networking & System Administration → Infrastructure & Operations. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 4 teknologi eksplisit (disebut bersama peran), misalnya SIEM (4), Firewall (2), ISO 27001 (1), Splunk (1); 24 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 3 dan proporsi ≥ 5,0%): Keamanan Informasi (24; 40,7%), Analisis Data (10; 17,0%), Deployment Aplikasi (4; 6,8%), Code Review (3; 5,1%), Kecerdasan Buatan (3; 5,1%), Manajemen Basis Data (3; 5,1%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Firewall (lift 43,2, karena Keamanan Informasi); Arsitektur Microservices (lift 35,1, karena Code Review, Manajemen Basis Data, Deployment Aplikasi); Unit Testing (lift 30,4, karena Code Review, Deployment Aplikasi, Keamanan Informasi); Jenkins (lift 24,5, karena Keamanan Informasi, Deployment Aplikasi); Optimasi Performa Aplikasi (lift 24,0, karena Keamanan Informasi, Code Review, Manajemen Basis Data). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Arsitektur Microservices (NPMI 1,0, karena Code Review, Manajemen Basis Data, Deployment Aplikasi); Optimasi Performa Aplikasi (NPMI 0,9, karena Keamanan Informasi, Code Review, Manajemen Basis Data); Pengujian Perangkat Lunak (NPMI 0,9, karena Code Review, Deployment Aplikasi, Keamanan Informasi); Unit Testing (NPMI 0,9, karena Code Review, Deployment Aplikasi, Keamanan Informasi); Google Cloud Platform (NPMI 0,9, karena Deployment Aplikasi, Manajemen Basis Data, Keamanan Informasi). |
 
 <a id="peran-software-engineer"></a>
 
@@ -513,7 +516,7 @@ rsbp explain --role "Software Engineer" --teks
 | R1 Pewarisan domain | ✓ ya | Software Engineer membutuhkan domain Backend → Software Development; Database → Data & AI; Programming Language → Software Development. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 59 teknologi eksplisit (disebut bersama peran), misalnya JavaScript (100), Java (80), SQL (65), PHP (65), C# (56); 30 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 15 dan proporsi ≥ 5,0%): Pengembangan Perangkat Lunak (186; 20,4%), Komunikasi (87; 9,5%), Kerja Sama Tim (55; 6,0%), Pemecahan Masalah (47; 5,1%), Pemrograman Berorientasi Objek (46; 5,0%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: C (lift 312,5, karena C++, C#, Python); AJAX (lift 298,5, karena jQuery, Perancangan API, Pemrograman Berorientasi Objek); CodeIgniter (lift 259,1, karena jQuery, Laravel, PHP); JSON (lift 249,9, karena Perancangan API, jQuery, REST API); Bootstrap (lift 243,6, karena jQuery, CSS, HTML). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Bootstrap (NPMI 2,5, karena jQuery, CSS, JavaScript); Vue.js (NPMI 2,4, karena React, Angular, JavaScript); CodeIgniter (NPMI 2,4, karena jQuery, PHP, Laravel); AJAX (NPMI 2,3, karena jQuery, Perancangan API, CSS); Hibernate (NPMI 2,3, karena Spring Boot, Java, Pemrograman Berorientasi Objek). |
 
 <a id="peran-ui-ux-designer"></a>
 
@@ -531,7 +534,7 @@ rsbp explain --role "UI/UX Designer" --teks
 | R1 Pewarisan domain | ✓ ya | UI/UX Designer membutuhkan domain UI/UX Design → Design. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 6 teknologi eksplisit (disebut bersama peran), misalnya Adobe Photoshop (22), Figma (13), Adobe Illustrator (11), Sketch (6), Adobe XD (4); 2 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 3 dan proporsi ≥ 5,0%): Perancangan UI/UX (37; 48,7%), Kerja Sama Tim (7; 9,2%), Komunikasi (6; 7,9%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Canva (lift 194,2, karena Adobe Photoshop); WordPress (lift 41,7, karena Adobe Photoshop, Perancangan UI/UX, Komunikasi); Riset Pengguna (lift 25,7, karena Perancangan UI/UX); Microsoft Office (lift 25,6, karena Figma, Kerja Sama Tim, Komunikasi); JavaScript (lift 20,0, karena Sketch, Adobe Photoshop, Perancangan UI/UX). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: JavaScript (NPMI 0,9, karena Sketch, Perancangan UI/UX, Adobe Photoshop); WordPress (NPMI 0,8, karena Adobe Photoshop, Perancangan UI/UX, Komunikasi); HTML (NPMI 0,8, karena Adobe Photoshop, Perancangan UI/UX, Figma); CSS (NPMI 0,8, karena Perancangan UI/UX, Adobe Photoshop, Figma); Microsoft Office (NPMI 0,7, karena Figma, Kerja Sama Tim, Komunikasi). |
 
 <a id="peran-web-developer"></a>
 
@@ -549,7 +552,7 @@ rsbp explain --role "Web Developer" --teks
 | R1 Pewarisan domain | ✓ ya | Web Developer membutuhkan domain Backend → Software Development; Frontend → Software Development. Semua teknologi di bawah domain ini mewarisi keterkaitan lewat ISA. |
 | R2 Teknologi implisit | ✓ ya | 31 teknologi eksplisit (disebut bersama peran), misalnya CSS (63), HTML (51), WordPress (30), Laravel (27), React (25); 35 lainnya hanya kandidat dari taksonomi. |
 | R3 Skill inti | ✓ ya | Skill inti (frekuensi ≥ 8 dan proporsi ≥ 5,0%): Pemrograman Web (62; 18,4%), Pengembangan Perangkat Lunak (32; 9,5%), Pengembangan Frontend (24; 7,1%), Perancangan UI/UX (23; 6,8%), Komunikasi (22; 6,5%), Kerja Sama Tim (21; 6,2%), Pengembangan Backend (19; 5,6%). |
-| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: AJAX (lift 277,6, karena jQuery, Pemrograman Berorientasi Objek, Laravel); Bootstrap (lift 275,7, karena jQuery, CSS, HTML); CodeIgniter (lift 245,0, karena jQuery, Laravel, PHP); Sass (lift 225,6, karena Desain Responsif, CSS, Vue.js); JSON (lift 190,0, karena jQuery, REST API, Pemrograman Berorientasi Objek). |
+| R4 Skill pelengkap | ✓ ya | Pelengkap teratas: Bootstrap (NPMI 2,5, karena jQuery, CSS, JavaScript); CodeIgniter (NPMI 2,4, karena jQuery, PHP, Laravel); AJAX (NPMI 2,2, karena jQuery, CSS, Pemrograman Berorientasi Objek); Sass (NPMI 2,2, karena CSS, HTML, React); MongoDB (NPMI 2,2, karena Node.js, PostgreSQL, MySQL). |
 
 
 ## 6. Contoh penjelasan satu entitas
@@ -580,7 +583,7 @@ rsbp explain --role "Data Analyst" --entity "Debugging" --teks
 | R5 Penetapan JobRole | ✓ ya | 1812 entri ditetapkan ke Data Analyst: 1704 dari judul lowongan, 106 dari domain dominan dari entitas yang ditemukan, 2 dari sebutan peran di kalimat. |
 | R1 Pewarisan domain | ✓ ya | Debugging adalah bagian (PART_OF) dari domain Software Development; rantainya: Debugging → Software Development |
 | R3 Skill inti | ✗ tidak | Debugging bukan skill inti Data Analyst: frekuensi 0 < 21 dan proporsi 0,0% < 5,0%. |
-| R4 Skill pelengkap | ✗ tidak | Debugging tidak masuk 10 pelengkap teratas Data Analyst: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ tidak | Debugging tidak masuk 10 pelengkap teratas Data Analyst: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 **Justifikasi.**
 
@@ -647,7 +650,7 @@ rsbp explain --role "Cloud Engineer" --entity "Git" --teks
 | R5 Penetapan JobRole | ✓ ya | 17 entri ditetapkan ke Cloud Engineer: 13 dari judul lowongan, 4 dari domain dominan dari entitas yang ditemukan. |
 | R1 Pewarisan domain | ✓ ya | Git diwarisi ke domain lewat rantai ISA: Git → Version Control → DevOps → Infrastructure & Operations |
 | R2 Teknologi implisit | ✓ ya | Git hanya disimpulkan dari taksonomi (Git → Version Control → DevOps): domainnya dibutuhkan Cloud Engineer, tetapi Git tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ tidak | Git tidak masuk 10 pelengkap teratas Cloud Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ tidak | Git tidak masuk 10 pelengkap teratas Cloud Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 **Justifikasi.**
 
@@ -688,7 +691,7 @@ rsbp explain --role "QA Engineer" --entity "Pengujian Perangkat Lunak" --teks
 - **Hasil penjelasan tidak disimpan sebagai simpul/relasi.** Inferensi dihitung saat kueri supaya
   kesimpulan (termasuk kandidat) tidak tercampur dengan bukti eksplisit.
 - Kesesuaian keduanya bisa diperiksa dengan `python scripts\cek_kueri_penjelasan.py` (Neo4j harus menyala).
-  Hasil terakhir: 23 peran, 286 pasangan, 0 beda.
+  Hasil terakhir: 23 peran, 289 pasangan, 0 beda.
 
 ## 8. Masalah umum
 
@@ -698,10 +701,10 @@ rsbp explain --role "QA Engineer" --entity "Pengujian Perangkat Lunak" --teks
 | `Entitas 'Larvel' tidak ada di basis pengetahuan. Mungkin maksudnya: Laravel, Maven, VMware.` | Nama entitas salah eja, atau yang ditulis alias. | Pakai nama baku dari `resource/dictionaries/skill.csv` atau `technology.csv`. |
 | `rsbp` tidak dikenali | venv belum aktif. | Jalankan `.\.venv\Scripts\Activate.ps1`, atau `python -m rsbp explain ...`. |
 | `FileNotFoundError` untuk `data/processed/...` | Ekstraksi belum dijalankan. | `rsbp preprocess` lalu `rsbp extract`. |
-| Angka berbeda dari panduan ini | Kamus atau aturan sudah berubah setelah 11 Des. | Wajar setelah perubahan; jalankan ulang `rsbp extract` dan pakai angka terbaru di laporan. |
+| Angka berbeda dari panduan ini | Kamus atau aturan sudah berubah setelah 12 Des. | Wajar setelah perubahan; jalankan ulang `rsbp extract` dan pakai angka terbaru di laporan. |
 | Kalimat bukti kosong padahal entitas sering muncul | Semua kalimatnya ada di split test, atau entrinya ditetapkan ke peran lain. | Jangan pakai `--include-test` untuk laporan; cek peran entri di `entry_predictions.csv`. |
 
 ---
 
-*Dibuat dari keluaran `rsbp explain` pada basis pengetahuan saat ini (23 peran). Contoh di
-dokumen Word `Contoh-Hasil-Explain-FP-RSBP.docx` identik dengan bagian yang sama di sini.*
+*Dibuat dari keluaran `rsbp explain` pada basis pengetahuan saat ini (23 peran, R4 NPMI lima
+pemicu terkuat). Dokumen Word `Contoh-Hasil-Explain-FP-RSBP.docx` belum diperbarui ke R4 baru.*

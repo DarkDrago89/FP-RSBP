@@ -1,6 +1,6 @@
 # Panduan Kueri Penjelasan di Neo4j (Explanation & Justification)
 
-Diperbarui 12 Desember 2026 (kamus beku v2, R4 berbasis lift). Dokumen ini menjelaskan cara **memasukkan data ke Neo4j**, cara **memasukkan dan menjalankan kueri penjelasan** di Neo4j Browser, dan cara membaca hasilnya. Semua kueri disalin persis dari `cypher/50-penjelasan.cypher`, dan contoh hasilnya diambil langsung dari database (impor `75bd87253a232b1d`).
+Diperbarui 12 Desember 2026 (kamus beku v2, R4 berbasis NPMI lima pemicu terkuat). Dokumen ini menjelaskan cara **memasukkan data ke Neo4j**, cara **memasukkan dan menjalankan kueri penjelasan** di Neo4j Browser, dan cara membaca hasilnya. Semua kueri disalin persis dari `cypher/50-penjelasan.cypher`, dan contoh hasilnya diambil langsung dari database (impor `75bd87253a232b1d`).
 
 | Berkas | Isi |
 | --- | --- |
@@ -111,7 +111,7 @@ Nilai ini dihitung oleh `core_skill_threshold()` (aturan R3, milik Agil) dari di
 | UI/UX Designer | 3 | 0.05 | 76 |
 | Web Developer | 8 | 0.05 | 337 |
 
-`min_weight` = 3, `limit` = 10, dan `total_entries` = 9710 (N untuk lift R4, jumlah entri dalam cakupan) untuk semua peran.
+`min_weight` = 3, `limit` = 10, dan `total_entries` = 9710 (N untuk NPMI R4, jumlah entri dalam cakupan) untuk semua peran.
 
 ## 5. Kueri tabel `jelaskan_*`
 
@@ -255,7 +255,7 @@ RETURN s.name AS skill, r.name AS peran, frekuensi, r.frequency AS entri_peran, 
 
 ### 5.5 `jelaskan_pelengkap`
 
-E4 - Pelengkap: skor = jumlah lift terhadap kebutuhan kuat peran (frekuensi >= ambang), dengan lift = bobot * N / (frek_x * frek_y) dan N = $total_entries; pemicu diurutkan dari lift terbesar. Peringkat dihitung di antara semua calon seperti aturan complementary (urut skor lalu nama).
+E4 - Pelengkap: skor = jumlah NPMI lima kebutuhan kuat peran (frekuensi >= ambang) terkuat, dengan NPMI = ln(lift) / ln(N / bobot), lift = bobot * N / (frek_x * frek_y) dan N = $total_entries; pemicu diurutkan dari NPMI terbesar, dan lima teratas itulah yang ditampilkan sebagai alasan. Peringkat dihitung di antara semua calon seperti aturan complementary (urut skor lalu nama).
 
 ```cypher
 MATCH (r:JobRole {name: $role}), (y {name: $entity}) WHERE y:Skill OR y:Technology
@@ -264,9 +264,11 @@ CALL (r) {
   MATCH (x)-[c:CO_OCCURS_WITH]-(z) WHERE (z:Skill OR z:Technology) AND c.weight >= $min_weight
   OPTIONAL MATCH (r)-[q2:REQUIRES_SKILL|USES_TECH]->(z)
   WITH z, x, c, q2 WHERE q2 IS NULL OR q2.frequency < $min_frequency
-  WITH z, x, toFloat(c.weight) * $total_entries / (x.frequency * z.frequency) AS lift
-  ORDER BY lift DESC, x.name
-  RETURN z.name AS nama, round(sum(lift), 3) AS skor, collect(x.name) AS pemicu
+  WITH z, x, log(toFloat(c.weight) * $total_entries / (x.frequency * z.frequency))
+             / log(toFloat($total_entries) / c.weight) AS npmi
+  ORDER BY npmi DESC, x.name
+  WITH z, collect(npmi) AS nilai, collect(x.name) AS pemicu
+  RETURN z.name AS nama, round(reduce(s = 0.0, v IN nilai[..5] | s + v), 3) AS skor, pemicu
 }
 WITH r, y, collect({nama: nama, skor: skor, pemicu: pemicu}) AS semua
 WITH r, y, semua, head([s IN semua WHERE s.nama = y.name]) AS e
@@ -282,7 +284,7 @@ RETURN y.name AS entitas, r.name AS peran, frekuensi_peran, coalesce(e.skor, 0) 
             ELSE 'bukan pelengkap' END AS status;
 ```
 
-**Cara membaca.** `status` = `pelengkap` (skor > 0 dan peringkat ≤ `limit`), `sudah kebutuhan kuat` (frekuensi pada peran ≥ ambang, jadi bukan pelengkap), atau `bukan pelengkap`. `skor` = jumlah lift terhadap kebutuhan kuat peran, lift = bobot × N / (frekuensi x × frekuensi y): nilai di atas 1 berarti muncul bersama lebih sering dari kebetulan. `karena` = pemicu, diurutkan dari lift terbesar.
+**Cara membaca.** `status` = `pelengkap` (skor > 0 dan peringkat ≤ `limit`), `sudah kebutuhan kuat` (frekuensi pada peran ≥ ambang, jadi bukan pelengkap), atau `bukan pelengkap`. `skor` = jumlah NPMI lima kebutuhan kuat peran terkuat, NPMI = ln(lift) / ln(N / bobot) dengan lift = bobot × N / (frekuensi x × frekuensi y): NPMI per pemicu −1 sampai 1, positif berarti muncul bersama lebih sering dari kebetulan. `karena` = pemicu, diurutkan dari NPMI terbesar; lima pertama itulah yang dijumlahkan.
 
 **Contoh nyata — Data Analyst + Matplotlib**
 
@@ -292,7 +294,7 @@ RETURN y.name AS entitas, r.name AS peran, frekuensi_peran, coalesce(e.skor, 0) 
 
 | entitas | peran | frekuensi_peran | skor | peringkat | karena | status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Matplotlib | Data Analyst | 5 | 197.565 | 1 | R → Tableau → Power BI → Visualisasi Data → Python | pelengkap |
+| Matplotlib | Data Analyst | 5 | 2.301 | 1 | R → Tableau → Power BI → Visualisasi Data → Python | pelengkap |
 
 **Contoh nyata — Data Analyst + JavaScript**
 
@@ -302,7 +304,7 @@ RETURN y.name AS entitas, r.name AS peran, frekuensi_peran, coalesce(e.skor, 0) 
 
 | entitas | peran | frekuensi_peran | skor | peringkat | karena | status |
 | --- | --- | --- | --- | --- | --- | --- |
-| JavaScript | Data Analyst | 3 | 16.199 | 104 | Python → SQL → Komunikasi → Inisiatif dan Kemandirian → Manajemen Basis Data | bukan pelengkap |
+| JavaScript | Data Analyst | 3 | 0.657 | 91 | Python → SQL → Komunikasi → Inisiatif dan Kemandirian → Manajemen Basis Data | bukan pelengkap |
 
 **Contoh nyata — Backend Developer + Laravel**
 
@@ -344,15 +346,19 @@ Yang tampil: Relasi `REQUIRES_SKILL` (klik untuk melihat `frequency`) dan rantai
 
 ### 6.3 `graf_penjelasan_pelengkap`
 
-Gambar E4: kebutuhan kuat peran yang memicu rekomendasi, dan bobot co-occurrence-nya (lift tiap pasangan ada di tabel jelaskan_pelengkap).
+Gambar E4: lima kebutuhan kuat peran terkuat (NPMI tertinggi) yang membentuk skor rekomendasi, beserta bobot co-occurrence-nya; sama dengan kolom karena di tabel jelaskan_pelengkap.
 
 ```cypher
 MATCH (r:JobRole {name: $role})-[q:REQUIRES_SKILL|USES_TECH]->(x)-[c:CO_OCCURS_WITH]-(y {name: $entity})
 WHERE q.frequency >= $min_frequency AND c.weight >= $min_weight
+WITH r, q, x, c, y, log(toFloat(c.weight) * $total_entries / (x.frequency * y.frequency))
+                    / log(toFloat($total_entries) / c.weight) AS npmi
+ORDER BY npmi DESC, x.name
+LIMIT 5
 RETURN r, q, x, c, y;
 ```
 
-Yang tampil: Kebutuhan kuat peran yang memicu rekomendasi dan bobot `CO_OCCURS_WITH`-nya (klik relasi untuk melihat `weight`; lift tiap pasangan ada di tabel `jelaskan_pelengkap`). Uji pada **Data Analyst + Matplotlib**: 8 baris hasil.
+Yang tampil: Lima kebutuhan kuat peran dengan NPMI tertinggi, yaitu pemicu yang membentuk skor, beserta bobot `CO_OCCURS_WITH`-nya (klik relasi untuk melihat `weight`; sama dengan kolom `karena` di `jelaskan_pelengkap`). Uji pada **Data Analyst + Matplotlib**: 5 baris hasil.
 
 ## 7. Memastikan penjelasan sesuai dengan sistem
 
