@@ -101,6 +101,7 @@ powershell -ExecutionPolicy Bypass -File scripts\run_pipeline.ps1 -Offline   # t
 | Hasil per irisan (pembagian v2) | `scripts/kerja_irisan.py`, `scripts/tulis_bab_irisan.py` (butuh Neo4j) | `docs/laporan/irisan/<n>-<anggota>.md` (semua aturan, kesimpulan janggal, penjelasan, gambar jalur, sentralitas) dan draf `docs/laporan/bab-irisan-<anggota>.md` |
 | Perubahan kamus v2 | `scripts/perubahan_kamus_irisan.py` (idempoten) | kamus beku; dasar keputusan di `docs/review/tinjauan-evidence-irisan.md` |
 | Evaluasi | `scripts/anotasi_silang.py gabung`, `scripts/minggu2.ps1 [-Final]` (`eval-validate`, `eval-agreement`, `eval-adjudicate`, `eval-score`, `eval-tables`) | `reports/evaluation/` (butuh label manual) |
+| Kewajaran (proposal 3.8) | `scripts/buat_lembar_kewajaran.py` (dari `reports/network/`), lalu `scripts/rekap_kewajaran.py <lembar penilai>` | `data/annotation/kewajaran_isian.csv` (14 butir, kolom penilaian kosong); rekap butuh lembar yang sudah diisi penilai TI |
 
 Kamus kurasi ada di `resource/dictionaries/` (domain, technology, skill, jobrole).
 Kueri inferensi bernama ada di `cypher/10-inferensi.cypher` dan dapat ditempel ke Neo4j Browser.

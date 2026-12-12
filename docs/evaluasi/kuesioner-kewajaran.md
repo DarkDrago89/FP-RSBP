@@ -1,6 +1,7 @@
 # Kuesioner Kewajaran Hasil Analisis Jaringan (proposal 3.8)
 
-Disiapkan 11 Desember 2026. **Penilaian harus diisi oleh pihak berlatar belakang TI** (dosen,
+Disiapkan 11 Desember 2026; lembar isian dibangun ulang 12 Desember 2026 dari graf beku v2
+(354 simpul, 10.087 relasi, 6 komunitas) dengan `scripts/buat_lembar_kewajaran.py`. **Penilaian harus diisi oleh pihak berlatar belakang TI** (dosen,
 asisten, atau praktisi) yang tidak ikut menyusun pipeline. Tim tidak boleh mengisi atau mengubah
 penilaian mereka.
 
@@ -31,7 +32,8 @@ penilaian mereka.
 2. Seberapa wajar? (1 = sangat tidak wajar, 5 = sangat wajar)
 3. Komentar: entitas apa yang menurut Anda seharusnya ada di daftar ini?
 
-**Bagian B — 4 komunitas (kelompok skill/teknologi yang sering muncul bersama).** Untuk setiap komunitas:
+**Bagian B — 4 komunitas (kelompok skill/teknologi yang sering muncul bersama).** Dua komunitas lain
+hanya berisi satu simpul terpencil (ArcGIS, JWT) dan tidak dinilai. Untuk setiap komunitas:
 1. Apakah anggota-anggota teratasnya memang sering dibutuhkan bersama dalam satu jenis pekerjaan? (y/t/ragu)
 2. Seberapa wajar pengelompokannya? (1–5)
 3. Komentar: nama yang cocok untuk kelompok ini, dan anggota yang menurut Anda salah tempat.
@@ -42,7 +44,9 @@ penilaian mereka.
 
 ## Catatan untuk tim
 
-- Butir disusun dari graf integrasi pra-beku (kamus Agil + Andie, 11 Des). Setelah kamus beku,
-  jalankan ulang `rsbp network`, lalu buat ulang lembar isian **sebelum** dikirim ke penilai.
+- Butir disusun dari graf beku v2 (12 Des): 10 entitas PageRank teratas graf gabungan dan 4 komunitas
+  berukuran ≥ 3 simpul. Bila kamus atau korpus berubah lagi, jalankan ulang `rsbp network`, lalu
+  `python scripts\buat_lembar_kewajaran.py` **sebelum** lembar dikirim. Jangan membangun ulang lembar
+  setelah dikirim, karena nomor butir bisa bergeser.
 - Jangan menambah penjelasan yang mengarahkan jawaban. Keterangan di lembar hanya berisi fakta
   (label, jumlah entri, domain dominan).
