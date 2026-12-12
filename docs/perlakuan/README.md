@@ -37,6 +37,7 @@ Perlakuan berikutnya ditambahkan dengan nomor lanjutan: `NN-YYYY-MM-DD-judul.md`
 | 29 | 12 Des | [Semua tugas anggota per tahap rekayasa pengetahuan](29-2026-12-12-kerjakan-semua-tugas-anggota.md) | Selesai, kecuali anotasi silang, kewajaran, analisis galat (menunggu manusia) |
 | 30 | 12 Des | [Perbaikan efek AJAX pada R4 (NPMI lima pemicu terkuat)](30-2026-12-12-perbaikan-efek-ajax-r4.md) | Selesai |
 | 31 | 12 Des | [Lembar kewajaran dibangun ulang dari graf beku v2](31-2026-12-12-lembar-kewajaran-graf-beku.md) | Selesai; menunggu penilai |
+| 32 | 12 Des | [Lembar pemetaan anotasi bahasa natural ke nama baku](32-2026-12-12-pemetaan-anotasi-bahasa-natural.md) | Usulan terisi; menunggu verifikasi anggota |
 
 Dokumen pendukung di luar folder ini: `docs/review/tinjauan-minggu-1.md` (keputusan Minggu 1),
 `docs/evaluasi/runbook-minggu-2.md` (langkah Minggu 2). Dua dokumen Word ada di folder
