@@ -107,7 +107,7 @@ def _components(graph: nx.Graph) -> dict:
     return pos
 
 
-def draw(graph: nx.MultiGraph, key: str, title: str, out: Path) -> None:
+def draw(graph: nx.MultiGraph, key: str, title: str, out: Path, note: str | None = None) -> None:
     simple = nx.Graph(graph)
     by_community = key in ("S4", "S5")
     roots = [n for n, d in simple.nodes(data=True) if d["label"] == ("Technology" if key == "S1" else "JobRole")]
@@ -155,7 +155,7 @@ def draw(graph: nx.MultiGraph, key: str, title: str, out: Path) -> None:
         handles = [Line2D([], [], marker="o", ls="", color=LABEL_COLOR[l], markersize=9, label=l)
                    for l in sorted({d["label"] for _, d in simple.nodes(data=True)})]
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.0, 1.0), frameon=False, labelcolor=INK)
-    note = ("ukuran simpul = PageRank, tebal garis = bobot" if by_community
+    note = note or ("ukuran simpul = PageRank, tebal garis = bobot" if by_community
             else "garis = relasi ISA / REQUIRES_DOMAIN" if key in ("S1", "S3") else "tebal garis = frekuensi")
     ax.set_title(f"{title}\n{simple.number_of_nodes()} simpul, {simple.number_of_edges()} relasi; {note}",
                  fontsize=11, color=INK, loc="left")
