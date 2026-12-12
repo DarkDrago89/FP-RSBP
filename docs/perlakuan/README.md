@@ -33,6 +33,7 @@ Perlakuan berikutnya ditambahkan dengan nomor lanjutan: `NN-YYYY-MM-DD-judul.md`
 | 25 | 11 Des | [Kueri penjelasan Neo4j Browser](25-2026-12-11-kueri-penjelasan-neo4j.md) | Selesai |
 | 26 | 11 Des | [Panduan md kueri penjelasan Neo4j](26-2026-12-11-panduan-kueri-penjelasan.md) | Selesai |
 | 27 | 11 Des | [Panduan md `rsbp explain`, perbandingan remote, perbaikan encoding](27-2026-12-11-panduan-rsbp-explain.md) | Selesai |
+| 28 | 12 Des | [Panduan explain diisi untuk semua peran](28-2026-12-12-panduan-explain-semua-peran.md) | Selesai |
 
 Dokumen pendukung di luar folder ini: `docs/review/tinjauan-minggu-1.md` (keputusan Minggu 1),
 `docs/evaluasi/runbook-minggu-2.md` (langkah Minggu 2). Dua dokumen Word ada di folder
