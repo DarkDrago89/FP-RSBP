@@ -36,6 +36,7 @@ Perlakuan berikutnya ditambahkan dengan nomor lanjutan: `NN-YYYY-MM-DD-judul.md`
 | 28 | 12 Des | [Panduan explain diisi untuk semua peran](28-2026-12-12-panduan-explain-semua-peran.md) | Selesai |
 | 29 | 12 Des | [Semua tugas anggota per tahap rekayasa pengetahuan](29-2026-12-12-kerjakan-semua-tugas-anggota.md) | Selesai, kecuali anotasi silang, kewajaran, analisis galat (menunggu manusia) |
 | 30 | 12 Des | [Perbaikan efek AJAX pada R4 (NPMI lima pemicu terkuat)](30-2026-12-12-perbaikan-efek-ajax-r4.md) | Selesai |
+| 31 | 12 Des | [Lembar kewajaran dibangun ulang dari graf beku v2](31-2026-12-12-lembar-kewajaran-graf-beku.md) | Selesai; menunggu penilai |
 
 Dokumen pendukung di luar folder ini: `docs/review/tinjauan-minggu-1.md` (keputusan Minggu 1),
 `docs/evaluasi/runbook-minggu-2.md` (langkah Minggu 2). Dua dokumen Word ada di folder
@@ -46,9 +47,10 @@ Dokumen pendukung di luar folder ini: `docs/review/tinjauan-minggu-1.md` (keputu
 1. **Anotasi silang** (pembagian v2, perlakuan 20): kelima anggota mengisi lembar 40 entri sampai Min 13 Des 12.00,
    lalu `scripts\anotasi_silang.py gabung` dan `scripts\minggu2.ps1` (perlakuan 10).
 2. Rapat adjudikasi, lalu `scripts\minggu2.ps1 -Final`, lalu tempel `tabel_bab.md` ke draf bab.
-3. Kirim `FP-Andie\serah-terima\serah-terima-Andie-ke-Pradipta.zip` dan paket Agil ke Pradipta
-   untuk pembekuan kamus (kedua kamus dibekukan bersama, lihat perlakuan 14).
+3. ~~Kirim paket serah-terima ke Pradipta untuk pembekuan kamus.~~ Selesai: kamus beku v2
+   (perlakuan 29).
 4. Sahkan keputusan domain Andie (Database, CMS, Office Tool) di rapat.
-5. Kirim lembar kewajaran ke 1–2 penilai berlatar TI (perlakuan 19). Setelah kamus beku, buat ulang
-   lembarnya dulu.
-6. Isi `resolve_conflict` di `src/rsbp/evaluate.py` bila ingin ada kebijakan otomatis.
+5. Kirim lembar kewajaran ke 1–2 penilai berlatar TI (perlakuan 19). Lembarnya sudah dibangun ulang
+   dari graf beku v2 (perlakuan 31), jadi tinggal dikirim.
+6. Kebijakan adjudikasi sudah ditetapkan: semua perbedaan didiskusikan (perlakuan 29). Ubah
+   `resolve_conflict` di `src/rsbp/evaluate.py` hanya bila tim memutuskan ingin kebijakan otomatis.
