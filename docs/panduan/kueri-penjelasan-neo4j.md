@@ -1,11 +1,11 @@
 # Panduan Kueri Penjelasan di Neo4j (Explanation & Justification)
 
-Diperbarui 11 Desember 2026. Dokumen ini menjelaskan cara **memasukkan data ke Neo4j**, cara **memasukkan dan menjalankan kueri penjelasan** di Neo4j Browser, dan cara membaca hasilnya. Semua kueri disalin persis dari `cypher/50-penjelasan.cypher`, dan contoh hasilnya diambil langsung dari database (graf integrasi kamus Agil + Andie).
+Diperbarui 12 Desember 2026 (kamus beku v2, R4 berbasis lift). Dokumen ini menjelaskan cara **memasukkan data ke Neo4j**, cara **memasukkan dan menjalankan kueri penjelasan** di Neo4j Browser, dan cara membaca hasilnya. Semua kueri disalin persis dari `cypher/50-penjelasan.cypher`, dan contoh hasilnya diambil langsung dari database (impor `75bd87253a232b1d`).
 
 | Berkas | Isi |
 | --- | --- |
 | `cypher/50-penjelasan.cypher` | 5 kueri tabel `jelaskan_*` + 3 kueri gambar `graf_*` |
-| `scripts/cek_kueri_penjelasan.py` | Mencocokkan jawaban Neo4j dengan `rsbp explain` (hasil terakhir: 23 peran, 292 pasangan, **0 beda**) |
+| `scripts/cek_kueri_penjelasan.py` | Mencocokkan jawaban Neo4j dengan `rsbp explain` (hasil terakhir: 23 peran, 286 pasangan, **0 beda**) |
 | `rsbp explain` | Penjelasan yang sama ditambah **kalimat lowongan asli** (yang tidak ada di Neo4j) |
 
 ## 1. Memasukkan data ke Neo4j
@@ -45,7 +45,7 @@ Skrip ini menjalankan praproses → validasi taksonomi → ekstraksi → **impor
 .\.venv\Scripts\python.exe -m rsbp extract
 .\.venv\Scripts\python.exe -m rsbp import --twice     # MERGE + SET, aman diulang
 .\.venv\Scripts\python.exe -m rsbp integrity          # harus 0 anomali
-.\.venv\Scripts\python.exe -m rsbp infer              # kueri uji harus 32/32
+.\.venv\Scripts\python.exe -m rsbp infer              # kueri uji harus 113/113
 .\.venv\Scripts\python.exe -m rsbp network --write-neo4j
 ```
 
@@ -59,7 +59,7 @@ Di Neo4j Browser (langkah 2), jalankan:
 MATCH (n) RETURN labels(n)[0] AS label, count(*) AS jumlah ORDER BY label;
 ```
 
-Hasil yang diharapkan saat ini: Domain 55, JobRole 23, Skill 89, Technology 287.
+Hasil yang diharapkan saat ini: Domain 55, JobRole 23, Skill 90, Technology 294.
 
 ## 2. Membuka Neo4j Browser
 
@@ -72,7 +72,7 @@ Hasil yang diharapkan saat ini: Domain 55, JobRole 23, Skill 89, Technology 287.
 1. **Set parameter sekaligus** dengan `:params`. Perintah ini mengganti semua parameter lama. Ambil `min_frequency` dari tabel ambang di bagian 4:
 
 ```
-:params {role: 'Backend Developer', entity: 'Laravel', min_frequency: 26, min_share: 0.05, min_weight: 3, limit: 10}
+:params {role: 'Backend Developer', entity: 'Laravel', min_frequency: 26, min_share: 0.05, min_weight: 3, limit: 10, total_entries: 9710}
 ```
 
    Periksa parameter aktif dengan `:params` tanpa argumen.
@@ -83,35 +83,35 @@ Hasil yang diharapkan saat ini: Domain 55, JobRole 23, Skill 89, Technology 287.
 
 ## 4. Ambang skill inti per peran (untuk `min_frequency`)
 
-Nilai ini dihitung oleh `core_skill_threshold()` (aturan R3, milik Agil) dari distribusi frekuensi. **Ambil ulang setelah kamus dibekukan** dengan `rsbp explain --role "<peran>" --teks` (baris R3) atau dari `reports/inference/distribusi_frekuensi.json`.
+Nilai ini dihitung oleh `core_skill_threshold()` (aturan R3, milik Agil) dari distribusi frekuensi (kamus beku v2). Bila kamus berubah lagi, ambil ulang dengan `rsbp explain --role "<peran>" --teks` (baris R3) atau dari `reports/inference/distribusi_frekuensi.json`.
 
 | Peran | min_frequency | min_share | Entri |
 | --- | ---: | ---: | ---: |
-| AI/ML Engineer | 12 | 0.05 | 618 |
-| Backend Developer | 26 | 0.05 | 964 |
-| Business Analyst | 6 | 0.05 | 76 |
-| Cloud Engineer | 3 | 0.05 | 21 |
-| Data Analyst | 20 | 0.05 | 1.805 |
+| AI/ML Engineer | 12 | 0.05 | 616 |
+| Backend Developer | 26 | 0.05 | 960 |
+| Business Analyst | 6 | 0.05 | 75 |
+| Cloud Engineer | 3 | 0.05 | 17 |
+| Data Analyst | 21 | 0.05 | 1.812 |
 | Data Annotator | 6 | 0.05 | 16 |
-| Data Engineer | 21 | 0.05 | 984 |
-| Data Scientist | 14 | 0.05 | 783 |
-| Database Administrator | 3 | 0.05 | 60 |
-| DevOps Engineer | 3 | 0.05 | 60 |
-| ERP Developer | 5 | 0.05 | 171 |
+| Data Engineer | 20 | 0.05 | 1.002 |
+| Data Scientist | 14 | 0.05 | 791 |
+| Database Administrator | 3 | 0.05 | 54 |
+| DevOps Engineer | 3 | 0.05 | 56 |
+| ERP Developer | 4 | 0.05 | 171 |
 | Frontend Developer | 9 | 0.05 | 504 |
 | Full Stack Developer | 9 | 0.05 | 422 |
-| IT Consultant | 4 | 0.05 | 215 |
-| IT Support Specialist | 3 | 0.05 | 85 |
+| IT Consultant | 5 | 0.05 | 246 |
+| IT Support Specialist | 3 | 0.05 | 84 |
 | Mobile Developer | 9 | 0.05 | 401 |
-| Network & System Administrator | 3 | 0.05 | 58 |
-| Project Manager | 5 | 0.05 | 70 |
+| Network & System Administrator | 3 | 0.05 | 66 |
+| Project Manager | 5 | 0.05 | 68 |
 | QA Engineer | 3 | 0.05 | 51 |
 | Security Engineer | 3 | 0.05 | 59 |
-| Software Engineer | 14 | 0.05 | 894 |
+| Software Engineer | 15 | 0.05 | 912 |
 | UI/UX Designer | 3 | 0.05 | 76 |
 | Web Developer | 8 | 0.05 | 337 |
 
-`min_weight` = 3 dan `limit` = 10 untuk semua peran.
+`min_weight` = 3, `limit` = 10, dan `total_entries` = 9710 (N untuk lift R4, jumlah entri dalam cakupan) untuk semua peran.
 
 ## 5. Kueri tabel `jelaskan_*`
 
@@ -132,14 +132,14 @@ ORDER BY domain;
 **Contoh nyata — Backend Developer**
 
 ```
-:params {role: 'Backend Developer', min_frequency: 26, min_share: 0.05, min_weight: 3, limit: 10}
+:params {role: 'Backend Developer', min_frequency: 26, min_share: 0.05, min_weight: 3, limit: 10, total_entries: 9710}
 ```
 
 | peran | entri | entri_primer | domain | rantai |
 | --- | --- | --- | --- | --- |
-| Backend Developer | 964 | 54 | Backend | Backend → Software Development |
-| Backend Developer | 964 | 54 | Database | Database → Data & AI |
-| Backend Developer | 964 | 54 | Programming Language | Programming Language → Software Development |
+| Backend Developer | 960 | 54 | Backend | Backend → Software Development |
+| Backend Developer | 960 | 54 | Database | Database → Data & AI |
+| Backend Developer | 960 | 54 | Programming Language | Programming Language → Software Development |
 
 ### 5.2 `jelaskan_pewarisan`
 
@@ -158,7 +158,7 @@ ORDER BY jarak DESC, jalur;
 **Contoh nyata — Backend Developer + Laravel**
 
 ```
-:params {role: 'Backend Developer', entity: 'Laravel', min_frequency: 26, min_share: 0.05, min_weight: 3, limit: 10}
+:params {role: 'Backend Developer', entity: 'Laravel', min_frequency: 26, min_share: 0.05, min_weight: 3, limit: 10, total_entries: 9710}
 ```
 
 | entitas | jenis | jalur | jarak |
@@ -196,7 +196,7 @@ RETURN t.name AS teknologi, r.name AS peran, domain_peran,
 **Contoh nyata — Backend Developer + Laravel**
 
 ```
-:params {role: 'Backend Developer', entity: 'Laravel', min_frequency: 26, min_share: 0.05, min_weight: 3, limit: 10}
+:params {role: 'Backend Developer', entity: 'Laravel', min_frequency: 26, min_share: 0.05, min_weight: 3, limit: 10, total_entries: 9710}
 ```
 
 | teknologi | peran | domain_peran | jalur | bukti_eksplisit | status | alasan |
@@ -206,7 +206,7 @@ RETURN t.name AS teknologi, r.name AS peran, domain_peran,
 **Contoh nyata — Cloud Engineer + Git**
 
 ```
-:params {role: 'Cloud Engineer', entity: 'Git', min_frequency: 3, min_share: 0.05, min_weight: 3, limit: 10}
+:params {role: 'Cloud Engineer', entity: 'Git', min_frequency: 3, min_share: 0.05, min_weight: 3, limit: 10, total_entries: 9710}
 ```
 
 | teknologi | peran | domain_peran | jalur | bukti_eksplisit | status | alasan |
@@ -236,7 +236,7 @@ RETURN s.name AS skill, r.name AS peran, frekuensi, r.frequency AS entri_peran, 
 **Contoh nyata — QA Engineer + Pengujian Perangkat Lunak**
 
 ```
-:params {role: 'QA Engineer', entity: 'Pengujian Perangkat Lunak', min_frequency: 3, min_share: 0.05, min_weight: 3, limit: 10}
+:params {role: 'QA Engineer', entity: 'Pengujian Perangkat Lunak', min_frequency: 3, min_share: 0.05, min_weight: 3, limit: 10, total_entries: 9710}
 ```
 
 | skill | peran | frekuensi | entri_peran | proporsi | ambang_frekuensi | ambang_proporsi | skill_inti | alasan |
@@ -246,16 +246,16 @@ RETURN s.name AS skill, r.name AS peran, frekuensi, r.frequency AS entri_peran, 
 **Contoh nyata — Data Analyst + Debugging**
 
 ```
-:params {role: 'Data Analyst', entity: 'Debugging', min_frequency: 20, min_share: 0.05, min_weight: 3, limit: 10}
+:params {role: 'Data Analyst', entity: 'Debugging', min_frequency: 21, min_share: 0.05, min_weight: 3, limit: 10, total_entries: 9710}
 ```
 
 | skill | peran | frekuensi | entri_peran | proporsi | ambang_frekuensi | ambang_proporsi | skill_inti | alasan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Debugging | Data Analyst | 0 | 1805 | 0.0 | 20 | 0.05 | false | Frekuensi dan proporsi di bawah ambang |
+| Debugging | Data Analyst | 0 | 1812 | 0.0 | 21 | 0.05 | false | Frekuensi dan proporsi di bawah ambang |
 
 ### 5.5 `jelaskan_pelengkap`
 
-E4 - Pelengkap: skor = jumlah bobot CO_OCCURS_WITH dengan kebutuhan kuat peran (frekuensi >= ambang), peringkat dihitung di antara semua calon seperti aturan complementary (urut skor lalu nama).
+E4 - Pelengkap: skor = jumlah lift terhadap kebutuhan kuat peran (frekuensi >= ambang), dengan lift = bobot * N / (frek_x * frek_y) dan N = $total_entries; pemicu diurutkan dari lift terbesar. Peringkat dihitung di antara semua calon seperti aturan complementary (urut skor lalu nama).
 
 ```cypher
 MATCH (r:JobRole {name: $role}), (y {name: $entity}) WHERE y:Skill OR y:Technology
@@ -264,8 +264,9 @@ CALL (r) {
   MATCH (x)-[c:CO_OCCURS_WITH]-(z) WHERE (z:Skill OR z:Technology) AND c.weight >= $min_weight
   OPTIONAL MATCH (r)-[q2:REQUIRES_SKILL|USES_TECH]->(z)
   WITH z, x, c, q2 WHERE q2 IS NULL OR q2.frequency < $min_frequency
-  WITH z, x, c ORDER BY x.name
-  RETURN z.name AS nama, sum(c.weight) AS skor, collect(DISTINCT x.name) AS pemicu
+  WITH z, x, toFloat(c.weight) * $total_entries / (x.frequency * z.frequency) AS lift
+  ORDER BY lift DESC, x.name
+  RETURN z.name AS nama, round(sum(lift), 3) AS skor, collect(x.name) AS pemicu
 }
 WITH r, y, collect({nama: nama, skor: skor, pemicu: pemicu}) AS semua
 WITH r, y, semua, head([s IN semua WHERE s.nama = y.name]) AS e
@@ -281,22 +282,32 @@ RETURN y.name AS entitas, r.name AS peran, frekuensi_peran, coalesce(e.skor, 0) 
             ELSE 'bukan pelengkap' END AS status;
 ```
 
-**Cara membaca.** `status` = `pelengkap` (skor > 0 dan peringkat ≤ `limit`), `sudah kebutuhan kuat` (frekuensi pada peran ≥ ambang, jadi bukan pelengkap), atau `bukan pelengkap`. `karena` = kebutuhan kuat peran yang memicu rekomendasi.
+**Cara membaca.** `status` = `pelengkap` (skor > 0 dan peringkat ≤ `limit`), `sudah kebutuhan kuat` (frekuensi pada peran ≥ ambang, jadi bukan pelengkap), atau `bukan pelengkap`. `skor` = jumlah lift terhadap kebutuhan kuat peran, lift = bobot × N / (frekuensi x × frekuensi y): nilai di atas 1 berarti muncul bersama lebih sering dari kebetulan. `karena` = pemicu, diurutkan dari lift terbesar.
 
-**Contoh nyata — Data Analyst + JavaScript**
+**Contoh nyata — Data Analyst + Matplotlib**
 
 ```
-:params {role: 'Data Analyst', entity: 'JavaScript', min_frequency: 20, min_share: 0.05, min_weight: 3, limit: 10}
+:params {role: 'Data Analyst', entity: 'Matplotlib', min_frequency: 21, min_share: 0.05, min_weight: 3, limit: 10, total_entries: 9710}
 ```
 
 | entitas | peran | frekuensi_peran | skor | peringkat | karena | status |
 | --- | --- | --- | --- | --- | --- | --- |
-| JavaScript | Data Analyst | 3 | 373 | 2 | Analisis Data → Bahasa Inggris → Berpikir Analitis → Inisiatif dan Kemandirian → Kepemimpinan | pelengkap |
+| Matplotlib | Data Analyst | 5 | 197.565 | 1 | R → Tableau → Power BI → Visualisasi Data → Python | pelengkap |
+
+**Contoh nyata — Data Analyst + JavaScript**
+
+```
+:params {role: 'Data Analyst', entity: 'JavaScript', min_frequency: 21, min_share: 0.05, min_weight: 3, limit: 10, total_entries: 9710}
+```
+
+| entitas | peran | frekuensi_peran | skor | peringkat | karena | status |
+| --- | --- | --- | --- | --- | --- | --- |
+| JavaScript | Data Analyst | 3 | 16.199 | 104 | Python → SQL → Komunikasi → Inisiatif dan Kemandirian → Manajemen Basis Data | bukan pelengkap |
 
 **Contoh nyata — Backend Developer + Laravel**
 
 ```
-:params {role: 'Backend Developer', entity: 'Laravel', min_frequency: 26, min_share: 0.05, min_weight: 3, limit: 10}
+:params {role: 'Backend Developer', entity: 'Laravel', min_frequency: 26, min_share: 0.05, min_weight: 3, limit: 10, total_entries: 9710}
 ```
 
 | entitas | peran | frekuensi_peran | skor | peringkat | karena | status |
@@ -333,7 +344,7 @@ Yang tampil: Relasi `REQUIRES_SKILL` (klik untuk melihat `frequency`) dan rantai
 
 ### 6.3 `graf_penjelasan_pelengkap`
 
-Gambar E4: kebutuhan kuat peran yang memicu rekomendasi, dan bobot co-occurrence-nya.
+Gambar E4: kebutuhan kuat peran yang memicu rekomendasi, dan bobot co-occurrence-nya (lift tiap pasangan ada di tabel jelaskan_pelengkap).
 
 ```cypher
 MATCH (r:JobRole {name: $role})-[q:REQUIRES_SKILL|USES_TECH]->(x)-[c:CO_OCCURS_WITH]-(y {name: $entity})
@@ -341,7 +352,7 @@ WHERE q.frequency >= $min_frequency AND c.weight >= $min_weight
 RETURN r, q, x, c, y;
 ```
 
-Yang tampil: Kebutuhan kuat peran yang memicu rekomendasi dan bobot `CO_OCCURS_WITH`-nya (klik relasi untuk melihat `weight`). Uji pada **Data Analyst + JavaScript**: 15 baris hasil.
+Yang tampil: Kebutuhan kuat peran yang memicu rekomendasi dan bobot `CO_OCCURS_WITH`-nya (klik relasi untuk melihat `weight`; lift tiap pasangan ada di tabel `jelaskan_pelengkap`). Uji pada **Data Analyst + Matplotlib**: 8 baris hasil.
 
 ## 7. Memastikan penjelasan sesuai dengan sistem
 
@@ -351,7 +362,7 @@ Setelah data diimpor ulang (misalnya sesudah kamus dibekukan), jalankan:
 .\.venv\Scripts\python.exe scripts\cek_kueri_penjelasan.py
 ```
 
-Skrip ini memilih otomatis entitas untuk setiap peran (teknologi eksplisit, kandidat, dan tidak tersimpulkan; skill inti dan bukan inti; pelengkap dan bukan pelengkap), menjalankan kueri E1–E5 di Neo4j, lalu membandingkannya dengan `rsbp explain`. Hasil terakhir: **23 peran, 292 pasangan, 0 ketidakcocokan**. Kalau ada aturan yang diubah (misalnya ambang R3), skrip ini akan menunjukkan kueri penjelasan yang perlu ikut diubah.
+Skrip ini memilih otomatis entitas untuk setiap peran (teknologi eksplisit, kandidat, dan tidak tersimpulkan; skill inti dan bukan inti; pelengkap dan bukan pelengkap), menjalankan kueri E1–E5 di Neo4j, lalu membandingkannya dengan `rsbp explain`. Hasil terakhir: **23 peran, 286 pasangan, 0 ketidakcocokan**. Kalau ada aturan yang diubah (misalnya ambang R3), skrip ini akan menunjukkan kueri penjelasan yang perlu ikut diubah.
 
 ## 8. Batasan
 
