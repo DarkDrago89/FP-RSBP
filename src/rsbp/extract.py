@@ -38,6 +38,8 @@ NEGATIVE_FOLLOW = {
     "spring": re.compile(r"\s+(semester|season)\b"),
     "swift": re.compile(r"\s+(response|action|decision|resolution)\b"),
     "sketch": re.compile(r"\s+(out|ideas)\b"),
+    # "Python (Programming Language)": nama bahasa sudah ditangkap; ini bukan skill pengembangan PL.
+    "programming": re.compile(r"\s+languages?\b"),
 }
 # Alias pendek (Go, R, C) hanya diterima sebagai item daftar bahasa pemrograman.
 LIST_BEFORE = re.compile(r"(?:^|[,/(;:]|\b(?:and|or|dan|atau|such as|seperti|like|e\.g\.|in|with|using|menggunakan|dengan|of))\s*$")

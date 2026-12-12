@@ -47,6 +47,26 @@ class MatchingTests(unittest.TestCase):
         self.assertIn("Manajemen Basis Data", names("database management with MySQL"))
         self.assertIn("Kerja Sama Tim", names("mampu bekerja dalam tim"))
 
+    def test_review_v2_false_positives_are_gone(self):
+        # Temuan tinjauan evidence 12 Des (entri non-test).
+        self.assertNotIn("Pengembangan Perangkat Lunak", names("Python (Programming Language), SQL"))
+        self.assertIn("Pengembangan Perangkat Lunak", names("Passion for programming and clean code"))
+        found = names("react amazon web service aws javascript")
+        self.assertIn("AWS", found)
+        self.assertNotIn("Perancangan API", found)
+        self.assertIn("Perancangan API", names("integrating with APIs and web services"))
+        self.assertNotIn("Analisis Data", names("communicative, collaborative, data-driven"))
+        self.assertIn("Sistem CRM", names("integrasi dengan CRM dan dashboard"))
+        self.assertNotIn("Sistem ERP", names("integrasi dengan CRM dan dashboard"))
+        self.assertNotIn("Optimasi Performa Aplikasi", names("developing scalable AI solutions"))
+
+    def test_review_v2_new_terms(self):
+        self.assertEqual(names("aws sagemaker dan vertex ai") & {"Amazon SageMaker", "Vertex AI"},
+                         {"Amazon SageMaker", "Vertex AI"})
+        self.assertIn("SourceTree", names("Git dan SourceTree untuk manajemen kode"))
+        self.assertIn("Keamanan Informasi", names("perangkat lunak (sistem operasi, antivirus)"))
+        self.assertIn("SPSS", names("sql, phyton/sas/spps, r"))
+
     def test_spans_point_to_original_text(self):
         text = "Membangun&nbsp;REST API dengan Laravel"
         for mention in EXTRACTOR.mentions(text):
@@ -59,6 +79,20 @@ class RoleTests(unittest.TestCase):
         self.assertEqual(EXTRACTOR.assign_role("IT Programmer Laravel", "", [])[0], "Backend Developer")
         self.assertEqual(EXTRACTOR.assign_role("IT Business Analyst", "", [])[0], "Business Analyst")
         self.assertEqual(EXTRACTOR.assign_role("Programmer", "", [])[0], "Software Engineer")
+
+    def test_review_v2_title_patterns(self):
+        role = lambda title: EXTRACTOR.assign_role(title, "", [])[0]
+        self.assertEqual(role("Data Analist"), "Data Analyst")
+        self.assertEqual(role("Data Architect - Insurance"), "Data Engineer")
+        self.assertEqual(role("Solutions Architect"), "IT Consultant")
+        self.assertEqual(role("Software Architect"), "Software Engineer")
+        self.assertEqual(role("Data Center Officer"), "Network & System Administrator")
+
+    def test_non_role_titles_give_no_role(self):
+        # Kasus negatif R5: judul non-peran TI tidak boleh memberi peran lewat pola judul.
+        for title in ("Admin Gudang", "Data Protection Officer", "Data Compliance Support", "Sales Executive"):
+            role, method, _ = EXTRACTOR.assign_role(title, "", [])
+            self.assertEqual((role, method), ("Unknown", "unknown"), title)
 
     def test_text_requires_explicit_role_noun(self):
         role, method, _ = EXTRACTOR.assign_role("", "Bergabung sebagai Backend Developer", [])
