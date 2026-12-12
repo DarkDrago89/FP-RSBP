@@ -42,26 +42,100 @@ membuang skill yang jelas inti pada peran kecil (Security Engineer tinggal 2, QA
 
 ## R4 Skill pelengkap (Maulana): bobot mentah vs ternormalisasi
 
-Skor setiap calon = jumlah, terhadap semua kebutuhan kuat peran (pemicu), dari: bobot mentah `w`;
-cosine `w/√(f_x·f_y)`; atau lift `w·N/(f_x·f_y)` dengan N = 9710 entri dalam cakupan. Syarat bobot
-minimal 3 dan pengecualian kebutuhan kuat tetap sama. Lima calon teratas:
+Skor setiap calon dihitung dari pasangan calon–pemicu (pemicu = kebutuhan kuat peran), dengan salah
+satu ukuran berikut:
 
-| Peran | Mentah | Cosine | Lift (dipakai) |
-|---|---|---|---|
-| Backend Developer | React, Pengembangan Frontend, Analisis Data, jQuery, Angular | React, jQuery, Pengembangan Frontend, MongoDB, Angular | AJAX, MongoDB, Hibernate, RabbitMQ, JSON |
-| Data Analyst | Pengembangan Perangkat Lunak, JavaScript, Java, Machine Learning, MySQL | Perancangan Basis Data, Rekayasa Data, Pengembangan Perangkat Lunak, Machine Learning, Pemrosesan Big Data | Matplotlib, Google Sheets, Google Workspace, SAS, Metabase |
-| Frontend Developer | SQL, Python, Laravel, Manajemen Basis Data, PostgreSQL | Laravel, SQL, Spring Boot, JSON, Python | AJAX, Firebase, Webpack, CodeIgniter, XML |
-| QA Engineer | Kerja Sama Tim, Pemecahan Masalah, Pengembangan Backend, JavaScript, Java | Pengembangan Backend, Troubleshooting, Pemecahan Masalah, Manajemen Basis Data, Kerja Sama Tim | Praktik DevOps, Jest, Troubleshooting, Postman, Code Review |
-| Mobile Developer | PHP, SQL, Pengembangan Frontend, Pemecahan Masalah, MySQL | PHP, Pengembangan Frontend, MySQL, jQuery, Node.js | Objective-C, XML, Dart, AJAX, jQuery |
-| DevOps Engineer | Analisis Data, JavaScript, Berpikir Analitis, Java, Pengembangan Backend | Kubernetes, Microsoft Azure, Berpikir Analitis, Java, MySQL | Kubernetes, Virtualisasi, GitLab, Microsoft Azure, Penyusunan Test Case |
-| Business Analyst | Python, Pengembangan Perangkat Lunak, Berpikir Analitis, Pemecahan Masalah, Statistika | Berpikir Analitis, Python, Pemecahan Masalah, Pengembangan Perangkat Lunak, Statistika | Jira, Odoo, Jenkins, Arsitektur Perangkat Lunak, Confluence |
-| Security Engineer | SQL, Python, Komunikasi, Pengembangan Perangkat Lunak, Statistika | Machine Learning, SQL, Pengembangan Perangkat Lunak, Python, Statistika | Firewall, Arsitektur Microservices, Unit Testing, Jenkins, Optimasi Performa Aplikasi |
+- bobot mentah `w`;
+- cosine `w/√(f_x·f_y)`;
+- lift `w·N/(f_x·f_y)`;
+- NPMI `ln(lift)/ln(N/w)`.
 
-Bobot mentah didominasi skill generik (Analisis Data pada Backend/DevOps, Pengembangan Perangkat Lunak
-pada Data Analyst). Cosine mengurangi hub tetapi belum menghilangkannya. Lift memberi rekomendasi yang
-spesifik terhadap peran. Lift cenderung mengangkat entitas langka; syarat bobot minimal 3 (tiga entri
-bersama) menahan pasangan kebetulan. Lift dipakai di `cypher/10-inferensi.cypher`, cermin Python, dan
-`cypher/50-penjelasan.cypher`; parameter baru `$total_entries` = N.
+N = 9710 entri dalam cakupan. Tiga ukuran pertama dijumlahkan atas semua pemicu. Yang dipakai sekarang
+adalah **NPMI yang dijumlahkan atas lima pemicu terkuat**. Syarat bobot minimal 3 dan pengecualian
+kebutuhan kuat tidak berubah. Lima calon teratas per ukuran:
+
+| Peran | Mentah | Cosine | Lift | NPMI 5 pemicu terkuat (dipakai) |
+|---|---|---|---|---|
+| Backend Developer | React, Pengembangan Frontend, Analisis Data, jQuery, Angular | React, jQuery, Pengembangan Frontend, MongoDB, Angular | AJAX, MongoDB, Hibernate, RabbitMQ, JSON | jQuery, MongoDB, Hibernate, Bootstrap, CodeIgniter |
+| Data Analyst | Pengembangan Perangkat Lunak, JavaScript, Java, Machine Learning, MySQL | Perancangan Basis Data, Rekayasa Data, Pengembangan Perangkat Lunak, Machine Learning, Pemrosesan Big Data | Matplotlib, Google Sheets, Google Workspace, SAS, Metabase | Matplotlib, Google Sheets, Metabase, SAS, Looker |
+| Frontend Developer | SQL, Python, Laravel, Manajemen Basis Data, PostgreSQL | Laravel, SQL, Spring Boot, JSON, Python | AJAX, Firebase, Webpack, CodeIgniter, XML | Laravel, AJAX, Firebase, CodeIgniter, Pengembangan Full Stack |
+| QA Engineer | Kerja Sama Tim, Pemecahan Masalah, Pengembangan Backend, JavaScript, Java | Pengembangan Backend, Troubleshooting, Pemecahan Masalah, Manajemen Basis Data, Kerja Sama Tim | Praktik DevOps, Jest, Troubleshooting, Postman, Code Review | Troubleshooting, Code Review, Clean Code, Deployment Aplikasi, Unit Testing |
+| Mobile Developer | PHP, SQL, Pengembangan Frontend, Pemecahan Masalah, MySQL | PHP, Pengembangan Frontend, MySQL, jQuery, Node.js | Objective-C, XML, Dart, AJAX, jQuery | Objective-C, jQuery, XML, Bootstrap, Sass |
+| DevOps Engineer | Analisis Data, JavaScript, Berpikir Analitis, Java, Pengembangan Backend | Kubernetes, Microsoft Azure, Berpikir Analitis, Java, MySQL | Kubernetes, Virtualisasi, GitLab, Microsoft Azure, Penyusunan Test Case | Kubernetes, Microsoft Azure, Komputasi Awan, RabbitMQ, MongoDB |
+| Business Analyst | Python, Pengembangan Perangkat Lunak, Berpikir Analitis, Pemecahan Masalah, Statistika | Berpikir Analitis, Python, Pemecahan Masalah, Pengembangan Perangkat Lunak, Statistika | Jira, Odoo, Jenkins, Arsitektur Perangkat Lunak, Confluence | Arsitektur Perangkat Lunak, Statistika, Microsoft Excel, Python, Clean Code |
+| Security Engineer | SQL, Python, Komunikasi, Pengembangan Perangkat Lunak, Statistika | Machine Learning, SQL, Pengembangan Perangkat Lunak, Python, Statistika | Firewall, Arsitektur Microservices, Unit Testing, Jenkins, Optimasi Performa Aplikasi | Arsitektur Microservices, Optimasi Performa Aplikasi, Pengujian Perangkat Lunak, Unit Testing, Google Cloud Platform |
+
+Perbandingan ukuran:
+
+- **Bobot mentah** didominasi skill generik: Analisis Data pada Backend dan DevOps, Pengembangan
+  Perangkat Lunak pada Data Analyst.
+- **Cosine** mengurangi hub tetapi belum menghilangkannya.
+- **Lift** menghilangkan hub, tetapi menimbulkan **efek AJAX** (lihat di bawah).
+
+Ukuran yang dipakai ada di `cypher/10-inferensi.cypher`, di cermin Python (`rsbp.inference.npmi`,
+`TOP_TRIGGERS = 5`), dan di `cypher/50-penjelasan.cypher`. Parameternya tetap `$total_entries` = N.
+
+### Efek AJAX dan perbaikannya (12 Des 2026)
+
+Dengan jumlah lift, AJAX menjadi pelengkap nomor satu untuk Backend, Frontend, Full Stack, dan Web
+Developer. AJAX juga masuk lima besar di 8 dari 23 peran, termasuk IT Support Specialist dan Mobile
+Developer. Ada dua penyebab yang saling memperkuat:
+
+1. **Lift memihak entitas langka.** Lift sebanding dengan `1/f_y`. AJAX hanya muncul di 21 entri,
+   sehingga tiga entri bersama C# sudah memberi lift 10,4. MongoDB (67 entri) butuh 10 entri bersama
+   untuk mencapai lift yang sama.
+2. **Pemicu yang berulang ikut dijumlahkan.** Sebagian besar dari 21 entri AJAX adalah daftar tag
+   panjang (`... php, mysql, ajax, javascript, jquery, html, css ...`). Entri yang sama terhitung lagi
+   untuk setiap pemicu yang ada di daftar itu: 19 dari 37 pemicu Backend Developer. Total bobotnya 151
+   padahal entrinya hanya 21, rata-rata 7 pemicu per entri.
+
+Pilihan yang dibandingkan pada ke-23 peran. "Hub" di sini berarti skill atau teknologi dengan frekuensi
+≥ 400: Analisis Data, JavaScript, Kerja Sama Tim, Komunikasi, Pengembangan Perangkat Lunak, Python, SQL.
+
+| Skor calon | Hub di 5 besar (dari 115) | AJAX di 5 besar (peran) | Catatan |
+|---|---:|---:|---|
+| Jumlah lift (sebelumnya) | 1 | 8 | AJAX nomor satu di 4 peran web |
+| Rata-rata lift | 0 | 1 | Entitas sangat langka naik (Amazon EMR, Azure Synapse ke Backend Developer) |
+| Jumlah leverage `w − f_x·f_y/N` | 24 | 0 | Hub kembali |
+| Jumlah `w · ln(lift)` (kontribusi informasi bersama) | 18 | 0 | Hub kembali |
+| Jumlah lift dengan *smoothing* `f_y + 50` | 3 | 0 | Konstanta 50 harus disetel |
+| Jumlah NPMI, semua pemicu | 3 | 1 | Memihak dukungan luas: Objective-C turun ke #30 (Mobile), Hibernate ke #21 (Backend); JSON dan XML naik ke puncak peran web |
+| Jumlah NPMI, 3 pemicu terkuat | 2 | 2 | Mirip 5 pemicu, tetapi alasan yang ditampilkan jadi lebih sedikit dari biasanya |
+| **Jumlah NPMI, 5 pemicu terkuat** | 3 | 4 | AJAX tidak lagi nomor satu di peran mana pun; Objective-C #1 (Mobile), Hibernate #3 (Backend) |
+
+Alasan memilih NPMI lima pemicu terkuat:
+
+- **NPMI mengoreksi kelangkaan.** NPMI (*normalized pointwise mutual information*, Bouma 2009) adalah
+  ukuran baku untuk mengoreksi bias PMI dan lift terhadap kejadian langka. Pembagi `ln(N/w)` membesar
+  ketika pasangan hanya punya sedikit entri bersama. Nilainya terbatas di [−1, 1]: 1 berarti selalu
+  bersama, 0 berarti independen.
+- **Lima pemicu menahan efek dukungan luas.** Daftar tag panjang yang berulang tidak lagi terhitung
+  untuk belasan pemicu. Entitas khas peran yang hanya didukung sedikit pemicu tetap bisa bersaing.
+- **Skor sama dengan alasan yang ditampilkan.** Kolom `karena` memang sudah menampilkan lima pemicu
+  sejak awal. Kini skornya persis jumlah NPMI kelima pemicu itu, jadi `rsbp explain` dan kueri
+  penjelasan bisa diperiksa ulang dengan tangan. Angka 5 bukan hasil penyetelan baru.
+- **AJAX tetap ada di peran web, di peringkat yang wajar.** Peringkatnya: Frontend #2, Web Developer
+  #3, Full Stack #4, Software Engineer #4, Backend #8. AJAX memang relevan untuk pengembangan web, jadi
+  ia tidak dihapus. IT Support Specialist (#8) dan Mobile Developer (#10) masih menyebutnya, tetapi di
+  luar lima besar.
+
+Pemeriksaan:
+
+- Uji unit `test_complementary_does_not_favour_rare_tag_list_entity` memodelkan efek AJAX. Entitas
+  5 entri yang selalu ikut daftar tag menang dengan jumlah lift, tetapi kalah dari MongoDB dengan NPMI.
+- Uji `test_complementary_sums_only_strongest_triggers` memastikan skor = jumlah NPMI pemicu di kolom
+  `karena`.
+- Neo4j dan cermin Python identik untuk 1150 baris pelengkap ke-23 peran: skor, urutan, alasan, dan
+  jumlah pemicu.
+
+**Batasan yang tersisa (dicatat, tidak disetel lagi):**
+
+- **Co-occurrence tetap global.** IT Support Specialist masih mendapat pelengkap web (JavaScript,
+  jQuery, PHP), dan UI/UX Designer mendapat JavaScript, HTML, dan CSS (Canva di #6). Penyebabnya bobot
+  co-occurrence dihitung dari seluruh korpus, bukan per peran. Ini batasan desain R4, bukan masalah
+  normalisasi.
+- **Peran kecil tetap rapuh.** Database Administrator (54 entri) mendapat Redis dan Jenkins dari
+  sedikit lowongan.
 
 ## R2 Teknologi implisit (Hisyam): status eksplisit vs kandidat
 
@@ -85,7 +159,8 @@ ditulis **sebelum** kamus dan aturan diubah, dari nama baku kamus dan pengetahua
 |---|---:|
 | Kamus v1 + aturan lama (baseline) | 111/113 |
 | Kamus v2 + R3 final + R4 lift (cermin Python) | 113/113 |
-| Sama, dijalankan di Neo4j (`rsbp infer`) | 113/113, 0 beda dengan cermin Python |
+| Kamus v2 + R3 final + R4 NPMI 5 pemicu (cermin Python) | 113/113 |
+| R4 NPMI 5 pemicu, dijalankan di Neo4j (`rsbp infer`) | 113/113, 0 beda dengan cermin Python |
 
 Yang gagal di baseline: T111, T112, keduanya uji negatif R4 (skill hub sebagai pelengkap).
 Tidak ada uji yang berubah dari lolos menjadi gagal.

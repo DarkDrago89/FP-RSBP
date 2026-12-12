@@ -97,15 +97,22 @@ RULE_TEXT = {
         "judul": "R4 Skill pelengkap",
         "representasi": (
             "Calon pelengkap adalah entitas yang `CO_OCCURS_WITH` (bobot ≥ 3) dengan kebutuhan kuat peran tetapi "
-            "belum menjadi kebutuhan kuat itu sendiri. Skornya jumlah **lift** terhadap setiap pemicu: "
-            "`lift = w·N/(f_x·f_y)`, dengan N jumlah entri dalam cakupan (parameter `$total_entries`)."),
+            "belum menjadi kebutuhan kuat itu sendiri. Skornya jumlah **NPMI** (*normalized pointwise mutual "
+            "information*) terhadap **lima pemicu terkuat**, yaitu persis pemicu yang ditampilkan sebagai alasan: "
+            "`NPMI = ln(lift)/ln(N/w)`, dengan `lift = w·N/(f_x·f_y)` dan N jumlah entri dalam cakupan (parameter "
+            "`$total_entries`). Nilai per pemicu berada di [−1, 1]."),
         "alasan": (
             "Dengan bobot mentah, skill generik (hub) seperti Analisis Data dan Pengembangan Perangkat Lunak menjadi "
-            "pelengkap teratas di banyak peran. Lift membaginya dengan frekuensi kedua entitas, sehingga yang naik adalah "
-            "asosiasi yang lebih kuat dari kebetulan (perbandingan mentah/cosine/lift di "
-            "`docs/review/tinjauan-aturan-inferensi.md`). Batasan yang tersisa: lift yang dijumlahkan menguntungkan "
-            "entitas langka di daftar tag panjang (efek AJAX), dan co-occurrence dihitung untuk seluruh korpus, bukan "
-            "per peran (IT Support Specialist mendapat pelengkap web)."),
+            "pelengkap teratas di banyak peran. Jumlah lift menghilangkan hub, tetapi memihak entitas langka yang ikut "
+            "di daftar tag panjang: AJAX (21 entri) menjadi pelengkap nomor satu di empat peran web karena entri yang "
+            "sama terhitung ulang untuk 19 pemicu (efek AJAX). NPMI membagi ln(lift) dengan ln(N/w), sehingga pasangan "
+            "dengan sedikit entri bersama tidak mendominasi. Menjumlahkan semua pemicu ganti memihak dukungan luas "
+            "(Objective-C turun ke #30 untuk Mobile Developer), maka hanya lima pemicu terkuat yang dijumlahkan; angka "
+            "lima sama dengan jumlah alasan yang memang ditampilkan, sehingga skor bisa diperiksa dengan tangan. "
+            "Hasilnya: AJAX tidak lagi nomor satu di peran mana pun, tetapi tetap pelengkap peran web. Perbandingan "
+            "delapan cara penilaian ada di `docs/review/tinjauan-aturan-inferensi.md`. Batasan yang tersisa: "
+            "co-occurrence dihitung untuk seluruh korpus, bukan per peran (IT Support Specialist dan UI/UX Designer "
+            "mendapat pelengkap web)."),
         "uji": ["T29", "T30", "T111", "T112", "T113"],
         "contoh": ("Data Analyst", "Matplotlib", "Backend Developer", "Analisis Data"),
     },
@@ -217,7 +224,7 @@ def main() -> None:
             else:
                 text += f"Tidak ada teknologi eksplisit; {len(f['kan'])} teknologi hanya kandidat dari taksonomi. "
             if f["comp"]:
-                text += "Pelengkap teratas (jumlah lift): " + daftar([c["rekomendasi"] for c in f["comp"][:3]]) + "."
+                text += "Pelengkap teratas (jumlah NPMI): " + daftar([c["rekomendasi"] for c in f["comp"][:3]]) + "."
             add(text)
             add("")
             if f["entri"] < 60:

@@ -6,12 +6,12 @@ Aturan dihitung dengan cermin Python yang identik dengan Neo4j (`rsbp infer`: 11
 
 ## 1. Semua aturan untuk peran irisan
 
-| Peran | Entri | Skill inti (frekuensi) | Teknologi eksplisit teratas (bukti) | Eksplisit / kandidat | Pelengkap teratas (lift) |
+| Peran | Entri | Skill inti (frekuensi) | Teknologi eksplisit teratas (bukti) | Eksplisit / kandidat | Pelengkap teratas (NPMI) |
 |---|---:|---|---|:---:|---|
-| Data Analyst | 1812 | Analisis Data (444), Statistika (191), Komunikasi (148), Pelaporan Data (143), Visualisasi Data (127), Kerja Sama Tim (125) | Microsoft Excel (150), SQL (142), Power BI (88), Tableau (76), Looker Studio (22) | 23 / 13 | Matplotlib (197,6), Google Sheets (195,9), Google Workspace (190,6), SAS (180,3), Metabase (179,4) |
-| Business Analyst | 75 | Analisis Bisnis (20), Analisis Kebutuhan (19), Komunikasi (11), Analisis Proses Bisnis (10), Kerja Sama Tim (8), Manajemen Proyek (7), Metodologi Agile (7), Analisis Data (6), Bahasa Inggris (6), Pemodelan Sistem (6), Sistem ERP (6) | Jira (4) | 1 / 8 | Jira (90,7), Odoo (85,6), Jenkins (48,2), Arsitektur Perangkat Lunak (43,2), Confluence (41,3) |
-| Project Manager | 68 | Manajemen Proyek (14), Metodologi Agile (14), Komunikasi (11), Kecerdasan Buatan (7), Pengembangan Perangkat Lunak (7), Kepemimpinan (5), Kerja Sama Tim (5), Pemecahan Masalah (5) | Jira (1), Confluence (1) | 2 / 7 | Jira (50,4), Jenkins (48,7), JSON (44,3), Confluence (41,3), CodeIgniter (39,8) |
-| Data Annotator | 16 | Anotasi Data (6), Kecerdasan Buatan (6) |  | 0 / 25 | Hugging Face (21,6), LangChain (20,2), OpenAI API (13,5), Amazon SageMaker (11,6), Computer Vision (10,6) |
+| Data Analyst | 1812 | Analisis Data (444), Statistika (191), Komunikasi (148), Pelaporan Data (143), Visualisasi Data (127), Kerja Sama Tim (125) | Microsoft Excel (150), SQL (142), Power BI (88), Tableau (76), Looker Studio (22) | 23 / 13 | Matplotlib (2,3), Google Sheets (2,3), Metabase (2,2), SAS (2,1), Looker (2,1) |
+| Business Analyst | 75 | Analisis Bisnis (20), Analisis Kebutuhan (19), Komunikasi (11), Analisis Proses Bisnis (10), Kerja Sama Tim (8), Manajemen Proyek (7), Metodologi Agile (7), Analisis Data (6), Bahasa Inggris (6), Pemodelan Sistem (6), Sistem ERP (6) | Jira (4) | 1 / 8 | Arsitektur Perangkat Lunak (1,3), Statistika (1,3), Microsoft Excel (1,2), Python (1,2), Clean Code (1,1) |
+| Project Manager | 68 | Manajemen Proyek (14), Metodologi Agile (14), Komunikasi (11), Kecerdasan Buatan (7), Pengembangan Perangkat Lunak (7), Kepemimpinan (5), Kerja Sama Tim (5), Pemecahan Masalah (5) | Jira (1), Confluence (1) | 2 / 7 | CSS (1,7), HTML (1,7), MySQL (1,5), JSON (1,5), jQuery (1,5) |
+| Data Annotator | 16 | Anotasi Data (6), Kecerdasan Buatan (6) |  | 0 / 25 | Machine Learning (0,4), Hugging Face (0,4), Generative AI (0,4), Computer Vision (0,4), OpenAI API (0,4) |
 
 ## 2. Aturan milik irisan untuk semua peran: R3 Skill inti
 
@@ -46,17 +46,17 @@ Aturan dihitung dengan cermin Python yang identik dengan Neo4j (`rsbp infer`: 11
 Pemeriksaan otomatis: peran kecil (< 60 entri), skill inti didominasi soft skill, pelengkap
 berupa hub (degree centrality > 0,5), pelengkap dari satu pemicu, dan kandidat > 3× eksplisit.
 
-- **Business Analyst**: Pelengkap lima besar dari satu pemicu saja (lift tinggi tetapi dukungan sempit): Odoo, Confluence.
+- **Business Analyst**: Pelengkap lima besar yang berupa hub (degree centrality > 0,5): Python.
 - **Business Analyst**: Kandidat (8) jauh melebihi teknologi eksplisit (1); domain peran lebar dibanding buktinya.
-- **Project Manager**: Pelengkap lima besar dari satu pemicu saja (lift tinggi tetapi dukungan sempit): Confluence.
+- **Project Manager**: Pelengkap lima besar yang berupa hub (degree centrality > 0,5): CSS, HTML, MySQL.
 - **Project Manager**: Kandidat (7) jauh melebihi teknologi eksplisit (2); domain peran lebar dibanding buktinya.
 - **Data Annotator**: Hanya 16 entri; skill inti dan pelengkap bisa berubah oleh beberapa lowongan.
-- **Data Annotator**: Pelengkap lima besar dari satu pemicu saja (lift tinggi tetapi dukungan sempit): Hugging Face, LangChain, OpenAI API, Amazon SageMaker, Computer Vision.
+- **Data Annotator**: Pelengkap lima besar dari satu pemicu saja (asosiasi kuat tetapi dukungan sempit): Machine Learning, Hugging Face, Generative AI, Computer Vision, OpenAI API.
 - **Data Annotator**: Kandidat (25) jauh melebihi teknologi eksplisit (0); domain peran lebar dibanding buktinya.
 
 Tinjauan manual:
 
-- Data Analyst: pelengkap lift (Matplotlib, Google Sheets, SAS, Metabase) sesuai peran; dengan bobot mentah pelengkap teratasnya Pengembangan Perangkat Lunak, JavaScript, dan Java.
+- Data Analyst: pelengkap NPMI (Matplotlib, Google Sheets, Metabase, SAS, Looker) sesuai peran; dengan bobot mentah pelengkap teratasnya Pengembangan Perangkat Lunak, JavaScript, dan Java.
 - Project Manager: Kecerdasan Buatan masuk skill inti (7 dari 68 entri) karena beberapa lowongan PM untuk proyek AI. Ini ciri korpus, bukan kebutuhan umum PM.
 - Business Analyst: Sistem ERP masuk skill inti (6 entri) dari BA di proyek implementasi ERP; wajar untuk korpus ini.
 - Data Annotator: 16 entri dan nol teknologi eksplisit; semua pelengkapnya dari satu pemicu. Kesimpulan peran ini tidak stabil dan sebaiknya dilaporkan sebagai indikasi saja.
@@ -99,7 +99,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Matplotlib diwarisi ke domain lewat rantai ISA: Matplotlib → ML Library → Machine Learning & AI → Data & AI |
 | R2 Teknologi implisit | ✗ | Matplotlib tidak berada di bawah domain yang dibutuhkan Data Analyst (Data Analytics, Database), jadi tidak disimpulkan sebagai teknologi peran ini. |
-| R4 Skill pelengkap | ✓ | Matplotlib berasosiasi kuat dengan kebutuhan kuat Data Analyst (R, Tableau, Power BI, Visualisasi Data, Python): jumlah lift 197,6, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✓ | Matplotlib berasosiasi kuat dengan kebutuhan kuat Data Analyst (R, Tableau, Power BI, Visualisasi Data, Python): jumlah NPMI 5 pemicu terkuat itu 2,3 (dari 8 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
 - `JST-76852754-S12` (jobstreet, tambahan): “strong programming skills in python, including experience with libraries such as pandas, numpy, and **matplotlib**.”
 - `JST-82285910-S03` (jobstreet, tambahan): “responsibilities: - collect, clean, and preprocess iot battery data generated by electric vehicles using various tools and programming languages (e.g., python, sql) - analyze battery performance metrics, including charge/discharge cycles, temperature, voltage, and current, to identify patterns, trends, and anomalies - develop and implement statistical models and algorithms to predict battery degra”
@@ -121,7 +121,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Redis diwarisi ke domain lewat rantai ISA: Redis → NoSQL Database → Database → Data & AI |
 | R2 Teknologi implisit | ✓ | Redis hanya disimpulkan dari taksonomi (Redis → NoSQL Database → Database): domainnya dibutuhkan Data Analyst, tetapi Redis tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | Redis tidak masuk 10 pelengkap teratas Data Analyst: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Redis tidak masuk 10 pelengkap teratas Data Analyst: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Redis pada entri Data Analyst; justifikasinya rantai dan angka.
 
@@ -135,7 +135,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Jira diwarisi ke domain lewat rantai ISA: Jira → Project Management Tool → Project Management → Business & Management |
 | R2 Teknologi implisit | ✓ | Jira berada di bawah domain Project Management yang dibutuhkan Business Analyst (Jira → Project Management Tool → Project Management) DAN disebut bersama peran ini di 4 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | Jira berasosiasi kuat dengan kebutuhan kuat Business Analyst (Analisis Bisnis, Metodologi Agile): jumlah lift 90,7, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✗ | Jira tidak masuk 10 pelengkap teratas Business Analyst: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - `GLI-902a63db-T` (glints, tambahan): “['Software Documentation', 'Business Process Improvement', 'Agile Methodologies', 'Presentation Skills', '**Jira**', 'Business Analysis', 'SDLC', 'Scrum']”
 - `GLI-a8202bbe-T` (glints, tambahan): “['Agile Methodologies', 'SDLC', 'Software Documentation', 'Business Analysis', '**Jira**', 'English Language', 'Team Leadership', 'Business Process Improvement', 'Scrum']”
@@ -151,13 +151,23 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `GLI-05d11f56-T` (glints, tambahan): “['Business Management', 'Business Process Improvement', 'CRM', '**Business Analysis**', 'ERP Software']”
 - `GLI-35be9d94-T` (glints, tambahan): “['**Business Analysis**', 'IT Project Management', 'Multifinance']”
 
+**R4 pelengkap: Arsitektur Perangkat Lunak** (`rsbp explain --role "Business Analyst" --entity "Arsitektur Perangkat Lunak" --teks`)
+
+| Aturan | Hasil | Penjelasan |
+|---|:---:|---|
+| R1 Pewarisan domain | ✓ | Arsitektur Perangkat Lunak adalah bagian (PART_OF) dari domain Software Development; rantainya: Arsitektur Perangkat Lunak → Software Development |
+| R3 Skill inti | ✗ | Arsitektur Perangkat Lunak bukan skill inti Business Analyst: frekuensi 1 < 6 dan proporsi 1,3% < 5,0%. |
+| R4 Skill pelengkap | ✓ | Arsitektur Perangkat Lunak berasosiasi kuat dengan kebutuhan kuat Business Analyst (Analisis Kebutuhan, Pemodelan Sistem, Metodologi Agile, Komunikasi, SQL): jumlah NPMI 5 pemicu terkuat itu 1,3 (dari 5 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+
+- `MEN-S0631` (mendeley, primer): “Menganalisis kebutuhan pengguna, merancang **arsitektur sistem**, dan mengimplementasikan solusi teknologi yang andal dan efisien”
+
 **Negatif: mengapa bukan skill inti: Presentasi** (`rsbp explain --role "Business Analyst" --entity "Presentasi" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Presentasi adalah bagian (PART_OF) dari domain Professional Skills; rantainya: Presentasi → Professional Skills |
 | R3 Skill inti | ✗ | Presentasi bukan skill inti Business Analyst: frekuensi 5 < 6. |
-| R4 Skill pelengkap | ✗ | Presentasi tidak masuk 10 pelengkap teratas Business Analyst: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Presentasi tidak masuk 10 pelengkap teratas Business Analyst: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - `GLI-24a0d474-T` (glints, tambahan): “['GIT', 'Teamwork', 'SQL', 'Business Process Improvement', '**Presentation Skills**', 'Agile Methodologies', 'Brd', 'FSD', 'Figma']”
 - `GLI-24f20bd1-T` (glints, tambahan): “['BRD', 'FlowChart', '**Presentation Skills**', 'Analytical Skills']”
@@ -168,7 +178,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Confluence diwarisi ke domain lewat rantai ISA: Confluence → Project Management Tool → Project Management → Business & Management |
 | R2 Teknologi implisit | ✓ | Confluence hanya disimpulkan dari taksonomi (Confluence → Project Management Tool → Project Management): domainnya dibutuhkan Business Analyst, tetapi Confluence tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✓ | Confluence berasosiasi kuat dengan kebutuhan kuat Business Analyst (Metodologi Agile): jumlah lift 41,3, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✗ | Confluence tidak masuk 10 pelengkap teratas Business Analyst: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Confluence pada entri Business Analyst; justifikasinya rantai dan angka.
 
@@ -182,7 +192,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Jira diwarisi ke domain lewat rantai ISA: Jira → Project Management Tool → Project Management → Business & Management |
 | R2 Teknologi implisit | ✓ | Jira berada di bawah domain Project Management yang dibutuhkan Project Manager (Jira → Project Management Tool → Project Management) DAN disebut bersama peran ini di 1 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | Jira berasosiasi kuat dengan kebutuhan kuat Project Manager (Metodologi Agile, PHP, JavaScript, Pengembangan Perangkat Lunak): jumlah lift 50,4, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✗ | Jira tidak masuk 10 pelengkap teratas Project Manager: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - `JST-82090034-S14` (jobstreet, tambahan): “proficient in project management tools, such as **jira** and figma.”
 
@@ -197,13 +207,24 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `MEN-S0257` (mendeley, primer): “Mendukung **manajemen proyek** IT dalam dokumentasi”
 - `MEN-S0666` (mendeley, primer): “Melaporkan progres pekerjaan kepada atasan sesuai **timeline proyek**”
 
+**R4 pelengkap: CSS** (`rsbp explain --role "Project Manager" --entity "CSS" --teks`)
+
+| Aturan | Hasil | Penjelasan |
+|---|:---:|---|
+| R1 Pewarisan domain | ✓ | CSS diwarisi ke domain lewat rantai ISA: CSS → Web Markup & Styling → Frontend → Software Development |
+| R2 Teknologi implisit | ✗ | CSS tidak berada di bawah domain yang dibutuhkan Project Manager (Business Analysis, Project Management), jadi tidak disimpulkan sebagai teknologi peran ini. |
+| R4 Skill pelengkap | ✓ | CSS berasosiasi kuat dengan kebutuhan kuat Project Manager (JavaScript, PHP, Metodologi Agile, Pengembangan Perangkat Lunak, Manajemen Proyek): jumlah NPMI 5 pemicu terkuat itu 1,7 (dari 8 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+
+- `WEB-0876-T` (webdev_techinasia, tambahan): “mysql javascript php html **css** java python business developer product management communication skills sale market project”
+- `WEB-0943-T` (webdev_techinasia, tambahan): “project management business developer partnership php javascript marketing communication java skills mysql sale market digital analysis html **css** strategy adobe photoshop product content python”
+
 **Negatif: mengapa bukan skill inti: Bahasa Inggris** (`rsbp explain --role "Project Manager" --entity "Bahasa Inggris" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Bahasa Inggris adalah bagian (PART_OF) dari domain Professional Skills; rantainya: Bahasa Inggris → Professional Skills |
 | R3 Skill inti | ✗ | Bahasa Inggris bukan skill inti Project Manager: frekuensi 3 < 5 dan proporsi 4,4% < 5,0%. |
-| R4 Skill pelengkap | ✗ | Bahasa Inggris tidak masuk 10 pelengkap teratas Project Manager: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Bahasa Inggris tidak masuk 10 pelengkap teratas Project Manager: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - `JST-82581028-S14` (jobstreet, tambahan): “**fluent in english**.”
 - `WEB-0526-S02` (webdev_jobstreet, tambahan): “Familiarity with Agile development methodologies Excellent communication skills in **English** Willing to relocate to Singapore”
@@ -214,7 +235,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Trello diwarisi ke domain lewat rantai ISA: Trello → Project Management Tool → Project Management → Business & Management |
 | R2 Teknologi implisit | ✓ | Trello hanya disimpulkan dari taksonomi (Trello → Project Management Tool → Project Management): domainnya dibutuhkan Project Manager, tetapi Trello tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | Trello tidak masuk 10 pelengkap teratas Project Manager: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Trello tidak masuk 10 pelengkap teratas Project Manager: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Trello pada entri Project Manager; justifikasinya rantai dan angka.
 
@@ -233,15 +254,15 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `GLI-467d2f7a-T` (glints, tambahan): “['**Data Labeling**', 'Attention to Detail', 'Microsoft Office', 'Data Annotating', 'Problem Solving Skills']”
 - `JST-76687885-S01` (jobstreet, tambahan): “**annotation** drives ai’s capabilities.”
 
-**R4 pelengkap: Hugging Face** (`rsbp explain --role "Data Annotator" --entity "Hugging Face" --teks`)
+**R4 pelengkap: Machine Learning** (`rsbp explain --role "Data Annotator" --entity "Machine Learning" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | Hugging Face diwarisi ke domain lewat rantai ISA: Hugging Face → ML Library → Machine Learning & AI → Data & AI |
-| R2 Teknologi implisit | ✓ | Hugging Face hanya disimpulkan dari taksonomi (Hugging Face → ML Library → Machine Learning & AI): domainnya dibutuhkan Data Annotator, tetapi Hugging Face tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✓ | Hugging Face berasosiasi kuat dengan kebutuhan kuat Data Annotator (Kecerdasan Buatan): jumlah lift 21,6, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | Machine Learning adalah bagian (PART_OF) dari domain Machine Learning & AI; rantainya: Machine Learning → Machine Learning & AI → Data & AI |
+| R3 Skill inti | ✗ | Machine Learning bukan skill inti Data Annotator: frekuensi 0 < 6 dan proporsi 0,0% < 5,0%. |
+| R4 Skill pelengkap | ✓ | Machine Learning berasosiasi kuat dengan kebutuhan kuat Data Annotator (Kecerdasan Buatan): jumlah NPMI 1 pemicu terkuat itu 0,4 (dari 1 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- Tidak ada kalimat non-test yang menyebut Hugging Face pada entri Data Annotator; justifikasinya rantai dan angka.
+- Tidak ada kalimat non-test yang menyebut Machine Learning pada entri Data Annotator; justifikasinya rantai dan angka.
 
 **Negatif: mengapa bukan skill inti: Ketelitian** (`rsbp explain --role "Data Annotator" --entity "Ketelitian" --teks`)
 
@@ -249,7 +270,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Ketelitian adalah bagian (PART_OF) dari domain Professional Skills; rantainya: Ketelitian → Professional Skills |
 | R3 Skill inti | ✗ | Ketelitian bukan skill inti Data Annotator: frekuensi 2 < 6. |
-| R4 Skill pelengkap | ✗ | Ketelitian tidak masuk 10 pelengkap teratas Data Annotator: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Ketelitian tidak masuk 10 pelengkap teratas Data Annotator: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - `GLI-467d2f7a-T` (glints, tambahan): “['Data Labeling', '**Attention to Detail**', 'Microsoft Office', 'Data Annotating', 'Problem Solving Skills']”
 - `JST-76687885-S04` (jobstreet, tambahan): “you are a **meticulous** specialist ensuring the highest quality of data markup.”
@@ -260,7 +281,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | TensorFlow diwarisi ke domain lewat rantai ISA: TensorFlow → ML Library → Machine Learning & AI → Data & AI |
 | R2 Teknologi implisit | ✓ | TensorFlow hanya disimpulkan dari taksonomi (TensorFlow → ML Library → Machine Learning & AI): domainnya dibutuhkan Data Annotator, tetapi TensorFlow tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✓ | TensorFlow berasosiasi kuat dengan kebutuhan kuat Data Annotator (Kecerdasan Buatan): jumlah lift 9,8, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✓ | TensorFlow berasosiasi kuat dengan kebutuhan kuat Data Annotator (Kecerdasan Buatan): jumlah NPMI 1 pemicu terkuat itu 0,4 (dari 1 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
 - Tidak ada kalimat non-test yang menyebut TensorFlow pada entri Data Annotator; justifikasinya rantai dan angka.
 
@@ -297,5 +318,5 @@ Tafsir: entitas irisan paling banyak berada di komunitas 1 (30 dari 56). Entitas
 
 ## 7. Catatan justifikasi
 
-Kesimpulan positif tanpa kalimat bukti non-test (justifikasinya hanya angka/rantai): Data Annotator · Hugging Face.
+Kesimpulan positif tanpa kalimat bukti non-test (justifikasinya hanya angka/rantai): Data Annotator · Machine Learning.
 

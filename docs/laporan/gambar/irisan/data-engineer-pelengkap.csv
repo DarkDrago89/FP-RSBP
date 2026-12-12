@@ -1,13 +1,5 @@
 simpul,label,komunitas,pagerank
-SQL,Technology,1,0.02574
-Python,Technology,1,0.02124
-Analisis Data,Skill,1,0.01702
 AWS,Technology,1,0.00874
-ETL & Pipeline Data,Skill,1,0.00795
-Perancangan Basis Data,Skill,1,0.00589
-Google Cloud Platform,Technology,1,0.00588
-Microsoft Azure,Technology,1,0.00529
-Rekayasa Data,Skill,1,0.00495
 Apache Spark,Technology,1,0.00482
 Data Warehousing,Skill,1,0.00417
 Apache Airflow,Technology,1,0.00269

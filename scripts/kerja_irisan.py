@@ -38,8 +38,8 @@ IRISAN = [
 # Tinjauan manual atas keluaran 12 Des 2026 (dibaca dari tabel, penjelasan, dan kalimat bukti di bawah).
 MANUAL = {
     "Agil": [
-        "Data Analyst: pelengkap lift (Matplotlib, Google Sheets, SAS, Metabase) sesuai peran; dengan bobot mentah "
-        "pelengkap teratasnya Pengembangan Perangkat Lunak, JavaScript, dan Java.",
+        "Data Analyst: pelengkap NPMI (Matplotlib, Google Sheets, Metabase, SAS, Looker) sesuai peran; dengan bobot "
+        "mentah pelengkap teratasnya Pengembangan Perangkat Lunak, JavaScript, dan Java.",
         "Project Manager: Kecerdasan Buatan masuk skill inti (7 dari 68 entri) karena beberapa lowongan PM untuk "
         "proyek AI. Ini ciri korpus, bukan kebutuhan umum PM.",
         "Business Analyst: Sistem ERP masuk skill inti (6 entri) dari BA di proyek implementasi ERP; wajar untuk korpus ini.",
@@ -48,34 +48,42 @@ MANUAL = {
         "Justifikasi lemah: kalimat \"annotation drives ai's capabilities\" adalah deskripsi perusahaan, bukan syarat kerja.",
     ],
     "Andie": [
-        "Efek AJAX: AJAX menjadi pelengkap nomor satu di Backend, Frontend, Full Stack, dan Web Developer. AJAX "
-        "relevan untuk pengembangan web, tetapi peringkatnya berlebihan: ia muncul di daftar tag panjang korpus "
-        "webdev bersama banyak pemicu, sehingga jumlah lift-nya menumpuk.",
-        "UI/UX Designer: Canva relevan; WordPress, Microsoft Office, dan JavaScript (hub) lemah sebagai pelengkap desainer.",
+        "Efek AJAX (sudah diperbaiki): dengan jumlah lift, AJAX (21 entri) menjadi pelengkap nomor satu di Backend, "
+        "Frontend, Full Stack, dan Web Developer karena daftar tag panjang menghitung entri yang sama untuk 19 pemicu. "
+        "Dengan NPMI lima pemicu terkuat AJAX turun ke #2 (Frontend), #3 (Web), #4 (Full Stack), dan #8 (Backend); "
+        "tetap ada karena memang relevan untuk pengembangan web.",
+        "UI/UX Designer: JavaScript, HTML, CSS, WordPress, dan Microsoft Office lemah sebagai pelengkap desainer; Canva "
+        "yang relevan ada di peringkat 6. Penyebabnya co-occurrence dihitung untuk seluruh korpus (batasan desain R4).",
         "Frontend Developer: Perancangan UI/UX sebagai skill inti (41 entri) wajar.",
         "R1: semua teknologi multi-induk mewarisi setiap leluhurnya, dan kasus negatif lolos (T33–T39).",
     ],
     "Pradipta": [
-        "Pelengkap Data Engineer (Redshift, Hive, dbt, Kafka, Talend) dan AI/ML Engineer (Keras, OpenCV, XGBoost) sesuai peran.",
-        "Database Administrator: Struts dan Jenkins sebagai pelengkap tidak relevan. Peran ini hanya 54 entri, "
-        "sehingga satu lowongan dengan daftar tag panjang bisa mendominasi.",
-        "Data Scientist: pelengkap Looker, Looker Studio, dan SAS menunjukkan tumpang tindih dengan Data Analyst.",
+        "Pelengkap Data Engineer (Redshift, Hive, Kafka, Power BI, dbt) dan AI/ML Engineer (Keras, OpenAI API, Spark, "
+        "Hadoop, R) sesuai peran.",
+        "Database Administrator: Redis dan Jenkins sebagai pelengkap lemah (dengan jumlah lift: Struts dan Jenkins). "
+        "Peran ini hanya 54 entri, sehingga beberapa lowongan dengan daftar tag panjang bisa mendominasi.",
+        "Data Scientist: pelengkap Microsoft Excel, Looker Studio, Looker, dan SAS menunjukkan tumpang tindih dengan Data Analyst.",
         "R5: 116 dari 119 perubahan peran berasal dari pola judul baru; tidak ada entri split test yang berubah peran.",
     ],
     "Hisyam": [
-        "IT Support Specialist: pelengkap jQuery, AJAX, Sass, Bootstrap, dan Tailwind CSS tidak relevan. Co-occurrence "
+        "IT Support Specialist: pelengkap JavaScript, jQuery, PHP, Laravel, dan Bootstrap tidak relevan. Co-occurrence "
         "dihitung untuk seluruh korpus, bukan per peran: Troubleshooting dan Instalasi Perangkat juga muncul di daftar "
         "tag lowongan web. Ini batasan desain R4.",
         "Security Engineer: Analisis Data masuk skill inti (10 entri) dari frasa seperti analisis log di lowongan SOC; meragukan.",
-        "Cloud Engineer: 17 entri; pelengkap Redshift, BigQuery, dan Kinesis adalah layanan data cloud, relevan sebagian.",
+        "Cloud Engineer: 17 entri; pelengkap Kubernetes, Docker, Containerization, dan BigQuery relevan (dengan jumlah "
+        "lift: Redshift, BigQuery, dan Kinesis, layanan data cloud yang hanya relevan sebagian).",
         "R2: kandidat jauh melebihi eksplisit di Security dan Cloud Engineer karena domainnya lebar. Laporan wajib menyebut "
         "kandidat sebagai kandidat; kueri uji T40–T43 menjaga hal ini.",
     ],
     "Maulana": [
         "IT Consultant: profilnya bergeser ke data/AI (skill inti Analisis Data dan Kecerdasan Buatan) karena pola judul "
         "baru \"solutions architect\" memindahkan 31 entri. Perlu disebut di laporan.",
-        "ERP Developer: Phabricator sebagai pelengkap teratas tanpa kalimat bukti non-test berasal dari satu lowongan; tidak relevan.",
-        "Mobile Developer: Objective-C, Dart, dan XML sesuai.",
+        "ERP Developer: dengan jumlah lift pelengkap teratasnya Phabricator dari satu lowongan; dengan NPMI lima pemicu "
+        "terkuat Phabricator hilang, diganti jQuery, MySQL, CodeIgniter, Bootstrap, dan React (pelengkap web umum).",
+        "Mobile Developer: Objective-C tetap pelengkap teratas dan sesuai; jQuery, Bootstrap, dan Sass lebih cocok untuk "
+        "web (co-occurrence global).",
+        "R4: skor kini jumlah NPMI lima pemicu terkuat (perbaikan efek AJAX). Neo4j dan cermin Python identik untuk "
+        "1150 baris pelengkap; 113/113 kueri uji lolos.",
         "Software Engineer: tiga dari lima skill inti adalah soft skill; wajar untuk lowongan berjudul umum.",
         "Justifikasi lemah: bidang studi pada syarat pendidikan (\"degree in ... software engineering\") terbaca sebagai "
         "skill, pola yang sama dengan tinjauan evidence.",
@@ -162,7 +170,7 @@ class Kerja:
             out.append(f"Pelengkap lima besar yang berupa hub (degree centrality > {num(HUB_DEGREE)}): {', '.join(hub)}.")
         rare = [r["rekomendasi"] for r in f["comp"][:5] if r["jumlah_pemicu"] == 1]
         if rare:
-            out.append(f"Pelengkap lima besar dari satu pemicu saja (lift tinggi tetapi dukungan sempit): {', '.join(rare)}.")
+            out.append(f"Pelengkap lima besar dari satu pemicu saja (asosiasi kuat tetapi dukungan sempit): {', '.join(rare)}.")
         if f["kan"] and len(f["kan"]) > 3 * max(1, len(f["eks"])):
             out.append(f"Kandidat ({len(f['kan'])}) jauh melebihi teknologi eksplisit ({len(f['eks'])}); "
                        "domain peran lebar dibanding buktinya.")
@@ -213,7 +221,7 @@ def own_rule_table(kerja: Kerja, rule: str, add) -> None:
             add(f"| {r} | {f['entri']} | ≥ {f['p']['min_frequency']}; ≥ {num(100 * f['p']['min_share'], 0)}% | "
                 + ", ".join(f"{s['skill']} ({s['frekuensi']})" for s in f["core"]) + " |")
     elif rule == "R4":
-        add("| Peran | Lima pelengkap teratas (jumlah lift) |")
+        add("| Peran | Lima pelengkap teratas (jumlah NPMI) |")
         add("|---|---|")
         for r in kerja.roles:
             f = kerja.facts(r)
@@ -238,7 +246,7 @@ def figures(kerja: Kerja, session, role: str, f: dict) -> list[tuple[str, str, P
             ("skill", "graf_penjelasan_skill", f["core"][0]["skill"] if f["core"] else None,
              "jalur R3: peran → skill inti → domain (PART_OF)", "garis = REQUIRES_SKILL, PART_OF, dan ISA"),
             ("pelengkap", "graf_penjelasan_pelengkap", f["comp"][0]["rekomendasi"] if f["comp"] else None,
-             "jalur R4: kebutuhan kuat peran yang memicu pelengkap",
+             "jalur R4: lima kebutuhan kuat peran (NPMI tertinggi) yang membentuk skor pelengkap",
              "kiri ke tengah = REQUIRES_SKILL/USES_TECH, tengah ke kanan = CO_OCCURS_WITH")]
     for kind, query, entity, caption, note in plan:
         if not entity:
@@ -272,7 +280,7 @@ def main() -> None:
             add("")
             add("## 1. Semua aturan untuk peran irisan")
             add("")
-            add("| Peran | Entri | Skill inti (frekuensi) | Teknologi eksplisit teratas (bukti) | Eksplisit / kandidat | Pelengkap teratas (lift) |")
+            add("| Peran | Entri | Skill inti (frekuensi) | Teknologi eksplisit teratas (bukti) | Eksplisit / kandidat | Pelengkap teratas (NPMI) |")
             add("|---|---:|---|---|:---:|---|")
             facts, all_flags = {}, {}
             for role in roles:

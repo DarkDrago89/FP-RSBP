@@ -6,13 +6,13 @@ Aturan dihitung dengan cermin Python yang identik dengan Neo4j (`rsbp infer`: 11
 
 ## 1. Semua aturan untuk peran irisan
 
-| Peran | Entri | Skill inti (frekuensi) | Teknologi eksplisit teratas (bukti) | Eksplisit / kandidat | Pelengkap teratas (lift) |
+| Peran | Entri | Skill inti (frekuensi) | Teknologi eksplisit teratas (bukti) | Eksplisit / kandidat | Pelengkap teratas (NPMI) |
 |---|---:|---|---|:---:|---|
-| Backend Developer | 960 | Pengembangan Perangkat Lunak (160), Pengembangan Backend (154), Komunikasi (59), Pemrograman Berorientasi Objek (55), Manajemen Basis Data (50) | Java (130), .NET (88), JavaScript (87), SQL (86), PHP (78) | 63 / 26 | AJAX (235,2), MongoDB (230,3), Hibernate (220,0), RabbitMQ (210,8), JSON (210,7) |
-| Frontend Developer | 504 | Pengembangan Frontend (95), Perancangan UI/UX (41), Pemrograman Web (36), Pengembangan Perangkat Lunak (36), Desain Responsif (26) | JavaScript (126), React (116), HTML (114), CSS (113), Angular (43) | 32 / 23 | AJAX (251,6), Firebase (220,7), Webpack (216,4), CodeIgniter (202,7), XML (197,0) |
-| Full Stack Developer | 422 | Pengembangan Perangkat Lunak (71), Pengembangan Frontend (62), Pengembangan Backend (58), Komunikasi (40), Pengembangan Full Stack (40), Pemrograman Web (25) | HTML (52), CSS (46), React (42), MySQL (41), Laravel (33) | 46 / 36 | AJAX (277,6), Bootstrap (254,6), CodeIgniter (245,0), XML (227,0), JSON (225,8) |
-| Web Developer | 337 | Pemrograman Web (62), Pengembangan Perangkat Lunak (32), Pengembangan Frontend (24), Perancangan UI/UX (23), Komunikasi (22), Kerja Sama Tim (21), Pengembangan Backend (19) | CSS (63), HTML (51), WordPress (30), Laravel (27), React (25) | 31 / 35 | AJAX (277,6), Bootstrap (275,7), CodeIgniter (245,0), Sass (225,6), JSON (190,0) |
-| UI/UX Designer | 76 | Perancangan UI/UX (37), Kerja Sama Tim (7), Komunikasi (6) | Adobe Photoshop (22), Figma (13), Adobe Illustrator (11), Sketch (6), Adobe XD (4) | 6 / 2 | Canva (194,2), WordPress (41,7), Riset Pengguna (25,7), Microsoft Office (25,6), JavaScript (20,0) |
+| Backend Developer | 960 | Pengembangan Perangkat Lunak (160), Pengembangan Backend (154), Komunikasi (59), Pemrograman Berorientasi Objek (55), Manajemen Basis Data (50) | Java (130), .NET (88), JavaScript (87), SQL (86), PHP (78) | 63 / 26 | jQuery (2,5), MongoDB (2,4), Hibernate (2,3), Bootstrap (2,2), CodeIgniter (2,2) |
+| Frontend Developer | 504 | Pengembangan Frontend (95), Perancangan UI/UX (41), Pemrograman Web (36), Pengembangan Perangkat Lunak (36), Desain Responsif (26) | JavaScript (126), React (116), HTML (114), CSS (113), Angular (43) | 32 / 23 | Laravel (2,4), AJAX (2,3), Firebase (2,3), CodeIgniter (2,3), Pengembangan Full Stack (2,1) |
+| Full Stack Developer | 422 | Pengembangan Perangkat Lunak (71), Pengembangan Frontend (62), Pengembangan Backend (58), Komunikasi (40), Pengembangan Full Stack (40), Pemrograman Web (25) | HTML (52), CSS (46), React (42), MySQL (41), Laravel (33) | 46 / 36 | Bootstrap (2,5), CodeIgniter (2,4), Hibernate (2,3), AJAX (2,2), Sass (2,2) |
+| Web Developer | 337 | Pemrograman Web (62), Pengembangan Perangkat Lunak (32), Pengembangan Frontend (24), Perancangan UI/UX (23), Komunikasi (22), Kerja Sama Tim (21), Pengembangan Backend (19) | CSS (63), HTML (51), WordPress (30), Laravel (27), React (25) | 31 / 35 | Bootstrap (2,5), CodeIgniter (2,4), AJAX (2,2), Sass (2,2), MongoDB (2,2) |
+| UI/UX Designer | 76 | Perancangan UI/UX (37), Kerja Sama Tim (7), Komunikasi (6) | Adobe Photoshop (22), Figma (13), Adobe Illustrator (11), Sketch (6), Adobe XD (4) | 6 / 2 | JavaScript (0,9), WordPress (0,8), HTML (0,8), CSS (0,8), Microsoft Office (0,7) |
 
 ## 2. Aturan milik irisan untuk semua peran: R1 Pewarisan domain
 
@@ -48,13 +48,12 @@ Pemeriksaan otomatis: peran kecil (< 60 entri), skill inti didominasi soft skill
 berupa hub (degree centrality > 0,5), pelengkap dari satu pemicu, dan kandidat > 3× eksplisit.
 
 - **UI/UX Designer**: Lebih dari separuh skill inti adalah soft skill (Kerja Sama Tim, Komunikasi).
-- **UI/UX Designer**: Pelengkap lima besar yang berupa hub (degree centrality > 0,5): JavaScript.
-- **UI/UX Designer**: Pelengkap lima besar dari satu pemicu saja (lift tinggi tetapi dukungan sempit): Canva, Riset Pengguna.
+- **UI/UX Designer**: Pelengkap lima besar yang berupa hub (degree centrality > 0,5): JavaScript, HTML, CSS.
 
 Tinjauan manual:
 
-- Efek AJAX: AJAX menjadi pelengkap nomor satu di Backend, Frontend, Full Stack, dan Web Developer. AJAX relevan untuk pengembangan web, tetapi peringkatnya berlebihan: ia muncul di daftar tag panjang korpus webdev bersama banyak pemicu, sehingga jumlah lift-nya menumpuk.
-- UI/UX Designer: Canva relevan; WordPress, Microsoft Office, dan JavaScript (hub) lemah sebagai pelengkap desainer.
+- Efek AJAX (sudah diperbaiki): dengan jumlah lift, AJAX (21 entri) menjadi pelengkap nomor satu di Backend, Frontend, Full Stack, dan Web Developer karena daftar tag panjang menghitung entri yang sama untuk 19 pemicu. Dengan NPMI lima pemicu terkuat AJAX turun ke #2 (Frontend), #3 (Web), #4 (Full Stack), dan #8 (Backend); tetap ada karena memang relevan untuk pengembangan web.
+- UI/UX Designer: JavaScript, HTML, CSS, WordPress, dan Microsoft Office lemah sebagai pelengkap desainer; Canva yang relevan ada di peringkat 6. Penyebabnya co-occurrence dihitung untuk seluruh korpus (batasan desain R4).
 - Frontend Developer: Perancangan UI/UX sebagai skill inti (41 entri) wajar.
 - R1: semua teknologi multi-induk mewarisi setiap leluhurnya, dan kasus negatif lolos (T33–T39).
 
@@ -89,16 +88,16 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `MEN-S0158` (mendeley, primer): “Membangun **mengembangkan aplikasi** menggunakan Laravel”
 - `MEN-S0196` (mendeley, primer): “**Mengembangkan sistem** back end menggunakan Nodejs (NestJS)”
 
-**R4 pelengkap: AJAX** (`rsbp explain --role "Backend Developer" --entity "AJAX" --teks`)
+**R4 pelengkap: jQuery** (`rsbp explain --role "Backend Developer" --entity "jQuery" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | AJAX diwarisi ke domain lewat rantai ISA: AJAX → API & Integration → Backend → Software Development |
-| R2 Teknologi implisit | ✓ | AJAX berada di bawah domain Backend yang dibutuhkan Backend Developer (AJAX → API & Integration → Backend) DAN disebut bersama peran ini di 8 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | AJAX berasosiasi kuat dengan kebutuhan kuat Backend Developer (Perancangan API, Pemrograman Berorientasi Objek, Laravel, CSS, REST API): jumlah lift 235,2, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | jQuery diwarisi ke domain lewat rantai ISA: jQuery → Frontend Framework → Frontend → Software Development |
+| R2 Teknologi implisit | ✗ | jQuery tidak berada di bawah domain yang dibutuhkan Backend Developer (Backend, Database, Programming Language), jadi tidak disimpulkan sebagai teknologi peran ini. |
+| R4 Skill pelengkap | ✓ | jQuery berasosiasi kuat dengan kebutuhan kuat Backend Developer (CSS, JavaScript, HTML, PHP, Laravel): jumlah NPMI 5 pemicu terkuat itu 2,5 (dari 31 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- `WEB-0082-S01` (webdev_jobstreet, tambahan): “Minimum Bachelor's degree from Information Engineering (IT) Minimum 2 years work experience in 1 company as a Backend Developer Experienced and familiar with Web Programming: PH P, My SQL, **Ajax**, JavaScript/j Query, HTML, CSS Experienced and familiar with API/ REST API/ JSO N API/ Web Service Concept Have worked on projects with REST API which is an added value Mastering the PHP Framework (Code”
-- `WEB-0216-S02` (webdev_jobstreet, tambahan): “I O (Added Value) Experience in CM S development such as WordPress and Wooo Commerce (Added Value) Experience in Android / iOS (Added Value) Have knowledge of OO P, MV C and **AJAX** concepts Have knowledge in Web Services / API 3rd party Have resourcefulness and strong logic Able to solve problems independently Can work in a team”
+- `WEB-0082-S01` (webdev_jobstreet, tambahan): “Minimum Bachelor's degree from Information Engineering (IT) Minimum 2 years work experience in 1 company as a Backend Developer Experienced and familiar with Web Programming: PH P, My SQL, Ajax, JavaScript/**j Query**, HTML, CSS Experienced and familiar with API/ REST API/ JSO N API/ Web Service Concept Have worked on projects with REST API which is an added value Mastering the PHP Framework (Code”
+- `WEB-0216-S01` (webdev_jobstreet, tambahan): “Experience in HTML, CS S, PH P, Javascript, My SQL, and Git Experience in Programming Frameworks such as Laravel, **J Query**, Vue.js, Socket.”
 
 **Negatif: mengapa bukan skill inti: Pemecahan Masalah** (`rsbp explain --role "Backend Developer" --entity "Pemecahan Masalah" --teks`)
 
@@ -117,7 +116,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Dart diwarisi ke domain lewat rantai ISA: Dart → Mobile Development → Software Development; Dart → Programming Language → Software Development |
 | R2 Teknologi implisit | ✓ | Dart hanya disimpulkan dari taksonomi (Dart → Programming Language): domainnya dibutuhkan Backend Developer, tetapi Dart tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | Dart tidak masuk 10 pelengkap teratas Backend Developer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Dart tidak masuk 10 pelengkap teratas Backend Developer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Dart pada entri Backend Developer; justifikasinya rantai dan angka.
 
@@ -147,16 +146,16 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `MEN-S0028` (mendeley, primer): “Berkolaborasi dengan tim **frontend** tim lainnya untuk memastikan sistem berjalan optimal”
 - `MEN-S0042` (mendeley, primer): “Berkolaborasi dengan **front end** stakeholders untuk menerapkan requirements dan me-deliver solusi.”
 
-**R4 pelengkap: AJAX** (`rsbp explain --role "Frontend Developer" --entity "AJAX" --teks`)
+**R4 pelengkap: Laravel** (`rsbp explain --role "Frontend Developer" --entity "Laravel" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | AJAX diwarisi ke domain lewat rantai ISA: AJAX → API & Integration → Backend → Software Development |
-| R2 Teknologi implisit | ✗ | AJAX tidak berada di bawah domain yang dibutuhkan Frontend Developer (Frontend, Programming Language, UI/UX Design), jadi tidak disimpulkan sebagai teknologi peran ini. |
-| R4 Skill pelengkap | ✓ | AJAX berasosiasi kuat dengan kebutuhan kuat Frontend Developer (jQuery, Bootstrap, Pemrograman Berorientasi Objek, CSS, REST API): jumlah lift 251,6, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | Laravel diwarisi ke domain lewat rantai ISA: Laravel → Backend Framework → Backend → Software Development |
+| R2 Teknologi implisit | ✗ | Laravel tidak berada di bawah domain yang dibutuhkan Frontend Developer (Frontend, Programming Language, UI/UX Design), jadi tidak disimpulkan sebagai teknologi peran ini. |
+| R4 Skill pelengkap | ✓ | Laravel berasosiasi kuat dengan kebutuhan kuat Frontend Developer (PHP, Node.js, MySQL, CSS, jQuery): jumlah NPMI 5 pemicu terkuat itu 2,4 (dari 31 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- `WEB-0429-S01` (webdev_jobstreet, tambahan): “Bachelor's degree in Software Engineering, or a related subject is required Candidates must have experience developing websites using modern framework React.js (preferred) or Vue.js or Angular Knowledge of asynchronous request handling, partial page updates and **AJAX** Understanding of web markup, including HTML5, CSS3 Understanding of cross-browser compatibility issues and ways to work around th”
-- `WEB-0853-T` (webdev_techinasia, tambahan): “frontend developer react j vue angularjs **ajax** mysql postgresql”
+- `WEB-0429-S01` (webdev_jobstreet, tambahan): “Bachelor's degree in Software Engineering, or a related subject is required Candidates must have experience developing websites using modern framework React.js (preferred) or Vue.js or Angular Knowledge of asynchronous request handling, partial page updates and AJAX Understanding of web markup, including HTML5, CSS3 Understanding of cross-browser compatibility issues and ways to work around them H”
+- `WEB-0570-S06` (webdev_jobstreet, tambahan): “Understanding C++, CS S, Javascript, HTML, MYSQL, PH P, **Laravel** programming”
 
 **Negatif: mengapa bukan skill inti: Kerja Sama Tim** (`rsbp explain --role "Frontend Developer" --entity "Kerja Sama Tim" --teks`)
 
@@ -175,7 +174,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Go diwarisi ke domain lewat rantai ISA: Go → Programming Language → Software Development |
 | R2 Teknologi implisit | ✓ | Go hanya disimpulkan dari taksonomi (Go → Programming Language): domainnya dibutuhkan Frontend Developer, tetapi Go tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | Go tidak masuk 10 pelengkap teratas Frontend Developer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Go tidak masuk 10 pelengkap teratas Frontend Developer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Go pada entri Frontend Developer; justifikasinya rantai dan angka.
 
@@ -205,16 +204,16 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `WEB-0004-S02` (webdev_jobstreet, tambahan): “3 - 8 years **software development** experience in which minimum 2 years in full stack experience (Web- Mobile and Frontend- Backend).”
 - `WEB-0013-S04` (webdev_jobstreet, tambahan): “Familiarity with OO P design principles and or functional **programming**.”
 
-**R4 pelengkap: AJAX** (`rsbp explain --role "Full Stack Developer" --entity "AJAX" --teks`)
+**R4 pelengkap: Bootstrap** (`rsbp explain --role "Full Stack Developer" --entity "Bootstrap" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | AJAX diwarisi ke domain lewat rantai ISA: AJAX → API & Integration → Backend → Software Development |
-| R2 Teknologi implisit | ✓ | AJAX berada di bawah domain Backend yang dibutuhkan Full Stack Developer (AJAX → API & Integration → Backend) DAN disebut bersama peran ini di 5 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | AJAX berasosiasi kuat dengan kebutuhan kuat Full Stack Developer (jQuery, Pemrograman Berorientasi Objek, Laravel, CSS, REST API): jumlah lift 277,6, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | Bootstrap diwarisi ke domain lewat rantai ISA: Bootstrap → Web Markup & Styling → Frontend → Software Development |
+| R2 Teknologi implisit | ✓ | Bootstrap berada di bawah domain Frontend yang dibutuhkan Full Stack Developer (Bootstrap → Web Markup & Styling → Frontend) DAN disebut bersama peran ini di 7 entri, sehingga berstatus eksplisit. |
+| R4 Skill pelengkap | ✓ | Bootstrap berasosiasi kuat dengan kebutuhan kuat Full Stack Developer (jQuery, CSS, JavaScript, HTML, REST API): jumlah NPMI 5 pemicu terkuat itu 2,5 (dari 27 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- `WEB-0121-S01` (webdev_jobstreet, tambahan): “Minimum Bachelor's degree from Informatics Engineering (IT) Minimum 2 years work experience in 1 company as a Fullstack Developer Experienced and familiar with Web Programming: PH P, My SQL, **Ajax**, JavaScript/j Query, HTML, CSS Experienced and familiar with API/ REST API/ JSO N API/ Web Service Concept Have worked on projects with REST API which is an added value Mastering the PHP Framework (Co”
-- `WEB-0455-S02` (webdev_jobstreet, tambahan): “Net Core, MV C, Entity framework, Node Js will be a bonus Practical development of SOA P and Restful web services using technologies like WC F or Web API Development experience using agile development methodology and process Skills in TD D (test driven development) Knowledge of current best practices of web application development using HTML5, CSS3, SAS S, **AJAX** Having experience at least 3 yea”
+- `WEB-0126-S02` (webdev_jobstreet, tambahan): “Basic understanding of front-end technologies and platforms, such as React J S, HTML5, CSS3, JavaScript, j Query and **Bootstrap**.”
+- `WEB-0377-S01` (webdev_jobstreet, tambahan): “Able to communicate online effectively and efficiently High discipline according to schedule Skills as a full stack developer, namely good at frontend/design, as well as backend/coding Mastering PHP, PYTHON, HTML, **Bootstrap**, CS S, Javascript, Jquery, My SQL programming , Photoshop, Corel Draw Understand Git/Github, Bitbucked, plus factors Already have a large portfolio in creating websites and”
 
 **Negatif: mengapa bukan skill inti: Pemrograman Berorientasi Objek** (`rsbp explain --role "Full Stack Developer" --entity "Pemrograman Berorientasi Objek" --teks`)
 
@@ -233,7 +232,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Kafka diwarisi ke domain lewat rantai ISA: Kafka → Message Broker → Backend → Software Development |
 | R2 Teknologi implisit | ✓ | Kafka hanya disimpulkan dari taksonomi (Kafka → Message Broker → Backend): domainnya dibutuhkan Full Stack Developer, tetapi Kafka tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | Kafka tidak masuk 10 pelengkap teratas Full Stack Developer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Kafka tidak masuk 10 pelengkap teratas Full Stack Developer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Kafka pada entri Full Stack Developer; justifikasinya rantai dan angka.
 
@@ -263,16 +262,16 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `WEB-0012-S08` (webdev_jobstreet, tambahan): “Collaborate with UI / UX / Designer regarding improvements to **web applications** / web programs.”
 - `WEB-0036-S07` (webdev_jobstreet, tambahan): “Preferably candidates with 1-2 years of working experience in the **web development** field.”
 
-**R4 pelengkap: AJAX** (`rsbp explain --role "Web Developer" --entity "AJAX" --teks`)
+**R4 pelengkap: Bootstrap** (`rsbp explain --role "Web Developer" --entity "Bootstrap" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | AJAX diwarisi ke domain lewat rantai ISA: AJAX → API & Integration → Backend → Software Development |
-| R2 Teknologi implisit | ✓ | AJAX berada di bawah domain Backend yang dibutuhkan Web Developer (AJAX → API & Integration → Backend) DAN disebut bersama peran ini di 3 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | AJAX berasosiasi kuat dengan kebutuhan kuat Web Developer (jQuery, Pemrograman Berorientasi Objek, Laravel, CSS, REST API): jumlah lift 277,6, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | Bootstrap diwarisi ke domain lewat rantai ISA: Bootstrap → Web Markup & Styling → Frontend → Software Development |
+| R2 Teknologi implisit | ✓ | Bootstrap berada di bawah domain Frontend yang dibutuhkan Web Developer (Bootstrap → Web Markup & Styling → Frontend) DAN disebut bersama peran ini di 6 entri, sehingga berstatus eksplisit. |
+| R4 Skill pelengkap | ✓ | Bootstrap berasosiasi kuat dengan kebutuhan kuat Web Developer (jQuery, CSS, JavaScript, HTML, REST API): jumlah NPMI 5 pemicu terkuat itu 2,5 (dari 29 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- `WEB-0575-S01` (webdev_jobstreet, tambahan): “Minimum D3 education Minimum 1 year experience Understanding WordPress logic (theme, plugins, restful API) Experience using API, **ajax**, jqueries, css.”
-- `WEB-0774-S02` (webdev_jobstreet, tambahan): “Good understanding of asynchronous request handling, partial page updates, and **AJAX**”
+- `WEB-0016-S02` (webdev_jobstreet, tambahan): “Minimum of 1 year of experience in program/software/system development Familiar with PHP, Javascript, HTML, and **Bootstrap** Having a good knowledge of REST API Proficiency in converting a design to web interface and has good design sense.”
+- `WEB-1677-T` (webdev_glints, tambahan): “JavaScript HTML5 **Bootstrap** CSS3 Elementor PHP REST API WordPress Development”
 
 **Negatif: mengapa bukan skill inti: Pemecahan Masalah** (`rsbp explain --role "Web Developer" --entity "Pemecahan Masalah" --teks`)
 
@@ -291,7 +290,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Redux diwarisi ke domain lewat rantai ISA: Redux → Frontend Framework → Frontend → Software Development |
 | R2 Teknologi implisit | ✓ | Redux hanya disimpulkan dari taksonomi (Redux → Frontend Framework → Frontend): domainnya dibutuhkan Web Developer, tetapi Redux tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | Redux tidak masuk 10 pelengkap teratas Web Developer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Redux tidak masuk 10 pelengkap teratas Web Developer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Redux pada entri Web Developer; justifikasinya rantai dan angka.
 
@@ -321,16 +320,16 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `MEN-S0051` (mendeley, primer): “Membangun merancang tampilan **antarmuka** pengguna”
 - `MEN-S0071` (mendeley, primer): “Membuat mengubah desain **tampilan website** agar menarik profesional”
 
-**R4 pelengkap: Canva** (`rsbp explain --role "UI/UX Designer" --entity "Canva" --teks`)
+**R4 pelengkap: JavaScript** (`rsbp explain --role "UI/UX Designer" --entity "JavaScript" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | Canva diwarisi ke domain lewat rantai ISA: Canva → Design Tool → UI/UX Design → Design |
-| R2 Teknologi implisit | ✓ | Canva berada di bawah domain UI/UX Design yang dibutuhkan UI/UX Designer (Canva → Design Tool → UI/UX Design) DAN disebut bersama peran ini di 2 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | Canva berasosiasi kuat dengan kebutuhan kuat UI/UX Designer (Adobe Photoshop): jumlah lift 194,2, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | JavaScript diwarisi ke domain lewat rantai ISA: JavaScript → Programming Language → Software Development |
+| R2 Teknologi implisit | ✗ | JavaScript tidak berada di bawah domain yang dibutuhkan UI/UX Designer (UI/UX Design), jadi tidak disimpulkan sebagai teknologi peran ini. |
+| R4 Skill pelengkap | ✓ | JavaScript berasosiasi kuat dengan kebutuhan kuat UI/UX Designer (Sketch, Perancangan UI/UX, Adobe Photoshop, Komunikasi, Figma): jumlah NPMI 5 pemicu terkuat itu 0,9 (dari 6 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- `WEB-0627-S01` (webdev_jobstreet, tambahan): “Proficient in Graphic Design using softwares (Adobe Photoshop, **Canva**, etc.).”
-- `WEB-1213-T` (webdev_glints, tambahan): “Pattern Making Corel DRAW Adobe Photoshop **Canva** Design”
+- `WEB-1000-T` (webdev_techinasia, tambahan): “ui ux design sketch html css **javascript** adobe photoshop illustrator”
+- `WEB-1235-T` (webdev_glints, tambahan): “In Vision Figma Sketch Adobe Photoshop **JavaScript**”
 
 **Negatif: mengapa bukan skill inti: Analisis Kebutuhan** (`rsbp explain --role "UI/UX Designer" --entity "Analisis Kebutuhan" --teks`)
 
@@ -338,7 +337,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Analisis Kebutuhan adalah bagian (PART_OF) dari domain Business Analysis; rantainya: Analisis Kebutuhan → Business Analysis → Business & Management |
 | R3 Skill inti | ✗ | Analisis Kebutuhan bukan skill inti UI/UX Designer: frekuensi 2 < 3 dan proporsi 2,6% < 5,0%. |
-| R4 Skill pelengkap | ✗ | Analisis Kebutuhan tidak masuk 10 pelengkap teratas UI/UX Designer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Analisis Kebutuhan tidak masuk 10 pelengkap teratas UI/UX Designer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - `WEB-0450-S01` (webdev_jobstreet, tambahan): “Meeting with users to gather **user requirements** and needs.”
 - `WEB-0558-S01` (webdev_jobstreet, tambahan): “Qualifications : Creating user Centrix designs by understanding **business requirements**, and user feedback Creating user flows, wireframes, prototypes and mock-ups Translating requirements into style guides, design systems, design patterns and attractive user interfaces Designing UI elements such as input controls, navigational components and informational components, Icon & typographic Identify”
@@ -349,7 +348,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | InVision diwarisi ke domain lewat rantai ISA: InVision → Design Tool → UI/UX Design → Design |
 | R2 Teknologi implisit | ✓ | InVision hanya disimpulkan dari taksonomi (InVision → Design Tool → UI/UX Design): domainnya dibutuhkan UI/UX Designer, tetapi InVision tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | InVision tidak masuk 10 pelengkap teratas UI/UX Designer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | InVision tidak masuk 10 pelengkap teratas UI/UX Designer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut InVision pada entri UI/UX Designer; justifikasinya rantai dan angka.
 
@@ -362,7 +361,7 @@ Peran terbesar irisan ini, **Backend Developer**, dengan kueri `graf_penjelasan_
 
 ![Backend Developer · Pengembangan Perangkat Lunak (skill)](../gambar/irisan/backend-developer-skill.png)
 
-![Backend Developer · AJAX (pelengkap)](../gambar/irisan/backend-developer-pelengkap.png)
+![Backend Developer · jQuery (pelengkap)](../gambar/irisan/backend-developer-pelengkap.png)
 
 ## 6. Posisi entitas irisan di jaringan (centrality dan komunitas)
 

@@ -6,12 +6,12 @@ Aturan dihitung dengan cermin Python yang identik dengan Neo4j (`rsbp infer`: 11
 
 ## 1. Semua aturan untuk peran irisan
 
-| Peran | Entri | Skill inti (frekuensi) | Teknologi eksplisit teratas (bukti) | Eksplisit / kandidat | Pelengkap teratas (lift) |
+| Peran | Entri | Skill inti (frekuensi) | Teknologi eksplisit teratas (bukti) | Eksplisit / kandidat | Pelengkap teratas (NPMI) |
 |---|---:|---|---|:---:|---|
-| Data Engineer | 1002 | ETL & Pipeline Data (163), Analisis Data (93), Rekayasa Data (81), Data Warehousing (72), Kerja Sama Tim (68), Perancangan Basis Data (60) | SQL (89), AWS (39), Apache Spark (33), Google Cloud Platform (31), Hadoop (29) | 38 / 11 | Amazon Redshift (504,8), Apache Hive (451,6), dbt (341,5), Kafka (270,0), Talend (239,6) |
-| Data Scientist | 791 | Analisis Data (116), Sains Data (86), Statistika (74), Machine Learning (69), Komunikasi (49), Kecerdasan Buatan (41) | Power BI (17), Tableau (15), Scikit-learn (12), TensorFlow (11), PyTorch (11) | 19 / 26 | Matplotlib (186,9), Looker (164,4), SAS (152,8), Streamlit (149,4), Looker Studio (130,1) |
-| AI/ML Engineer | 616 | Kecerdasan Buatan (230), Machine Learning (116), Kerja Sama Tim (52), Computer Vision (50), Deployment Aplikasi (42), Generative AI (34), Komunikasi (33), Analisis Data (31) | Python (46), PyTorch (31), TensorFlow (30), Scikit-learn (18), Keras (11) | 30 / 22 | Keras (543,7), OpenCV (334,9), XGBoost (330,0), OpenAI API (151,0), Pandas (125,5) |
-| Database Administrator | 54 | Manajemen Basis Data (26), Perancangan Basis Data (5), Basis Data NoSQL (4) | SQL (16), MySQL (15), PostgreSQL (13), Microsoft SQL Server (9), Oracle Database (5) | 8 / 8 | Cassandra (106,6), Struts (92,8), Jenkins (92,6), Redis (79,7), Optimasi Query (76,0) |
+| Data Engineer | 1002 | ETL & Pipeline Data (163), Analisis Data (93), Rekayasa Data (81), Data Warehousing (72), Kerja Sama Tim (68), Perancangan Basis Data (60) | SQL (89), AWS (39), Apache Spark (33), Google Cloud Platform (31), Hadoop (29) | 38 / 11 | Amazon Redshift (2,9), Apache Hive (2,8), Kafka (2,5), Power BI (2,4), dbt (2,4) |
+| Data Scientist | 791 | Analisis Data (116), Sains Data (86), Statistika (74), Machine Learning (69), Komunikasi (49), Kecerdasan Buatan (41) | Power BI (17), Tableau (15), Scikit-learn (12), TensorFlow (11), PyTorch (11) | 19 / 26 | Microsoft Excel (2,3), Matplotlib (2,3), Looker Studio (2,1), Looker (2,1), SAS (2,1) |
+| AI/ML Engineer | 616 | Kecerdasan Buatan (230), Machine Learning (116), Kerja Sama Tim (52), Computer Vision (50), Deployment Aplikasi (42), Generative AI (34), Komunikasi (33), Analisis Data (31) | Python (46), PyTorch (31), TensorFlow (30), Scikit-learn (18), Keras (11) | 30 / 22 | Keras (2,8), OpenAI API (1,9), Apache Spark (1,9), Hadoop (1,9), R (1,9) |
+| Database Administrator | 54 | Manajemen Basis Data (26), Perancangan Basis Data (5), Basis Data NoSQL (4) | SQL (16), MySQL (15), PostgreSQL (13), Microsoft SQL Server (9), Oracle Database (5) | 8 / 8 | Optimasi Query (1,8), Redis (1,8), Jenkins (1,8), Basis Data Relasional (1,8), Node.js (1,7) |
 
 ## 2. Aturan milik irisan untuk semua peran: R5 Penetapan JobRole
 
@@ -51,9 +51,9 @@ berupa hub (degree centrality > 0,5), pelengkap dari satu pemicu, dan kandidat >
 
 Tinjauan manual:
 
-- Pelengkap Data Engineer (Redshift, Hive, dbt, Kafka, Talend) dan AI/ML Engineer (Keras, OpenCV, XGBoost) sesuai peran.
-- Database Administrator: Struts dan Jenkins sebagai pelengkap tidak relevan. Peran ini hanya 54 entri, sehingga satu lowongan dengan daftar tag panjang bisa mendominasi.
-- Data Scientist: pelengkap Looker, Looker Studio, dan SAS menunjukkan tumpang tindih dengan Data Analyst.
+- Pelengkap Data Engineer (Redshift, Hive, Kafka, Power BI, dbt) dan AI/ML Engineer (Keras, OpenAI API, Spark, Hadoop, R) sesuai peran.
+- Database Administrator: Redis dan Jenkins sebagai pelengkap lemah (dengan jumlah lift: Struts dan Jenkins). Peran ini hanya 54 entri, sehingga beberapa lowongan dengan daftar tag panjang bisa mendominasi.
+- Data Scientist: pelengkap Microsoft Excel, Looker Studio, Looker, dan SAS menunjukkan tumpang tindih dengan Data Analyst.
 - R5: 116 dari 119 perubahan peran berasal dari pola judul baru; tidak ada entri split test yang berubah peran.
 
 ## 4. Penjelasan per peran
@@ -93,7 +93,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Amazon Redshift diwarisi ke domain lewat rantai ISA: Amazon Redshift → Big Data & Pipeline Tool → Data Engineering → Data & AI |
 | R2 Teknologi implisit | ✓ | Amazon Redshift berada di bawah domain Data Engineering yang dibutuhkan Data Engineer (Amazon Redshift → Big Data & Pipeline Tool → Data Engineering) DAN disebut bersama peran ini di 12 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | Amazon Redshift berasosiasi kuat dengan kebutuhan kuat Data Engineer (Google BigQuery, Apache Spark, Apache Airflow, AWS, Data Warehousing): jumlah lift 504,8, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✓ | Amazon Redshift berasosiasi kuat dengan kebutuhan kuat Data Engineer (Google BigQuery, AWS, Apache Spark, Data Warehousing, Apache Airflow): jumlah NPMI 5 pemicu terkuat itu 2,9 (dari 13 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
 - `GLI-113e4226-T` (glints, tambahan): “['Qlik Sense', 'SQL', 'Aws **Redshift**', 'ETL', 'Data Modeling', 'Azura Synapse', 'Google BigQuery']”
 - `GLI-eb1f3d5a-T` (glints, tambahan): “['Data Architecture', 'Performance optimization', 'Python', 'Data Pipeline Management', 'Apache Airflow', '**Redshift**', 'Cloud Integration', 'SQL', 'Documentation And Best Practices', 'snowflake', 'Data Quality Assurance', 'Data Engineering', 'Monitoring And Maintenance', 'Apache Spark', 'Google BigQuery']”
@@ -115,7 +115,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Firebase diwarisi ke domain lewat rantai ISA: Firebase → Cloud Platform → Cloud Computing → Infrastructure & Operations; Firebase → Mobile Development → Software Development |
 | R2 Teknologi implisit | ✓ | Firebase hanya disimpulkan dari taksonomi (Firebase → Cloud Platform → Cloud Computing): domainnya dibutuhkan Data Engineer, tetapi Firebase tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | Firebase tidak masuk 10 pelengkap teratas Data Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Firebase tidak masuk 10 pelengkap teratas Data Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Firebase pada entri Data Engineer; justifikasinya rantai dan angka.
 
@@ -145,16 +145,16 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `GLI-3c65545d-T` (glints, tambahan): “['Machine Learning', 'SQL', 'Team Leadership', '**Data Analytics**', 'Python', 'SQL Query']”
 - `GLI-5bb19da8-T` (glints, tambahan): “['Data Science', '**Data Analytics**', 'SQL', 'Machine Learning']”
 
-**R4 pelengkap: Matplotlib** (`rsbp explain --role "Data Scientist" --entity "Matplotlib" --teks`)
+**R4 pelengkap: Microsoft Excel** (`rsbp explain --role "Data Scientist" --entity "Microsoft Excel" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | Matplotlib diwarisi ke domain lewat rantai ISA: Matplotlib → ML Library → Machine Learning & AI → Data & AI |
-| R2 Teknologi implisit | ✓ | Matplotlib berada di bawah domain Machine Learning & AI yang dibutuhkan Data Scientist (Matplotlib → ML Library → Machine Learning & AI) DAN disebut bersama peran ini di 2 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | Matplotlib berasosiasi kuat dengan kebutuhan kuat Data Scientist (R, Tableau, Power BI, Visualisasi Data, Python): jumlah lift 186,9, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | Microsoft Excel diwarisi ke domain lewat rantai ISA: Microsoft Excel → Spreadsheet Tool → Data Analytics → Data & AI |
+| R2 Teknologi implisit | ✓ | Microsoft Excel berada di bawah domain Data Analytics yang dibutuhkan Data Scientist (Microsoft Excel → Spreadsheet Tool → Data Analytics) DAN disebut bersama peran ini di 5 entri, sehingga berstatus eksplisit. |
+| R4 Skill pelengkap | ✓ | Microsoft Excel berasosiasi kuat dengan kebutuhan kuat Data Scientist (Statistika, Power BI, Analisis Data, Tableau, SQL): jumlah NPMI 5 pemicu terkuat itu 2,3 (dari 16 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- `JST-82318449-S03` (jobstreet, tambahan): “exploratory data analysis (eda) – menganalisis dan memvisualisasikan data menggunakan python (pandas, **matplotlib**, seaborn) atau r.”
-- `JST-82318449-S23` (jobstreet, tambahan): “data visualization – tableau, power bi, **matplotlib**, seaborn.”
+- `JST-81228344-S09` (jobstreet, tambahan): “experience with **excel**, powerpoint, tableau, sql, and programming languages (i.e., hadoop, mapreduce or other big data frameworks, java) and statistical modeling (sas, r, and phyton);”
+- `JST-82616211-S22` (jobstreet, tambahan): “logistic regression, decision trees, random forests, markov chains, support vector machines, clustering, principal component analysis, factor analysis, etc. demonstrated experience in planning,&nbsp;organizing, and managing multiple and concurrent analytics projects with diverse&nbsp;cross-functional stakeholders strong internal team and external client stakeholder management with a collaborative,”
 
 **Negatif: mengapa bukan skill inti: Kerja Sama Tim** (`rsbp explain --role "Data Scientist" --entity "Kerja Sama Tim" --teks`)
 
@@ -173,7 +173,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Looker Studio diwarisi ke domain lewat rantai ISA: Looker Studio → BI & Visualization Tool → Data Analytics → Data & AI |
 | R2 Teknologi implisit | ✓ | Looker Studio hanya disimpulkan dari taksonomi (Looker Studio → BI & Visualization Tool → Data Analytics): domainnya dibutuhkan Data Scientist, tetapi Looker Studio tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✓ | Looker Studio berasosiasi kuat dengan kebutuhan kuat Data Scientist (Tableau, Power BI, Visualisasi Data, Statistika, SQL): jumlah lift 130,1, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✓ | Looker Studio berasosiasi kuat dengan kebutuhan kuat Data Scientist (Tableau, Visualisasi Data, Power BI, SQL, Statistika): jumlah NPMI 5 pemicu terkuat itu 2,1 (dari 8 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
 - Tidak ada kalimat non-test yang menyebut Looker Studio pada entri Data Scientist; justifikasinya rantai dan angka.
 
@@ -209,7 +209,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Keras diwarisi ke domain lewat rantai ISA: Keras → ML Library → Machine Learning & AI → Data & AI |
 | R2 Teknologi implisit | ✓ | Keras berada di bawah domain Machine Learning & AI yang dibutuhkan AI/ML Engineer (Keras → ML Library → Machine Learning & AI) DAN disebut bersama peran ini di 11 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | Keras berasosiasi kuat dengan kebutuhan kuat AI/ML Engineer (PyTorch, TensorFlow, Scikit-learn, Machine Learning, Kecerdasan Buatan): jumlah lift 543,7, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✓ | Keras berasosiasi kuat dengan kebutuhan kuat AI/ML Engineer (PyTorch, TensorFlow, Scikit-learn, Machine Learning, Kecerdasan Buatan): jumlah NPMI 5 pemicu terkuat itu 2,8 (dari 5 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
 - `JST-81596433-S12` (jobstreet, tambahan): “good understanding of deep learning frameworks such as tensorflow, **keras**, pytorch, mxnet, etc. experience in using computer vision libraries such as opencv, pil.”
 - `JST-82339182-S02` (jobstreet, tambahan): “develop and implement ai and machine learning models and algorithms collaborate with data scientists to deploy models into production optimize ai and machine learning models for performance and scalability conduct data analysis and provide insights to support ai projects ensure the quality and accuracy of ai models and deliverables develop and maintain documentation for ai and machine learning pro”
@@ -231,7 +231,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | TypeScript diwarisi ke domain lewat rantai ISA: TypeScript → Programming Language → Software Development |
 | R2 Teknologi implisit | ✓ | TypeScript hanya disimpulkan dari taksonomi (TypeScript → Programming Language): domainnya dibutuhkan AI/ML Engineer, tetapi TypeScript tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | TypeScript tidak masuk 10 pelengkap teratas AI/ML Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | TypeScript tidak masuk 10 pelengkap teratas AI/ML Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut TypeScript pada entri AI/ML Engineer; justifikasinya rantai dan angka.
 
@@ -261,15 +261,16 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `MEN-S0006` (mendeley, primer): “**Mengelola database** MySQL untuk memastikan kinerja aplikasi optimal”
 - `MEN-S0052` (mendeley, primer): “Membuat **mengelola database** untuk menyimpan data”
 
-**R4 pelengkap: Cassandra** (`rsbp explain --role "Database Administrator" --entity "Cassandra" --teks`)
+**R4 pelengkap: Optimasi Query** (`rsbp explain --role "Database Administrator" --entity "Optimasi Query" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | Cassandra diwarisi ke domain lewat rantai ISA: Cassandra → NoSQL Database → Database → Data & AI |
-| R2 Teknologi implisit | ✓ | Cassandra hanya disimpulkan dari taksonomi (Cassandra → NoSQL Database → Database): domainnya dibutuhkan Database Administrator, tetapi Cassandra tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✓ | Cassandra berasosiasi kuat dengan kebutuhan kuat Database Administrator (MongoDB, Basis Data NoSQL): jumlah lift 106,6, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | Optimasi Query adalah bagian (PART_OF) dari domain Database; rantainya: Optimasi Query → Database → Data & AI |
+| R3 Skill inti | ✗ | Optimasi Query bukan skill inti Database Administrator: frekuensi 2 < 3 dan proporsi 3,7% < 5,0%. |
+| R4 Skill pelengkap | ✓ | Optimasi Query berasosiasi kuat dengan kebutuhan kuat Database Administrator (Microsoft SQL Server, Perancangan Basis Data, Manajemen Basis Data, SQL, PostgreSQL): jumlah NPMI 5 pemicu terkuat itu 1,8 (dari 6 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- Tidak ada kalimat non-test yang menyebut Cassandra pada entri Database Administrator; justifikasinya rantai dan angka.
+- `WEB-2136-T` (webdev_linkedin, tambahan): “Data Architecture, Data Modeling, Database Design, Database Development, Databases, PostgreSQL, **Query Optimization**, Query Writing, SQL, and Stored Procedures”
+- `WEB-2256-T` (webdev_linkedin, tambahan): “Data Architecture, Data Modeling, Database Design, Database Development, Databases, PostgreSQL, **Query Optimization**, SQL, SharePoint Server, and Stored Procedures”
 
 **Negatif: mengapa bukan skill inti: Basis Data Relasional** (`rsbp explain --role "Database Administrator" --entity "Basis Data Relasional" --teks`)
 
@@ -277,10 +278,20 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Basis Data Relasional adalah bagian (PART_OF) dari domain Database; rantainya: Basis Data Relasional → Database → Data & AI |
 | R3 Skill inti | ✗ | Basis Data Relasional bukan skill inti Database Administrator: frekuensi 2 < 3 dan proporsi 3,7% < 5,0%. |
-| R4 Skill pelengkap | ✓ | Basis Data Relasional berasosiasi kuat dengan kebutuhan kuat Database Administrator (Basis Data NoSQL, PostgreSQL, Manajemen Basis Data, SQL, MySQL): jumlah lift 60,2, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✓ | Basis Data Relasional berasosiasi kuat dengan kebutuhan kuat Database Administrator (PostgreSQL, Basis Data NoSQL, SQL, Manajemen Basis Data, MySQL): jumlah NPMI 5 pemicu terkuat itu 1,8 (dari 7 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
 - `MEN-S0099` (mendeley, primer): “Mengelola mengoptimalkan **database relasional** seperti PostgreSQL/MySQL NoSQL seperti MongoDB”
 - `JST-82738896-S03` (jobstreet, tambahan): “qualification bachelor's degree in mathematics, statistics, computer science and engineering min. 3 years working experiences as a same background advance in phyton, r, sas, **rdbms** (sql server, oracle, postgre), no sql (monggo, casandra), bi (power bi, tableau)”
+
+**Negatif: kandidat, bukan kebutuhan pasti: Cassandra** (`rsbp explain --role "Database Administrator" --entity "Cassandra" --teks`)
+
+| Aturan | Hasil | Penjelasan |
+|---|:---:|---|
+| R1 Pewarisan domain | ✓ | Cassandra diwarisi ke domain lewat rantai ISA: Cassandra → NoSQL Database → Database → Data & AI |
+| R2 Teknologi implisit | ✓ | Cassandra hanya disimpulkan dari taksonomi (Cassandra → NoSQL Database → Database): domainnya dibutuhkan Database Administrator, tetapi Cassandra tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
+| R4 Skill pelengkap | ✗ | Cassandra tidak masuk 10 pelengkap teratas Database Administrator: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
+
+- Tidak ada kalimat non-test yang menyebut Cassandra pada entri Database Administrator; justifikasinya rantai dan angka.
 
 ## 5. Gambar jalur penjelasan (Neo4j)
 
@@ -312,8 +323,4 @@ komunitas 1: 64, komunitas 0: 8, komunitas 2: 7, komunitas 3: 1.
 | Basis Data NoSQL | Skill | 93 | 0,360 | 0,0030 | 0,0052 | 2 |
 
 Tafsir: entitas irisan paling banyak berada di komunitas 1 (64 dari 80). Entitas dengan PageRank tertinggi adalah SQL; entitas dengan betweenness tinggi menjadi jembatan ke komunitas lain, sedangkan entitas berfrekuensi tinggi tetapi berbetweenness rendah adalah kebutuhan inti yang terkumpul di satu komunitas.
-
-## 7. Catatan justifikasi
-
-Kesimpulan positif tanpa kalimat bukti non-test (justifikasinya hanya angka/rantai): Database Administrator · Cassandra.
 

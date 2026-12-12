@@ -6,13 +6,13 @@ Aturan dihitung dengan cermin Python yang identik dengan Neo4j (`rsbp infer`: 11
 
 ## 1. Semua aturan untuk peran irisan
 
-| Peran | Entri | Skill inti (frekuensi) | Teknologi eksplisit teratas (bukti) | Eksplisit / kandidat | Pelengkap teratas (lift) |
+| Peran | Entri | Skill inti (frekuensi) | Teknologi eksplisit teratas (bukti) | Eksplisit / kandidat | Pelengkap teratas (NPMI) |
 |---|---:|---|---|:---:|---|
-| DevOps Engineer | 56 | Monitoring Sistem (10), CI/CD (9), Deployment Aplikasi (9), Pengembangan Perangkat Lunak (9), Praktik DevOps (8), Komunikasi (7), Troubleshooting (4), Containerization (3), Dokumentasi Teknis (3), Keamanan Informasi (3), Kerja Sama Tim (3), Pemecahan Masalah (3), Pengujian Otomatis (3) | Git (9), Docker (8), AWS (4), Google Cloud Platform (3), Jenkins (3) | 12 / 23 | Kubernetes (329,2), Virtualisasi (254,3), GitLab (181,0), Microsoft Azure (157,9), Penyusunan Test Case (124,0) |
-| Cloud Engineer | 17 | Komunikasi (6), Komputasi Awan (5), Bahasa Inggris (3) | AWS (4), Google Cloud Platform (3), Microsoft Azure (3), Kubernetes (2), Grafana (1) | 6 / 29 | Amazon Redshift (113,6), Google BigQuery (104,9), Amazon Kinesis (104,0), Containerization (84,8), Kubernetes (76,3) |
-| Security Engineer | 59 | Keamanan Informasi (24), Analisis Data (10), Deployment Aplikasi (4), Code Review (3), Kecerdasan Buatan (3), Manajemen Basis Data (3) | SIEM (4), Firewall (2), ISO 27001 (1), Splunk (1) | 4 / 24 | Firewall (43,2), Arsitektur Microservices (35,1), Unit Testing (30,4), Jenkins (24,5), Optimasi Performa Aplikasi (24,0) |
-| Network & System Administrator | 66 | Administrasi Jaringan (22), Administrasi Server (12), Troubleshooting (10), Komunikasi (8), Pemeliharaan Aplikasi (6), Keamanan Informasi (5), Internet of Things (4) | Linux (13), Windows Server (7), LAN/WAN (7), Cisco (2), DNS (2) | 11 / 8 | Bash (80,6), Unix (70,6), Instalasi Perangkat (58,4), SIEM (48,0), Firewall (43,2) |
-| IT Support Specialist | 84 | Instalasi Perangkat (47), Troubleshooting (23), Dukungan Teknis (21), Pemeliharaan Aplikasi (10) | Windows Server (2), Linux (1), Unix (1) | 3 / 16 | jQuery (48,0), AJAX (45,2), Sass (43,8), Bootstrap (40,1), Tailwind CSS (36,9) |
+| DevOps Engineer | 56 | Monitoring Sistem (10), CI/CD (9), Deployment Aplikasi (9), Pengembangan Perangkat Lunak (9), Praktik DevOps (8), Komunikasi (7), Troubleshooting (4), Containerization (3), Dokumentasi Teknis (3), Keamanan Informasi (3), Kerja Sama Tim (3), Pemecahan Masalah (3), Pengujian Otomatis (3) | Git (9), Docker (8), AWS (4), Google Cloud Platform (3), Jenkins (3) | 12 / 23 | Kubernetes (2,9), Microsoft Azure (2,4), Komputasi Awan (2,0), RabbitMQ (1,8), MongoDB (1,7) |
+| Cloud Engineer | 17 | Komunikasi (6), Komputasi Awan (5), Bahasa Inggris (3) | AWS (4), Google Cloud Platform (3), Microsoft Azure (3), Kubernetes (2), Grafana (1) | 6 / 29 | Kubernetes (1,9), Google BigQuery (1,8), Docker (1,8), Containerization (1,6), Apache Spark (1,5) |
+| Security Engineer | 59 | Keamanan Informasi (24), Analisis Data (10), Deployment Aplikasi (4), Code Review (3), Kecerdasan Buatan (3), Manajemen Basis Data (3) | SIEM (4), Firewall (2), ISO 27001 (1), Splunk (1) | 4 / 24 | Arsitektur Microservices (1,0), Optimasi Performa Aplikasi (0,9), Pengujian Perangkat Lunak (0,9), Unit Testing (0,9), Google Cloud Platform (0,9) |
+| Network & System Administrator | 66 | Administrasi Jaringan (22), Administrasi Server (12), Troubleshooting (10), Komunikasi (8), Pemeliharaan Aplikasi (6), Keamanan Informasi (5), Internet of Things (4) | Linux (13), Windows Server (7), LAN/WAN (7), Cisco (2), DNS (2) | 11 / 8 | Instalasi Perangkat (1,5), Pemecahan Masalah (1,3), Kemauan Belajar (1,2), MySQL (1,1), Monitoring Sistem (1,0) |
+| IT Support Specialist | 84 | Instalasi Perangkat (47), Troubleshooting (23), Dukungan Teknis (21), Pemeliharaan Aplikasi (10) | Windows Server (2), Linux (1), Unix (1) | 3 / 16 | JavaScript (1,8), jQuery (1,6), PHP (1,6), Laravel (1,3), Bootstrap (1,3) |
 
 ## 2. Aturan milik irisan untuk semua peran: R2 Teknologi implisit
 
@@ -52,16 +52,16 @@ berupa hub (degree centrality > 0,5), pelengkap dari satu pemicu, dan kandidat >
 - **Cloud Engineer**: Lebih dari separuh skill inti adalah soft skill (Komunikasi, Bahasa Inggris).
 - **Cloud Engineer**: Kandidat (29) jauh melebihi teknologi eksplisit (6); domain peran lebar dibanding buktinya.
 - **Security Engineer**: Hanya 59 entri; skill inti dan pelengkap bisa berubah oleh beberapa lowongan.
-- **Security Engineer**: Pelengkap lima besar dari satu pemicu saja (lift tinggi tetapi dukungan sempit): Firewall.
 - **Security Engineer**: Kandidat (24) jauh melebihi teknologi eksplisit (4); domain peran lebar dibanding buktinya.
-- **Network & System Administrator**: Pelengkap lima besar dari satu pemicu saja (lift tinggi tetapi dukungan sempit): Bash, Unix, SIEM, Firewall.
+- **Network & System Administrator**: Pelengkap lima besar yang berupa hub (degree centrality > 0,5): Pemecahan Masalah, MySQL.
+- **IT Support Specialist**: Pelengkap lima besar yang berupa hub (degree centrality > 0,5): JavaScript.
 - **IT Support Specialist**: Kandidat (16) jauh melebihi teknologi eksplisit (3); domain peran lebar dibanding buktinya.
 
 Tinjauan manual:
 
-- IT Support Specialist: pelengkap jQuery, AJAX, Sass, Bootstrap, dan Tailwind CSS tidak relevan. Co-occurrence dihitung untuk seluruh korpus, bukan per peran: Troubleshooting dan Instalasi Perangkat juga muncul di daftar tag lowongan web. Ini batasan desain R4.
+- IT Support Specialist: pelengkap JavaScript, jQuery, PHP, Laravel, dan Bootstrap tidak relevan. Co-occurrence dihitung untuk seluruh korpus, bukan per peran: Troubleshooting dan Instalasi Perangkat juga muncul di daftar tag lowongan web. Ini batasan desain R4.
 - Security Engineer: Analisis Data masuk skill inti (10 entri) dari frasa seperti analisis log di lowongan SOC; meragukan.
-- Cloud Engineer: 17 entri; pelengkap Redshift, BigQuery, dan Kinesis adalah layanan data cloud, relevan sebagian.
+- Cloud Engineer: 17 entri; pelengkap Kubernetes, Docker, Containerization, dan BigQuery relevan (dengan jumlah lift: Redshift, BigQuery, dan Kinesis, layanan data cloud yang hanya relevan sebagian).
 - R2: kandidat jauh melebihi eksplisit di Security dan Cloud Engineer karena domainnya lebar. Laporan wajib menyebut kandidat sebagai kandidat; kueri uji T40–T43 menjaga hal ini.
 
 ## 4. Penjelasan per peran
@@ -101,7 +101,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Kubernetes diwarisi ke domain lewat rantai ISA: Kubernetes → Container & Orchestration → DevOps → Infrastructure & Operations |
 | R2 Teknologi implisit | ✓ | Kubernetes berada di bawah domain DevOps yang dibutuhkan DevOps Engineer (Kubernetes → Container & Orchestration → DevOps) DAN disebut bersama peran ini di 2 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | Kubernetes berasosiasi kuat dengan kebutuhan kuat DevOps Engineer (Containerization, Docker, Jenkins, Google Cloud Platform, CI/CD): jumlah lift 329,2, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✓ | Kubernetes berasosiasi kuat dengan kebutuhan kuat DevOps Engineer (Docker, Containerization, Google Cloud Platform, Jenkins, Deployment Aplikasi): jumlah NPMI 5 pemicu terkuat itu 2,9 (dari 14 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
 - `JST-82709114-S06` (jobstreet, tambahan): “(preferred) proficiency with large-scale ml systems orchestration using **kubernetes** and cloud-native technologies.”
 - `WEB-0759-S06` (webdev_jobstreet, tambahan): “Currently we're looking for senior Dev Sec Ops engineer to help us with: Help us to maintain our development and production environment Work closely with engineers and product team to create an awesome solution Automate all repetitive tasks such as : Deployment, server provisioning, monitoring and alerting Securing Mekari's infrastructure Requirements: Passion as a problem solver Proactive, vigila”
@@ -112,7 +112,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Manajemen Basis Data adalah bagian (PART_OF) dari domain Database; rantainya: Manajemen Basis Data → Database → Data & AI |
 | R3 Skill inti | ✗ | Manajemen Basis Data bukan skill inti DevOps Engineer: frekuensi 2 < 3 dan proporsi 3,6% < 5,0%. |
-| R4 Skill pelengkap | ✗ | Manajemen Basis Data tidak masuk 10 pelengkap teratas DevOps Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Manajemen Basis Data tidak masuk 10 pelengkap teratas DevOps Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - `WEB-2192-T` (webdev_linkedin, tambahan): “Communication, **Databases**, Documentation, English, Linux, MySQL, Reliability, SQL, Site Reliability Engineering, and Troubleshooting”
 - `WEB-2215-T` (webdev_linkedin, tambahan): “CLI, Containerization, **Database Management** System (DBMS), DevOps, Linux, Microservices, Scripting, Shell Scripting, Software Build, and Software Development”
@@ -123,7 +123,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Microsoft Azure diwarisi ke domain lewat rantai ISA: Microsoft Azure → Cloud Platform → Cloud Computing → Infrastructure & Operations |
 | R2 Teknologi implisit | ✓ | Microsoft Azure hanya disimpulkan dari taksonomi (Microsoft Azure → Cloud Platform → Cloud Computing): domainnya dibutuhkan DevOps Engineer, tetapi Microsoft Azure tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✓ | Microsoft Azure berasosiasi kuat dengan kebutuhan kuat DevOps Engineer (Google Cloud Platform, AWS, Containerization, CI/CD, Docker): jumlah lift 157,9, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✓ | Microsoft Azure berasosiasi kuat dengan kebutuhan kuat DevOps Engineer (Google Cloud Platform, AWS, Containerization, CI/CD, Deployment Aplikasi): jumlah NPMI 5 pemicu terkuat itu 2,4 (dari 15 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
 - Tidak ada kalimat non-test yang menyebut Microsoft Azure pada entri DevOps Engineer; justifikasinya rantai dan angka.
 
@@ -153,15 +153,16 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `WEB-0404-S03` (webdev_jobstreet, tambahan): “Minimum base skills and other technical skills required – J Query, Bootstrap, SAS S, E S6( Ecmascript 6), Node.js, Java Good **communication** and team handling skills Good analytical and presentation skills Knowledge on software architecture and multiple project methodologies: waterfall , agile, scrum, et al.”
 - `WEB-2249-T` (webdev_linkedin, tambahan): “Budgetary Responsibilities, Budgeting, Business Case Development, Business Case Preparation, Business Process Improvement, Cloud Computing, **Communication**, English, Negotiation, and Team Building”
 
-**R4 pelengkap: Amazon Redshift** (`rsbp explain --role "Cloud Engineer" --entity "Amazon Redshift" --teks`)
+**R4 pelengkap: Kubernetes** (`rsbp explain --role "Cloud Engineer" --entity "Kubernetes" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | Amazon Redshift diwarisi ke domain lewat rantai ISA: Amazon Redshift → Big Data & Pipeline Tool → Data Engineering → Data & AI |
-| R2 Teknologi implisit | ✗ | Amazon Redshift tidak berada di bawah domain yang dibutuhkan Cloud Engineer (Cloud Computing, DevOps), jadi tidak disimpulkan sebagai teknologi peran ini. |
-| R4 Skill pelengkap | ✓ | Amazon Redshift berasosiasi kuat dengan kebutuhan kuat Cloud Engineer (AWS, Microsoft Azure, Google Cloud Platform): jumlah lift 113,6, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | Kubernetes diwarisi ke domain lewat rantai ISA: Kubernetes → Container & Orchestration → DevOps → Infrastructure & Operations |
+| R2 Teknologi implisit | ✓ | Kubernetes berada di bawah domain DevOps yang dibutuhkan Cloud Engineer (Kubernetes → Container & Orchestration → DevOps) DAN disebut bersama peran ini di 2 entri, sehingga berstatus eksplisit. |
+| R4 Skill pelengkap | ✓ | Kubernetes berasosiasi kuat dengan kebutuhan kuat Cloud Engineer (Google Cloud Platform, AWS, Microsoft Azure, Komputasi Awan, Bahasa Inggris): jumlah NPMI 5 pemicu terkuat itu 1,9 (dari 6 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- Tidak ada kalimat non-test yang menyebut Amazon Redshift pada entri Cloud Engineer; justifikasinya rantai dan angka.
+- `WEB-2421-T` (webdev_linkedin, tambahan): “Cloud Administration, English, Grafana, Interpersonal Communication, Interpersonal Skills, **Kubernetes**, Linux, Private Clouds, Team Leadership, and Team Management”
+- `WEB-2502-T` (webdev_linkedin, tambahan): “Cloud Security, Continuous Integration and Continuous Delivery (CI/CD), Google Cloud Platform (GCP), Google **Kubernetes** Engine (GKE), Kubernetes, Microsoft Azure, Proof of Concept, Public Cloud, Storage Area Network (SAN), and Virtual Private Network (VPN)”
 
 **Negatif: mengapa bukan skill inti: Administrasi Jaringan** (`rsbp explain --role "Cloud Engineer" --entity "Administrasi Jaringan" --teks`)
 
@@ -169,7 +170,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Administrasi Jaringan adalah bagian (PART_OF) dari domain Networking & System Administration; rantainya: Administrasi Jaringan → Networking & System Administration → Infrastructure & Operations |
 | R3 Skill inti | ✗ | Administrasi Jaringan bukan skill inti Cloud Engineer: frekuensi 1 < 3. |
-| R4 Skill pelengkap | ✗ | Administrasi Jaringan tidak masuk 10 pelengkap teratas Cloud Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Administrasi Jaringan tidak masuk 10 pelengkap teratas Cloud Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - `WEB-2366-T` (webdev_linkedin, tambahan): “Business Requirements, Cloud Computing, Cloud Development, Cloud Infrastructure, Communication, Computer Science, Data Center Management, Design Documents, English, and **IT Infrastructure** Design”
 
@@ -179,7 +180,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Git diwarisi ke domain lewat rantai ISA: Git → Version Control → DevOps → Infrastructure & Operations |
 | R2 Teknologi implisit | ✓ | Git hanya disimpulkan dari taksonomi (Git → Version Control → DevOps): domainnya dibutuhkan Cloud Engineer, tetapi Git tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | Git tidak masuk 10 pelengkap teratas Cloud Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Git tidak masuk 10 pelengkap teratas Cloud Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Git pada entri Cloud Engineer; justifikasinya rantai dan angka.
 
@@ -209,16 +210,15 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `MEN-S0086` (mendeley, primer): “Memahami proses **keamanan data**”
 - `MEN-S0094` (mendeley, primer): “Performa **keamanan aplikasi**”
 
-**R4 pelengkap: Firewall** (`rsbp explain --role "Security Engineer" --entity "Firewall" --teks`)
+**R4 pelengkap: Arsitektur Microservices** (`rsbp explain --role "Security Engineer" --entity "Arsitektur Microservices" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | Firewall diwarisi ke domain lewat rantai ISA: Firewall → Network Technology → Networking & System Administration → Infrastructure & Operations; Firewall → Security Tool → Cybersecurity → Infrastructure & Operations |
-| R2 Teknologi implisit | ✓ | Firewall berada di bawah domain Cybersecurity, Networking & System Administration yang dibutuhkan Security Engineer (Firewall → Security Tool → Cybersecurity) DAN disebut bersama peran ini di 2 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | Firewall berasosiasi kuat dengan kebutuhan kuat Security Engineer (Keamanan Informasi): jumlah lift 43,2, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | Arsitektur Microservices adalah bagian (PART_OF) dari domain Backend; rantainya: Arsitektur Microservices → Backend → Software Development |
+| R3 Skill inti | ✗ | Arsitektur Microservices bukan skill inti Security Engineer: frekuensi 0 < 3 dan proporsi 0,0% < 5,0%. |
+| R4 Skill pelengkap | ✓ | Arsitektur Microservices berasosiasi kuat dengan kebutuhan kuat Security Engineer (Code Review, Manajemen Basis Data, Deployment Aplikasi): jumlah NPMI 3 pemicu terkuat itu 1,0 (dari 3 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- `MEN-S0754` (mendeley, primer): “Familiar dengan tools keamanan EDR, XDR, **firewall**, IDSIPS, sandbox, threat intelligence platform”
-- `JST-82711140-S28` (jobstreet, tambahan): “cyber security: pengetahuan mendalam tentang enkripsi, **firewall**, ids/ips, serta praktik keamanan data.”
+- Tidak ada kalimat non-test yang menyebut Arsitektur Microservices pada entri Security Engineer; justifikasinya rantai dan angka.
 
 **Negatif: mengapa bukan skill inti: Kerja Sama Tim** (`rsbp explain --role "Security Engineer" --entity "Kerja Sama Tim" --teks`)
 
@@ -226,7 +226,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Kerja Sama Tim adalah bagian (PART_OF) dari domain Professional Skills; rantainya: Kerja Sama Tim → Professional Skills |
 | R3 Skill inti | ✗ | Kerja Sama Tim bukan skill inti Security Engineer: frekuensi 2 < 3 dan proporsi 3,4% < 5,0%. |
-| R4 Skill pelengkap | ✗ | Kerja Sama Tim tidak masuk 10 pelengkap teratas Security Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Kerja Sama Tim tidak masuk 10 pelengkap teratas Security Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - `JST-83378515-S34` (jobstreet, tambahan): “deploy digital analytics solution on data operation to strengthen **collaboration** across region 10.&nbsp;&nbsp;”
 - `JST-83477712-S06` (jobstreet, tambahan): “**berkoordinasi** dengan tim ti untuk meningkatkan keamanan data dan sistem informasi di seluruh operasi bisnis requirements teknik informatika/teknologi informasi dengan setidaknya 3 tahun pengalaman di bidang terkait memiliki pengetahuan tentang uu pdp, gdpr, dan peraturan perlindungan data pengalaman dalam merancang dan menerapkan kebijakan perlindungan data pribadi memiliki pemahaman dan penga”
@@ -237,7 +237,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Linux diwarisi ke domain lewat rantai ISA: Linux → Operating System → Networking & System Administration → Infrastructure & Operations |
 | R2 Teknologi implisit | ✓ | Linux hanya disimpulkan dari taksonomi (Linux → Operating System → Networking & System Administration): domainnya dibutuhkan Security Engineer, tetapi Linux tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | Linux tidak masuk 10 pelengkap teratas Security Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Linux tidak masuk 10 pelengkap teratas Security Engineer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Linux pada entri Security Engineer; justifikasinya rantai dan angka.
 
@@ -267,15 +267,16 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `MEN-S0224` (mendeley, primer): “Mandiri melakukan **instalasi jaringan**”
 - `MEN-S0239` (mendeley, primer): “Mengelola melakukan pemeliharaan **jaringan komputer** berbasis Cisco”
 
-**R4 pelengkap: Bash** (`rsbp explain --role "Network & System Administrator" --entity "Bash" --teks`)
+**R4 pelengkap: Instalasi Perangkat** (`rsbp explain --role "Network & System Administrator" --entity "Instalasi Perangkat" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | Bash diwarisi ke domain lewat rantai ISA: Bash → Programming Language → Software Development |
-| R2 Teknologi implisit | ✗ | Bash tidak berada di bawah domain yang dibutuhkan Network & System Administrator (Networking & System Administration), jadi tidak disimpulkan sebagai teknologi peran ini. |
-| R4 Skill pelengkap | ✓ | Bash berasosiasi kuat dengan kebutuhan kuat Network & System Administrator (Linux): jumlah lift 80,6, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | Instalasi Perangkat adalah bagian (PART_OF) dari domain IT Support; rantainya: Instalasi Perangkat → IT Support → Infrastructure & Operations |
+| R3 Skill inti | ✗ | Instalasi Perangkat bukan skill inti Network & System Administrator: frekuensi 2 < 3 dan proporsi 3,0% < 5,0%. |
+| R4 Skill pelengkap | ✓ | Instalasi Perangkat berasosiasi kuat dengan kebutuhan kuat Network & System Administrator (Pemeliharaan Aplikasi, Windows Server, Administrasi Jaringan, Troubleshooting, Keamanan Informasi): jumlah NPMI 5 pemicu terkuat itu 1,5 (dari 6 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- Tidak ada kalimat non-test yang menyebut Bash pada entri Network & System Administrator; justifikasinya rantai dan angka.
+- `MEN-S0602` (mendeley, primer): “Melakukan **instalasi**, konfigurasi, dan pemeliharaan server hosting (Linux/Windows) dan VPS.”
+- `MEN-S0707` (mendeley, primer): “Mampu **instalasi** dan konfigurasi Mikrotik, Cisco dan Sistem Operasi”
 
 **Negatif: mengapa bukan skill inti: Berpikir Analitis** (`rsbp explain --role "Network & System Administrator" --entity "Berpikir Analitis" --teks`)
 
@@ -294,7 +295,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Apache HTTP Server diwarisi ke domain lewat rantai ISA: Apache HTTP Server → Web Server → Networking & System Administration → Infrastructure & Operations |
 | R2 Teknologi implisit | ✓ | Apache HTTP Server hanya disimpulkan dari taksonomi (Apache HTTP Server → Web Server → Networking & System Administration): domainnya dibutuhkan Network & System Administrator, tetapi Apache HTTP Server tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | Apache HTTP Server tidak masuk 10 pelengkap teratas Network & System Administrator: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Apache HTTP Server tidak masuk 10 pelengkap teratas Network & System Administrator: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Apache HTTP Server pada entri Network & System Administrator; justifikasinya rantai dan angka.
 
@@ -308,7 +309,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Windows Server diwarisi ke domain lewat rantai ISA: Windows Server → Operating System → Networking & System Administration → Infrastructure & Operations |
 | R2 Teknologi implisit | ✓ | Windows Server berada di bawah domain Networking & System Administration yang dibutuhkan IT Support Specialist (Windows Server → Operating System → Networking & System Administration) DAN disebut bersama peran ini di 2 entri, sehingga berstatus eksplisit. |
-| R4 Skill pelengkap | ✓ | Windows Server berasosiasi kuat dengan kebutuhan kuat IT Support Specialist (Instalasi Perangkat, MySQL, HTML, CSS): jumlah lift 34,4, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R4 Skill pelengkap | ✗ | Windows Server tidak masuk 10 pelengkap teratas IT Support Specialist: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - `MEN-S0557` (mendeley, primer): “mengimplementasikan troubleshooting hardware (PC/Laptop) dan software (**Windows**, Ms. Office).”
 - `WEB-0075-S01` (webdev_jobstreet, tambahan): “IT/computer major preferred Have created websites based on HTML, CS S, or JavaScript Understand PHP and MYSQL programming Understand software installation on **Windows**”
@@ -324,15 +325,16 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 - `MEN-S0210` (mendeley, primer): “melakukan **instalasi software** hardware”
 - `MEN-S0215` (mendeley, primer): “Melakukan pemeliharaan **instalasi** layanan berbasis fiber optik”
 
-**R4 pelengkap: jQuery** (`rsbp explain --role "IT Support Specialist" --entity "jQuery" --teks`)
+**R4 pelengkap: JavaScript** (`rsbp explain --role "IT Support Specialist" --entity "JavaScript" --teks`)
 
 | Aturan | Hasil | Penjelasan |
 |---|:---:|---|
-| R1 Pewarisan domain | ✓ | jQuery diwarisi ke domain lewat rantai ISA: jQuery → Frontend Framework → Frontend → Software Development |
-| R2 Teknologi implisit | ✗ | jQuery tidak berada di bawah domain yang dibutuhkan IT Support Specialist (IT Support, Networking & System Administration), jadi tidak disimpulkan sebagai teknologi peran ini. |
-| R4 Skill pelengkap | ✓ | jQuery berasosiasi kuat dengan kebutuhan kuat IT Support Specialist (CSS, HTML, MySQL, Debugging): jumlah lift 48,0, artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
+| R1 Pewarisan domain | ✓ | JavaScript diwarisi ke domain lewat rantai ISA: JavaScript → Programming Language → Software Development |
+| R2 Teknologi implisit | ✗ | JavaScript tidak berada di bawah domain yang dibutuhkan IT Support Specialist (IT Support, Networking & System Administration), jadi tidak disimpulkan sebagai teknologi peran ini. |
+| R4 Skill pelengkap | ✓ | JavaScript berasosiasi kuat dengan kebutuhan kuat IT Support Specialist (CSS, HTML, MySQL, Debugging, Troubleshooting): jumlah NPMI 5 pemicu terkuat itu 1,8 (dari 5 pemicu), artinya muncul bersama lebih sering daripada kebetulan. Ia belum menjadi kebutuhan kuat peran ini, sehingga direkomendasikan sebagai pelengkap. |
 
-- Tidak ada kalimat non-test yang menyebut jQuery pada entri IT Support Specialist; justifikasinya rantai dan angka.
+- `WEB-0075-S01` (webdev_jobstreet, tambahan): “IT/computer major preferred Have created websites based on HTML, CS S, or **JavaScript** Understand PHP and MYSQL programming Understand software installation on Windows”
+- `WEB-0953-T` (webdev_techinasia, tambahan): “accounting enterprise software c mysql java **javascript** technical support html css”
 
 **Negatif: mengapa bukan skill inti: Administrasi Jaringan** (`rsbp explain --role "IT Support Specialist" --entity "Administrasi Jaringan" --teks`)
 
@@ -351,7 +353,7 @@ berbeda, termasuk kesimpulan negatif (mengapa *bukan*). Kalimat split test tidak
 |---|:---:|---|
 | R1 Pewarisan domain | ✓ | Apache HTTP Server diwarisi ke domain lewat rantai ISA: Apache HTTP Server → Web Server → Networking & System Administration → Infrastructure & Operations |
 | R2 Teknologi implisit | ✓ | Apache HTTP Server hanya disimpulkan dari taksonomi (Apache HTTP Server → Web Server → Networking & System Administration): domainnya dibutuhkan IT Support Specialist, tetapi Apache HTTP Server tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti. |
-| R4 Skill pelengkap | ✗ | Apache HTTP Server tidak masuk 10 pelengkap teratas IT Support Specialist: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah lift-nya kalah. |
+| R4 Skill pelengkap | ✗ | Apache HTTP Server tidak masuk 10 pelengkap teratas IT Support Specialist: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah. |
 
 - Tidak ada kalimat non-test yang menyebut Apache HTTP Server pada entri IT Support Specialist; justifikasinya rantai dan angka.
 
@@ -364,7 +366,7 @@ Peran terbesar irisan ini, **IT Support Specialist**, dengan kueri `graf_penjela
 
 ![IT Support Specialist · Instalasi Perangkat (skill)](../gambar/irisan/it-support-specialist-skill.png)
 
-![IT Support Specialist · jQuery (pelengkap)](../gambar/irisan/it-support-specialist-pelengkap.png)
+![IT Support Specialist · JavaScript (pelengkap)](../gambar/irisan/it-support-specialist-pelengkap.png)
 
 ## 6. Posisi entitas irisan di jaringan (centrality dan komunitas)
 
@@ -388,5 +390,5 @@ Tafsir: entitas irisan paling banyak berada di komunitas 0 (42 dari 64). Entitas
 
 ## 7. Catatan justifikasi
 
-Kesimpulan positif tanpa kalimat bukti non-test (justifikasinya hanya angka/rantai): Cloud Engineer · Amazon Redshift; Network & System Administrator · Bash; IT Support Specialist · jQuery.
+Kesimpulan positif tanpa kalimat bukti non-test (justifikasinya hanya angka/rantai): Security Engineer · Arsitektur Microservices.
 
