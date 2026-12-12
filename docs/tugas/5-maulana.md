@@ -61,6 +61,7 @@ Butir bertanda ☑ dikerjakan pada 12 Des (catatan perlakuan 29). Hasilnya:
 | Explanation & justification | Penjelasan per peran (ringkasan + entitas dengan aturan berbeda, termasuk negatif), gambar jalur dari Neo4j, dan tafsir sentralitas/komunitas: `docs/laporan/irisan/5-maulana.md` bagian 4–6 |
 | Laporan | Draf subbab: `docs/laporan/bab-irisan-maulana.md` (angka skor menyusul setelah evaluasi) |
 | Tanggung jawab lintas | `rsbp network --write-neo4j` dan `scripts/visualisasi_neo4j.py` dijalankan ulang pada graf beku; bab jaringan diperbarui. |
+| Perbaikan R4 (efek AJAX) | Skor pelengkap kini jumlah NPMI lima pemicu terkuat; perbandingan 8 cara penilaian di `docs/review/tinjauan-aturan-inferensi.md`, catatan perlakuan 30 |
 
 Belum selesai: **anotasi silang** (harus diisi sendiri oleh anggota, label gold tidak boleh dibuat mesin) dan
 **analisis galat** (menunggu `reports/evaluation/errors.csv` dari skor anotasi).
