@@ -5,6 +5,7 @@ Excel hanya alat kirim: data kerja tetap CSV, jadi `gabung-verifikasi`, `eval-ag
 
     python scripts\\lembar_excel.py ke-excel     # CSV -> data\\annotation\\excel\\*.xlsx
     python scripts\\lembar_excel.py dari-excel   # .xlsx terisi (taruh di folder yang sama) -> CSV semula
+    python scripts\\lembar_excel.py galat-ke-excel  # reports\\evaluation\\errors.csv -> analisis_galat.xlsx (satu file, kolom pemilik)
 
 Kolom yang diisi diberi warna kuning. Kolom `cek` punya daftar pilihan (ok/BARU/BUANG/nama baku)
 tetapi tetap menerima ketikan bebas, misalnya `BARU: nama` atau dua nama baku dipisah `;`.
@@ -222,6 +223,149 @@ def to_excel(out_dir: Path = EXCEL_DIR, knowledge=None) -> dict:
     return {"dibuat": made}
 
 
+ERRORS = Path("reports/evaluation/errors.csv")
+PREDICTIONS = Path("data/processed/entry_predictions.csv")
+GOLD = ANNOTATION / "anotasi_final.csv"
+ERROR_FILE = ANNOTATION / "analisis_galat.csv"
+ERROR_XLSX = "analisis_galat.xlsx"
+# Pemilik domain level 2 dan irisan peran, sama dengan docs/pembagian-tugas.md (v2).
+OWNER_DOMAINS = {
+    "Agil": ["Data Analytics", "Business Analysis", "Project Management", "Professional Skills", "Office Tool"],
+    "Andie": ["Backend", "Frontend", "UI/UX Design"],
+    "Pradipta": ["Data Engineering", "Machine Learning & AI", "Database"],
+    "Hisyam": ["DevOps", "Cloud Computing", "Networking & System Administration", "Cybersecurity", "IT Support"],
+    "Maulana": ["Programming Language", "Mobile Development", "Quality Assurance", "Enterprise Systems",
+                "Software Development"],
+}
+OWNER_ROLES = {
+    "Agil": ["Data Analyst", "Business Analyst", "Project Manager", "Data Annotator"],
+    "Andie": ["Backend Developer", "Frontend Developer", "Full Stack Developer", "Web Developer", "UI/UX Designer"],
+    "Pradipta": ["Data Engineer", "Data Scientist", "AI/ML Engineer", "Database Administrator"],
+    "Hisyam": ["DevOps Engineer", "Cloud Engineer", "Security Engineer", "Network & System Administrator",
+               "IT Support Specialist"],
+    "Maulana": ["Software Engineer", "Mobile Developer", "QA Engineer", "ERP Developer", "IT Consultant"],
+}
+CAUSES = ["alias belum ada di kamus", "label gold terlalu deskriptif", "entitas tidak disebut eksplisit",
+          "salah cocok alias", "peran ditebak dari domain", "label gold perlu dikoreksi", "lainnya"]
+ERROR_FIELDS = ["no", "pemilik", "split", "korpus", "entry_id", "jenis", "galat", "nama", "domain", "cuplikan_teks",
+                "label_gold", "prediksi_sistem", "penyebab", "analisis"]
+
+
+def error_owner(dictionary: Path = Path("resource/dictionaries")) -> tuple[dict, dict]:
+    """Nama entitas -> (domain level 2, pemilik); nama peran -> pemilik."""
+    parent = {r["name"]: r["parent"] for r in _read(dictionary / "domain.csv")}
+    owner_of_domain = {d: o for o, ds in OWNER_DOMAINS.items() for d in ds}
+
+    def climb(domains: str) -> tuple[str, str]:
+        for domain in domains.split("|"):  # kategori ganda (mis. ABAP) -> kategori pertama yang bertuan
+            seen = domain.strip()
+            while seen and seen not in owner_of_domain:
+                seen = parent.get(seen, "")
+            if seen:
+                return seen, owner_of_domain[seen]
+        return domains, ""
+
+    entity = {r["name"]: climb(r["category"]) for r in _read(dictionary / "technology.csv")}
+    entity.update({r["name"]: climb(r["domain"]) for r in _read(dictionary / "skill.csv")})
+    role = {name: o for o, names in OWNER_ROLES.items() for name in names}
+    return entity, role
+
+
+def error_rows(errors: list[dict], gold: dict, predicted: dict, entity: dict, role: dict) -> list[dict]:
+    """Satu baris per galat, urut per pemilik (lalu split test dulu), lengkap dengan teks, gold, dan prediksi."""
+    column = {"technology": ("gold_technology", "technologies"), "skill": ("gold_skill", "skills"),
+              "role": ("gold_role", "role")}
+    rows = []
+    for e in errors:
+        domain, owner = ("(peran)", role.get(e["name"], "")) if e["type"] == "role" else entity.get(e["name"], ("", ""))
+        g, p = gold.get(e["entry_id"], {}), predicted.get(e["entry_id"], {})
+        gold_col, pred_col = column[e["type"]]
+        rows.append({
+            "pemilik": owner or "(tanpa pemilik)", "split": e["split"], "korpus": e["corpus"],
+            "entry_id": e["entry_id"], "jenis": e["type"], "galat": e["error"], "nama": e["name"], "domain": domain,
+            "cuplikan_teks": " ".join(f"{g.get('title', '')} | {g.get('text', '')}".split()).strip(" |")[:400],
+            "label_gold": g.get(gold_col, "").replace(";", "; "),
+            "prediksi_sistem": p.get(pred_col, "").replace(";", "; "), "penyebab": "", "analisis": ""})
+    order = {name: i for i, name in enumerate(MEMBERS)}
+    rows.sort(key=lambda r: (order.get(r["pemilik"], len(MEMBERS)), r["split"] != "test", r["jenis"], r["galat"],
+                             r["nama"]))
+    for i, row in enumerate(rows, 1):
+        row["no"] = i
+    return rows
+
+
+def _summary_sheet(wb: Workbook, n: int) -> None:
+    """Tab Rekap: jumlah galat per pemilik dan per penyebab (COUNTIFS, ikut berubah saat Isian diisi)."""
+    ws = wb.create_sheet("Rekap")
+    col = {f: wb[DATA_SHEET].cell(1, i).column_letter for i, f in enumerate(ERROR_FIELDS, 1)}
+    rng = lambda f: f"{DATA_SHEET}!${col[f]}$2:${col[f]}${n + 1}"
+    ws.append(["Pemilik", "Galat test", "Galat dev", "Total", "Sudah dianalisis"] + CAUSES)
+    for i, name in enumerate(MEMBERS, 2):
+        crit = f'{rng("pemilik")},$A{i}'
+        ws.append([name, f'=COUNTIFS({crit},{rng("split")},"test")', f'=COUNTIFS({crit},{rng("split")},"dev")',
+                   f"=B{i}+C{i}", f'=COUNTIFS({crit},{rng("penyebab")},"<>")']
+                  + [f'=COUNTIFS({crit},{rng("penyebab")},"{cause}")' for cause in CAUSES])
+    last = len(MEMBERS) + 1
+    ws.append(["Total"] + [f"=SUM({ws.cell(2, c).column_letter}2:{ws.cell(2, c).column_letter}{last})"
+                           for c in range(2, len(CAUSES) + 6)])
+    for r in range(1, last + 2):
+        for c in range(1, len(CAUSES) + 6):
+            cell = ws.cell(r, c)
+            cell.font = BOLD if r in (1, last + 1) or c == 1 else FONT
+            cell.alignment = WRAP
+            if r == 1:
+                cell.fill = HEADER_FILL
+    ws.column_dimensions["A"].width = 14
+    for c in range(2, len(CAUSES) + 6):
+        ws.column_dimensions[ws.cell(1, c).column_letter].width = 14
+    ws.freeze_panes = "B2"
+
+
+def error_workbook(rows: list[dict]) -> Workbook:
+    wb = Workbook()
+    ws = _data_sheet(wb, ERROR_FIELDS, rows, {"penyebab", "analisis"},
+                     {"no": 5, "pemilik": 10, "split": 6, "korpus": 9, "entry_id": 18, "jenis": 10, "galat": 7,
+                      "nama": 26, "domain": 20, "cuplikan_teks": 60, "label_gold": 34, "prediksi_sistem": 34,
+                      "penyebab": 26, "analisis": 44})
+    ws.auto_filter.ref = f"A1:{ws.cell(1, len(ERROR_FIELDS)).column_letter}{len(rows) + 1}"
+    col = ws.cell(1, ERROR_FIELDS.index("penyebab") + 1).column_letter
+    _list_validation(ws, '"' + ",".join(CAUSES) + '"', [f"{col}{r}" for r in range(2, len(rows) + 2)],
+                     "Pilih penyebab utama; jelaskan di kolom analisis")
+    _summary_sheet(wb, len(rows))
+    per = {name: sum(r["pemilik"] == name for r in rows) for name in MEMBERS}
+    _guide_sheet(wb, [
+        f"Analisis galat: {len(rows)} galat dalam satu tab Isian, diurutkan per pemilik domain "
+        "(" + ", ".join(f"{k} {v}" for k, v in per.items()) + "). Saring kolom `pemilik` untuk melihat bagianmu.",
+        "FN = label gold menyebut entitas, sistem tidak menemukannya. FP = sistem menemukan, label gold tidak "
+        "menyebutnya. Dalam bagian tiap pemilik, baris split test ada di atas.",
+        "Baca cuplikan_teks, label_gold, dan prediksi_sistem, lalu isi dua kolom kuning: `penyebab` (pilih dari "
+        "daftar) dan `analisis` (satu kalimat alasan).",
+        "Penyebab: alias belum ada di kamus (teks menyebutnya dengan kata lain); label gold terlalu deskriptif "
+        "(frasa gold tidak mungkin dicocokkan kamus); entitas tidak disebut eksplisit (gold menyimpulkan); salah "
+        "cocok alias (sistem menangkap kata yang salah); peran ditebak dari domain; label gold perlu dikoreksi.",
+        "Tab Rekap menghitung otomatis jumlah galat dan penyebab per pemilik, untuk subbab analisis galat tiap anggota.",
+        "Jangan mengubah label gold, kamus, atau aturan dari lembar ini: split test sudah beku. Cukup catat.",
+        "Bisa diunggah ke Google Sheets dan diisi bersama. Setelah selesai, unduh sebagai .xlsx dengan nama "
+        f"{ERROR_XLSX} lalu kirim ke Agil.",
+    ], [("nama", "Pelaporan Data"), ("galat", "FN"), ("cuplikan_teks", "Menyusun laporan kinerja penjualan bulanan"),
+        ("penyebab", "alias belum ada di kamus"),
+        ("analisis", "'laporan kinerja' tidak ada di alias Pelaporan Data, sistem hanya mengenal 'membuat laporan'")])
+    wb.calculation.fullCalcOnLoad = True
+    return wb
+
+
+def errors_to_excel(out_dir: Path = EXCEL_DIR) -> dict:
+    entity, role = error_owner()
+    gold = {r["entry_id"]: r for r in _read(GOLD)}
+    predicted = {r["entry_id"]: r for r in _read(PREDICTIONS)}
+    rows = error_rows(_read(ERRORS), gold, predicted, entity, role)
+    path = out_dir / ERROR_XLSX
+    path.parent.mkdir(parents=True, exist_ok=True)
+    error_workbook(rows).save(path)
+    return {"dibuat": str(path), "total_galat": len(rows),
+            "per_pemilik": {name: sum(r["pemilik"] == name for r in rows) for name in MEMBERS}}
+
+
 def _sheet_rows(path: Path) -> list[dict]:
     wb = load_workbook(path, read_only=True, data_only=True)
     try:  # mode read_only menahan berkas tetap terbuka di Windows sampai ditutup
@@ -238,6 +382,7 @@ def from_excel(in_dir: Path = EXCEL_DIR) -> dict:
     targets = [(in_dir / f"verifikasi_{n}.xlsx", VERIFY_DIR / f"verifikasi_{n}.csv") for n in MEMBERS]
     targets += [(in_dir / "anotasi_kedua.xlsx", SECOND), (in_dir / f"{RATING_OUT}.xlsx",
                                                           ANNOTATION / f"{RATING_OUT}.csv")]
+    targets += [(in_dir / ERROR_XLSX, ERROR_FILE)]
     done, skipped = {}, []
     for source, target in targets:
         if not source.exists():
@@ -246,6 +391,8 @@ def from_excel(in_dir: Path = EXCEL_DIR) -> dict:
         rows = _sheet_rows(source)
         filled = {"anotasi_kedua.csv": lambda r: any(r[c] for c in ("gold_technology", "gold_skill", "gold_role")),
                   f"{RATING_OUT}.csv": lambda r: bool(r["wajar (y/t/ragu)"])}.get(target.name, lambda r: bool(r["cek"]))
+        if target == ERROR_FILE:
+            filled = lambda r: bool(r["penyebab"] or r["analisis"])
         count = sum(map(filled, rows))
         if not count:  # lembar yang belum diisi tidak disalin, supaya tidak muncul CSV kosong yang menyesatkan
             skipped.append(f"{source.name} (belum diisi)")
@@ -257,12 +404,14 @@ def from_excel(in_dir: Path = EXCEL_DIR) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("perintah", choices=["ke-excel", "dari-excel"])
+    parser.add_argument("perintah", choices=["ke-excel", "dari-excel", "galat-ke-excel"])
     parser.add_argument("--force", action="store_true", help="Timpa .xlsx yang sudah ada (ke-excel)")
     args = parser.parse_args()
     if args.perintah == "ke-excel" and any(EXCEL_DIR.glob("*.xlsx")) and not args.force:
         raise SystemExit(f"{EXCEL_DIR} sudah berisi .xlsx; yang mungkin sudah terisi tidak ditimpa tanpa --force.")
-    result = to_excel() if args.perintah == "ke-excel" else from_excel()
+    if args.perintah == "galat-ke-excel" and (EXCEL_DIR / ERROR_XLSX).exists() and not args.force:
+        raise SystemExit("Lembar galat sudah ada; yang mungkin sudah terisi tidak ditimpa tanpa --force.")
+    result = {"ke-excel": to_excel, "dari-excel": from_excel, "galat-ke-excel": errors_to_excel}[args.perintah]()
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 
