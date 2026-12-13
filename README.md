@@ -96,11 +96,36 @@ powershell -ExecutionPolicy Bypass -File scripts\run_pipeline.ps1 -Offline   # t
 | Neo4j | `rsbp import --twice`, `rsbp integrity` | `reports/neo4j/` |
 | Inferensi | `rsbp infer` (`--offline` tanpa Neo4j) | `reports/inference/`, kueri uji |
 | Analisis jaringan | `rsbp network [--write-neo4j]` | `reports/network/`, `reports/figures/` |
-| Penjelasan (explanation & justification) | `rsbp explain --role "<peran>" [--entity <nama>] [--teks]` | `reports/explanation/*.md`: jalur penalaran 5 aturan + kalimat lowongan asli. Versi Neo4j Browser: `cypher/50-penjelasan.cypher` (`jelaskan_*` tabel, `graf_*` gambar), dicek dengan `scripts/cek_kueri_penjelasan.py`. Panduan: `docs/panduan/penjelasan-rsbp-explain.md` (perintah, penjelasan ke-23 peran, contoh per entitas) dan `docs/panduan/kueri-penjelasan-neo4j.md` (Neo4j Browser) |
+| Penjelasan (explanation & justification) | `rsbp explain --role "<peran>" [--entity <nama>] [--teks]` | `reports/explanation/*.md`: jalur penalaran 5 aturan + kalimat lowongan asli. Versi Neo4j Browser: `cypher/50-penjelasan.cypher` (`jelaskan_*` tabel, `graf_*` gambar), dicek dengan `scripts/cek_kueri_penjelasan.py` |
 | Hasil per irisan (pembagian v2) | `scripts/kerja_irisan.py`, `scripts/tulis_bab_irisan.py` (butuh Neo4j) | `docs/laporan/irisan/<n>-<anggota>.md` (semua aturan, kesimpulan janggal, penjelasan, gambar jalur, sentralitas) dan draf `docs/laporan/bab-irisan-<anggota>.md` |
 | Perubahan kamus v2 | `scripts/perubahan_kamus_irisan.py` (idempoten) | kamus beku; dasar keputusan di `docs/review/tinjauan-evidence-irisan.md` |
-| Evaluasi | `scripts/anotasi_silang.py gabung`, `scripts/minggu2.ps1 [-Final]` (`eval-validate`, `eval-agreement`, `eval-adjudicate`, `eval-score`, `eval-tables`) | `reports/evaluation/` (butuh label manual) |
+| Evaluasi | lihat [Menjalankan evaluasi](#menjalankan-evaluasi) | `data/annotation/anotasi_final.csv`, `reports/evaluation/` (skor, galat, tabel bab) |
 | Kewajaran (proposal 3.8) | `scripts/buat_lembar_kewajaran.py` (dari `reports/network/`), lalu `scripts/rekap_kewajaran.py <lembar penilai>` | `data/annotation/kewajaran_isian.csv` (14 butir, kolom penilaian kosong); rekap butuh lembar yang sudah diisi penilai TI |
+
+## Menjalankan evaluasi
+
+Label emas berasal dari anotasi tim (`data/annotation/anotasi_bahasa_natural.csv`) yang dipetakan
+ke nama baku kamus lewat `data/annotation/pemetaan_label.csv`. Lembar verifikasi per anggota dikirim
+sebagai Excel (`data/annotation/excel/`). Urutan dari lembar yang sudah kembali sampai tabel bab:
+
+```powershell
+# 1. Salin isian Excel yang kembali (taruh di data\annotation\excel\ dengan nama yang sama) ke CSV kerja
+.\.venv\Scripts\python.exe scripts\lembar_excel.py dari-excel
+# 2. Tulis hasil cek anggota ke lembar pemetaan (ditolak bila ada cek kosong atau nama bukan nama baku)
+.\.venv\Scripts\python.exe scripts\pemetaan_anotasi.py gabung-verifikasi
+# 3. Bentuk label emas data\annotation\anotasi_final.csv dan validasi
+.\.venv\Scripts\python.exe scripts\pemetaan_anotasi.py terapkan
+# 4. Kesepakatan antar-anotator pada 20 entri sampel
+.\.venv\Scripts\python.exe -m rsbp eval-agreement --a data\annotation\anotasi_final.csv --b data\annotation\anotasi_kedua.csv
+# 5. Skor P/R/F1 per split dan per korpus (gabungan + primer saja), galat, dan tabel bab
+powershell -ExecutionPolicy Bypass -File scripts\minggu2.ps1 -Final
+```
+
+Langkah 5 butuh `data/processed/entry_predictions.csv` dari tahap ekstraksi. Hasilnya:
+`reports/evaluation/scores.json`, `errors.csv` (bahan analisis galat), `agreement.json`,
+`disagreements.csv`, dan `tabel_bab.md`. Lembar baru dibuat dengan `pemetaan_anotasi.py
+bagi-verifikasi`, `pemetaan_anotasi.py sampel-kedua`, dan `lembar_excel.py ke-excel`; ketiganya
+tidak menimpa lembar yang sudah ada tanpa `--force`.
 
 Kamus kurasi ada di `resource/dictionaries/` (domain, technology, skill, jobrole).
 Kueri inferensi bernama ada di `cypher/10-inferensi.cypher` dan dapat ditempel ke Neo4j Browser.
