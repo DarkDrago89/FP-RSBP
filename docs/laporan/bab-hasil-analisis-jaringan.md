@@ -105,9 +105,19 @@ kompetensi umum kembali membentuk klaster sendiri bersama sistem enterprise (kom
 rekayasa data serta cloud bergabung ke klaster Data & AI (komunitas 1). Komunitas adalah hasil
 kamus dan korpus, bukan kategori yang pasti ada di pasar kerja.
 
-**Telaah kewajaran.** [ISI SETELAH PENILAIAN] Butir dan instrumennya ada di
-`docs/evaluasi/kuesioner-kewajaran.md` dan `data/annotation/kewajaran_isian.csv`. Rekapnya dihitung
-dengan `scripts/rekap_kewajaran.py`.
+**Telaah kewajaran.** Satu penilai berlatar TI dari luar tim menilai 14 butir: sepuluh entitas
+PageRank teratas dan empat komunitas terbesar. Seluruh butir dinilai wajar, yaitu 10 dari 10 entitas
+(skor rata-rata 4,30 dari 5) dan 4 dari 4 komunitas (rata-rata 4,50). Komentar penilai sejalan dengan
+batas interpretasi di bawah: Pengembangan Perangkat Lunak dan Komunikasi dinilai wajar tetapi
+sentral karena generik dan terhubung ke banyak simpul, bukan karena spesifik TI; Analisis Data
+paling sering muncul (786 entri) tetapi berperingkat 9 karena PageRank mengukur keterhubungan,
+bukan jumlah. Untuk komunitas, klaster web (JavaScript, HTML, CSS, PHP, React) dan klaster data/AI
+dinilai sangat masuk akal (skor 5); komunitas 0 dinilai cukup koheren meski domain dominannya
+campuran; dan label domain komunitas 3 ("Enterprise Systems") dinilai kurang mewakili karena
+anggotanya soft skill yang tidak terikat domain. Karena penilainya satu orang, kesepakatan
+antarpenilai tidak dapat dihitung. Butir dan instrumennya ada di `data/annotation/kewajaran_isian.csv`
+dan isian penilai di `data/annotation/kewajaran_penilai1.csv`; rekapnya dihitung dengan
+`scripts/rekap_kewajaran.py`.
 
 **Batas interpretasi.**
 - Frekuensi adalah jumlah entri (kalimat atau daftar tag), bukan jumlah lowongan.

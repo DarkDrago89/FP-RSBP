@@ -2,7 +2,7 @@
 
 Penulis bagian: Agil Lukman Hakim Muchdi (5025241037). Angka diambil dari keluaran pipeline
 7 Desember 2026 (`reports/preprocess/summary.json`, `reports/extraction/summary.json`).
-Bagian bertanda **[ISI SETELAH ANOTASI]** diisi pada Minggu 2.
+Hasil evaluasi ekstraksi (3.8) diisi 13 Desember 2026 dari `reports/evaluation/`.
 
 ## 3.2 Pengumpulan Data
 
@@ -109,10 +109,16 @@ kamus diperluas, dan selama perluasan kamus tidak ada entri split uji yang dilih
 disediakan 40 kasus sulit (alias pendek, tanda baca teknologi, baris berflag) yang dilaporkan
 terpisah.
 
-**Anotasi.** Dua anotator yang tidak menulis aturan ekstraksi melabeli entri secara mandiri,
-mengikuti pedoman tertulis: nama baku per entri, peran hanya jika eksplisit, dan entitas di luar
-kamus dicatat terpisah. Kesepakatan antar-anotator diukur dengan F1 berpasangan per jenis
-label. Perbedaan diselesaikan melalui diskusi sebelum label final dipakai.
+**Anotasi.** Tim melabeli ke-100 entri dengan frasa bebas (teknologi, skill, dan peran),
+mengikuti pedoman tertulis: peran hanya jika tertulis eksplisit dan entitas di luar kamus dicatat
+terpisah. Karena skor mencocokkan nama baku, setiap label unik (396 label) dipetakan ke nama baku
+kamus. Label yang persis sama dengan nama atau alias kamus dipetakan langsung (115 label); 281
+label sisanya diberi usulan otomatis yang lalu diverifikasi kelima anggota (54–57 baris per
+orang). Anggota mengubah 18 usulan. Hasilnya, 15 entitas benar yang belum ada di kamus dicatat
+sebagai entitas baru (celah kamus, bukan galat sistem), 49 label dibuang karena bukan kebutuhan
+kerja TI, dan peran pada 50 entri tanpa judul ditetapkan Unknown sesuai pedoman. Kesepakatan
+antar-anotator diukur dengan F1 berpasangan per jenis label pada 20 entri sampel (5 per split ×
+korpus) yang dilabeli ulang oleh anotator kedua langsung dengan nama baku.
 
 **Ukuran.** Precision, recall, dan F1 dihitung per jenis entitas (Technology, Skill) beserta
 micro-average-nya, dengan pencocokan himpunan nama baku per entri. Entri tanpa positif dan tanpa
@@ -127,20 +133,86 @@ dan ditempel apa adanya, bukan diketik ulang.
 
 | Ukuran (split uji, n = 40) | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: |
-| Technology | [ISI SETELAH ANOTASI] | | |
-| Skill | [ISI SETELAH ANOTASI] | | |
-| Micro-average entitas | [ISI SETELAH ANOTASI] | | |
+| Technology | 1,000 | 0,956 | 0,977 |
+| Skill | 0,824 | 0,385 | 0,525 |
+| Micro-average entitas | 0,904 | 0,552 | 0,685 |
 
-Interval bootstrap 95% micro-F1: [ISI SETELAH ANOTASI].
+Interval bootstrap 95% micro-F1: 0,573–0,757 (1000 ulangan, seed 42, unit entri).
 
 | Korpus | Technology F1 | Skill F1 | Micro-F1 |
 | --- | ---: | ---: | ---: |
-| primer (n = 20) | [ISI SETELAH ANOTASI] | | |
-| tambahan (n = 20) | [ISI SETELAH ANOTASI] | | |
+| primer (n = 20) | 1,000 | 0,375 | 0,444 |
+| tambahan (n = 20) | 0,976 | 0,589 | 0,753 |
 
 | Kesepakatan anotator (F1 berpasangan) | Technology | Skill | Peran |
 | --- | ---: | ---: | ---: |
-| Sebelum adjudikasi | [ISI] | [ISI] | [ISI] |
+| Anotasi tim vs anotator kedua (20 entri) | 0,936 | 0,641 | 0,824 |
+
+**Pembacaan hasil.** Ekstraksi teknologi hampir sempurna (F1 0,977): teknologi disebut dengan nama
+yang khas sehingga kamus dan alias menangkapnya. Skill jauh lebih sulit: precision tinggi (0,824)
+tetapi recall rendah (0,385), artinya skill yang ditemukan sistem umumnya benar, tetapi banyak skill
+yang ditulis anotator dengan frasa deskriptif (misalnya "Pelaporan pekerjaan" atau "Eskalasi penanganan insiden") tidak cocok dengan alias
+kamus. Pola yang sama terlihat pada kesepakatan antar-anotator: dua manusia pun hanya sepakat 0,641
+untuk skill, jauh di bawah teknologi (0,936), jadi batas atas yang realistis untuk skill memang
+lebih rendah. Korpus primer (Mendeley, kalimat tunggal) memberi micro-F1 0,444, lebih rendah dari
+korpus tambahan (0,753), karena kalimat tunggal jarang menyebut teknologi dan skill-nya lebih
+deskriptif.
+
+Penetapan peran dinilai terpisah: pada split uji F1 peran 0,682 (precision 0,556, recall 0,882).
+Seluruh 8 positif palsu di korpus primer berasal dari entri tanpa judul yang gold-nya Unknown,
+sementara sistem tetap menetapkan peran dari domain dominan. Di korpus tambahan (berjudul) F1
+peran 0,833.
+
+**Analisis galat.** Setiap galat (FN: gold menyebut, sistem tidak menemukan; FP: sistem menemukan,
+gold tidak menyebut) diberi penyebab oleh pemilik domain entitasnya, sesuai pembagian tugas.
+Seluruh 242 galat (92 di split uji, 150 di split pengembangan) sudah dianalisis
+(`data/annotation/analisis_galat.csv`). Saat ditinjau ulang, 36 galat yang semula dicatat "alias
+belum ada di kamus" ternyata menyebut teknologi (misalnya React.js untuk Pengembangan Frontend atau
+REST API untuk Perancangan API), sehingga penyebabnya dikoreksi menjadi "tidak disebut eksplisit":
+skill-nya disimpulkan anotator dari teknologi, sedangkan sistem tidak menyimpulkan skill dari
+teknologi. Koreksi ini dicatat di kolom analisis tiap baris.
+
+| Pemilik (domain) | Uji | Dev | Alias belum di kamus | Tidak disebut eksplisit | Peran ditebak dari domain | Salah cocok alias | Gold perlu dikoreksi | Lainnya |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Agil (Data Analytics, Business Analysis, Project Management, Professional Skills) | 24 | 36 | 13 | 29 | 4 | 10 | 2 | 2 |
+| Andie (Backend, Frontend, UI/UX Design) | 13 | 30 | 5 | 28 | 2 | 3 | 2 | 3 |
+| Pradipta (Data Engineering, Machine Learning & AI, Database) | 10 | 19 | 13 | 9 | 4 | 1 | 2 | 0 |
+| Hisyam (DevOps, Cloud, Networking, Cybersecurity, IT Support) | 21 | 28 | 19 | 14 | 11 | 4 | 0 | 1 |
+| Maulana (Programming Language, Mobile, QA, Enterprise Systems, Software Development) | 24 | 37 | 29 | 18 | 2 | 4 | 5 | 3 |
+| **Total** | **92** | **150** | **79** | **98** | **23** | **22** | **11** | **9** |
+
+Di split uji, galat terbanyak adalah skill FN yang tidak disebut eksplisit di teks tetapi disimpulkan
+anotator (35 dari 92) dan skill FN karena alias belum ada di kamus (31). Keduanya menjelaskan recall
+skill yang rendah: kamus hanya mengenal frasa yang sudah didaftarkan, dan sistem tidak menyimpulkan
+skill dari konteks atau dari teknologi yang disebut. FP peran terutama berasal dari peran yang ditebak
+dari domain dominan (9 di split uji, 7 di antaranya entri korpus primer yang tanpa judul), dan FP skill
+dari alias yang tertangkap di konteks yang salah (8). Sebelas galat ditandai "gold perlu dikoreksi";
+karena split uji beku, label gold tidak diubah dan kasus ini dicatat sebagai batas akurasi label.
+
+**Rincian per anggota.**
+- *Agil.* Galat terbanyak berupa skill yang tidak disebut eksplisit (29), terutama soft skill seperti
+  Komunikasi (6) dan Kerja Sama Tim (3) yang disimpulkan dari tugas, serta Visualisasi Data yang
+  disimpulkan dari Power BI atau Tableau. Salah cocok ada 10, misalnya "Data Analyst" tertangkap pada
+  "Cost Data Analyst" yang tugasnya perencanaan anggaran.
+- *Andie.* Hampir semua galat (28 dari 43) adalah skill yang disimpulkan dari teknologi web:
+  Pengembangan Backend dari Node.js atau Laravel, Pengembangan Frontend dari React.js, dan Perancangan
+  API dari REST API atau GraphQL. Tiga galat teknologi bukan masalah kamus: .NET dan Vue.js hanya ada
+  di judul yang tidak dipindai ekstraktor, dan XML terpecah menjadi "XTM L".
+- *Pradipta.* Galat paling sedikit (29) karena domain rekayasa data dan ML jarang muncul di sampel.
+  Penyebab utamanya alias yang belum ada (13), misalnya "Data Operations Engineer" untuk Data Engineer,
+  dan Manajemen Basis Data yang disimpulkan dari SQLite atau PostgreSQL.
+- *Hisyam.* Porsi peran yang ditebak dari domain paling besar (11; 10 di antaranya entri primer tanpa
+  judul), misalnya DevOps Engineer yang ditebak dari "CI/CD" atau "Git" dan IT Support Specialist dari
+  "instalasi kabel network". Selebihnya alias yang belum ada (19) dan skill yang tidak disebut
+  eksplisit (14), misalnya Dukungan Teknis (4).
+- *Maulana.* Alias yang belum ada paling banyak (29), terutama skill umum yang ditulis dengan frasa
+  beragam: Pengembangan Perangkat Lunak, Arsitektur Perangkat Lunak ("Software Design", "Design
+  Patterns"), dan Optimasi Performa Aplikasi ("mengoptimalkan aplikasi"). Lima galat ditandai gold
+  perlu dikoreksi, misalnya Pengembangan Full Stack yang disebut eksplisit tetapi tidak ada di gold.
+
+**Keterbatasan anotasi.** Anotasi utama dilakukan sekali per entri, dan anotator kedua juga ikut
+anotasi awal dan penyusunan aturan, sehingga kesepakatan mungkin sedikit lebih tinggi dari yang
+sebenarnya. Split uji tidak pernah dipakai untuk menyetel kamus atau aturan.
 
 **Kelengkapan kamus** (sudah terukur, kamus beku v2): 31,91% entri (3.098 dari 9.710) tidak
 menghasilkan entitas. Per sumber: Mendeley 29,38%, Jobstreet 38,49%, workbook-Jobstreet 36,39%,
