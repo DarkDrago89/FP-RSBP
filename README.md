@@ -127,6 +127,17 @@ Langkah 5 butuh `data/processed/entry_predictions.csv` dari tahap ekstraksi. Has
 bagi-verifikasi`, `pemetaan_anotasi.py sampel-kedua`, dan `lembar_excel.py ke-excel`; ketiganya
 tidak menimpa lembar yang sudah ada tanpa `--force`.
 
+## Merakit laporan
+
+Draf bab ada di `docs/laporan/` (satu berkas per bab dan per anggota). Gabungkan menjadi satu berkas
+untuk penyuntingan akhir dengan:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\rakit_laporan.py
+```
+
+Hasilnya `docs/laporan/laporan-lengkap.md`. Sunting draf babnya, lalu rakit ulang.
+
 Kamus kurasi ada di `resource/dictionaries/` (domain, technology, skill, jobrole).
 Kueri inferensi bernama ada di `cypher/10-inferensi.cypher` dan dapat ditempel ke Neo4j Browser.
 `data/processed/` dan `reports/` dapat dibuat ulang dan diabaikan Git; `data/annotation/` tidak.
