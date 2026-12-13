@@ -92,15 +92,27 @@ yang sebenarnya. Mitigasinya: anotasi dikerjakan tanpa melihat prediksi sistem, 
 (peran pada entri tanpa judul) disamakan ke pedoman sebelum dihitung, dan split test tidak pernah
 dipakai untuk menyetel aturan.
 
-## Sisa tugas (dibagi rata)
+## Status akhir per tahapan (13 Des 2026)
 
-| Anggota | Verifikasi label | Analisis galat (setelah skor keluar) | Laporan |
-| --- | --- | --- | --- |
-| Agil | 54 baris | entitas domain Data Analytics, Business Analysis, Project Management, Professional Skills | subbab irisan + tabel skor dan kesepakatan |
-| Andie | 57 baris | entitas domain Backend, Frontend, UI/UX Design | subbab irisan + subbab R1 |
-| Pradipta | 57 baris | entitas domain Data Engineering, Machine Learning & AI, Database | subbab irisan + subbab R5 |
-| Hisyam | 57 baris | entitas domain DevOps, Cloud, Networking, Cybersecurity, IT Support | subbab irisan + subbab R2 |
-| Maulana | 56 baris | entitas domain Programming Language, Mobile, QA, Enterprise, Software Development | subbab irisan + subbab R4 + rekap kewajaran |
+Setiap anggota mengerjakan bagian yang sama di setiap tahapan: dua butir akuisisi, dua butir
+representasi, tiga butir validasi, satu butir inferensi, dua butir penjelasan, dan satu butir
+laporan (rinciannya di `docs/tugas/`). Semua butir sudah selesai.
+
+| Tahapan | Agil | Andie | Pradipta | Hisyam | Maulana |
+| --- | --- | --- | --- | --- | --- |
+| Knowledge acquisition | ✓ 30 evidence + kamus Data & Bisnis | ✓ 30 evidence + kamus Web & Desain | ✓ 30 evidence + kamus Data Eng & AI | ✓ 30 evidence + kamus Infrastruktur | ✓ 30 evidence + kamus Rekayasa PL |
+| Knowledge representation | ✓ 4 peran + R3 Skill inti | ✓ 5 peran + R1 Pewarisan domain | ✓ 4 peran + R5 Penetapan JobRole | ✓ 5 peran + R2 Teknologi implisit | ✓ 5 peran + R4 Skill pelengkap |
+| Knowledge validation | ✓ kueri uji, verifikasi 54 baris, analisis 60 galat | ✓ kueri uji, verifikasi 57 baris, analisis 43 galat | ✓ kueri uji, verifikasi 57 baris, analisis 29 galat | ✓ kueri uji, verifikasi 57 baris, analisis 49 galat | ✓ kueri uji, verifikasi 56 baris, analisis 61 galat |
+| Inferencing | ✓ semua aturan untuk peran irisan + R3 untuk semua peran | ✓ … + R1 untuk semua peran | ✓ … + R5 untuk semua peran | ✓ … + R2 untuk semua peran | ✓ … + R4 untuk semua peran |
+| Explanation & justification | ✓ `rsbp explain` + gambar Neo4j | ✓ `rsbp explain` + gambar Neo4j | ✓ `rsbp explain` + gambar Neo4j | ✓ `rsbp explain` + gambar Neo4j | ✓ `rsbp explain` + gambar Neo4j |
+| Laporan | ✓ subbab irisan, R3, validasi, 3.2–3.8 | ✓ subbab irisan, R1, validasi, skema 3.4 | ✓ subbab irisan, R5, validasi | ✓ subbab irisan, R2, validasi | ✓ subbab irisan, R4, validasi, hasil jaringan |
+| Tanggung jawab lintas | ✓ koordinator evaluasi | ✓ gerbang `check-taxonomy` | ✓ pembekuan kamus + ekstraksi | ✓ impor Neo4j + kueri uji semua | ✓ analisis jaringan + kewajaran |
+
+Kueri uji: 113/113 lolos di Neo4j. Verifikasi label dibagi rata (54–57 baris per orang). Analisis
+galat mengikuti domain milik masing-masing, sehingga jumlahnya bergantung pada seberapa sering domain
+itu muncul di sampel (29–61 galat); jenis pekerjaannya sama untuk setiap anggota. Keputusan
+penempatan domain Andie (Database di bawah Data & AI, CMS di bawah Backend, Office Tool di bawah
+Professional Skills) dipakai di kamus beku v2.
 
 ## Aturan bersama (tetap berlaku)
 

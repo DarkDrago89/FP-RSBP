@@ -26,8 +26,8 @@ Kamu punya andil di **setiap tahap**. Centang setiap butir saat selesai.
 | Selesai | Tugas | Tenggat |
 | :---: | --- | --- |
 | ☑ | Kasus uji: tulis kueri uji untuk **setiap peran irisanmu** di `data/annotation/kueri_uji_inferensi.csv` (minimal 2 positif dan 1 negatif per peran), dengan jawaban yang ditetapkan sebelum aturan dijalankan. | Min 13 Des 12.00 → Hisyam |
-| ☐ | Verifikasi pemetaan label (menggantikan anotasi silang 5 × 40, perlakuan 33): isi kolom `cek` di `data/annotation/verifikasi/verifikasi_Maulana.csv` (skill, 56 baris) dengan `ok` atau keputusan pengganti, lihat `docs/evaluasi/pemetaan-label.md`. | Sen 14 Des pagi → Agil |
-| ☐ | Analisis galat untuk entitas domain milikmu dari `reports/evaluation/errors.csv`. | Sen 14 Des 09.00 |
+| ☑ | Verifikasi pemetaan label (menggantikan anotasi silang 5 × 40, perlakuan 33): isi kolom `cek` di `data/annotation/verifikasi/verifikasi_Maulana.csv` (skill, 56 baris) dengan `ok` atau keputusan pengganti, lihat `docs/evaluasi/pemetaan-label.md`. | Sen 14 Des pagi → Agil |
+| ☑ | Analisis galat untuk entitas domain milikmu dari `reports/evaluation/errors.csv`. | Sen 14 Des 09.00 |
 
 ## Inferencing
 
@@ -48,23 +48,22 @@ Kamu punya andil di **setiap tahap**. Centang setiap butir saat selesai.
 | :---: | --- | --- |
 | ☑ | Subbab profil kebutuhan peran irisanmu, subbab aturan milikmu (representasi, validasi, contoh penjelasan), dan subbab tanggung jawab lintasmu. | Draf Min 13 Des 23.00, final Sen 14 Des pagi |
 
-## Status 12 Des 2026
+## Status akhir
 
-Butir bertanda ☑ dikerjakan pada 12 Des (catatan perlakuan 29). Hasilnya:
+Butir bertanda ☑ sudah dikerjakan (12–13 Des 2026). Hasilnya:
 
 | Tahap | Hasil |
 | --- | --- |
 | Knowledge acquisition | Tinjauan 30 evidence dan perubahan kamus domain milik: `docs/review/tinjauan-evidence-irisan.md`, `data/annotation/tinjauan_evidence/sampel_evidence_irisan.csv`, `scripts/perubahan_kamus_irisan.py` |
 | Knowledge representation | Tinjauan peran dan subpohon domain (gerbang `check-taxonomy` lolos), aturan milik: `docs/review/tinjauan-aturan-inferensi.md` |
-| Knowledge validation | Kueri uji untuk setiap peran irisan di `data/annotation/kueri_uji_inferensi.csv` (113/113 lolos di Neo4j) |
+| Knowledge validation | Kueri uji untuk setiap peran irisan di `data/annotation/kueri_uji_inferensi.csv` (113/113 lolos di Neo4j); verifikasi 56 baris pemetaan label (skill); analisis galat 61 galat entitas domain milik (`data/annotation/analisis_galat.csv`) |
 | Inferencing | Semua aturan untuk peran irisan dan aturan milik untuk semua peran, beserta kesimpulan yang ditandai janggal: `docs/laporan/irisan/5-maulana.md` bagian 1–3 |
 | Explanation & justification | Penjelasan per peran (ringkasan + entitas dengan aturan berbeda, termasuk negatif), gambar jalur dari Neo4j, dan tafsir sentralitas/komunitas: `docs/laporan/irisan/5-maulana.md` bagian 4–6 |
-| Laporan | Draf subbab: `docs/laporan/bab-irisan-maulana.md` (angka skor menyusul setelah evaluasi) |
+| Laporan | Draf subbab: `docs/laporan/bab-irisan-maulana.md` dan subbab validasi (verifikasi label, analisis galat) |
 | Tanggung jawab lintas | `rsbp network --write-neo4j` dan `scripts/visualisasi_neo4j.py` dijalankan ulang pada graf beku; bab jaringan diperbarui. |
 | Perbaikan R4 (efek AJAX) | Skor pelengkap kini jumlah NPMI lima pemicu terkuat; perbandingan 8 cara penilaian di `docs/review/tinjauan-aturan-inferensi.md`, catatan perlakuan 30 |
 
-Belum selesai: **anotasi silang** (harus diisi sendiri oleh anggota, label gold tidak boleh dibuat mesin) dan
-**analisis galat** (menunggu `reports/evaluation/errors.csv` dari skor anotasi).
+Status 13 Des 2026: **semua butir selesai.** Verifikasi 56 baris dan analisis 61 galat sudah masuk label emas dan bab evaluasi.
 
 ## Rujukan teknis
 
