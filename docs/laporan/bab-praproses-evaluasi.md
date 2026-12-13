@@ -142,8 +142,9 @@ Interval bootstrap 95% micro-F1: [ISI SETELAH ANOTASI].
 | --- | ---: | ---: | ---: |
 | Sebelum adjudikasi | [ISI] | [ISI] | [ISI] |
 
-**Kelengkapan kamus** (sudah terukur): 32,4% entri tidak menghasilkan entitas. Per sumber:
-Mendeley 30,4%, Jobstreet 39,2%, workbook-Jobstreet 36,7%, sedangkan daftar tag 0–2%. Entri
+**Kelengkapan kamus** (sudah terukur, kamus beku v2): 31,91% entri (3.098 dari 9.710) tidak
+menghasilkan entitas. Per sumber: Mendeley 29,38%, Jobstreet 38,49%, workbook-Jobstreet 36,39%,
+sedangkan daftar tag 0–2%. Entri
 tanpa entitas didominasi kualifikasi pendidikan, deskripsi perusahaan, dan tanggung jawab umum,
 sehingga tidak otomatis berarti kegagalan ekstraksi.
 
