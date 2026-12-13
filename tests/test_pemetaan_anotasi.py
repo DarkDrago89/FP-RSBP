@@ -127,5 +127,68 @@ class BuildApplyTest(unittest.TestCase):
         self.assertEqual(rows["E2"]["gold_role"], "Network & System Administrator")
 
 
+class VerificationTest(unittest.TestCase):
+    """Usulan yang belum dicek dibagi ke anggota, lalu hasil cek ditulis kembali ke lembar pemetaan."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.mapping, self.dir = base / "pemetaan.csv", base / "verifikasi"
+        pending = "diisi Claude, perlu diverifikasi"
+        rows = [{"jenis": "technology", "label_asli": "Python", "keputusan": "Python", "catatan_keputusan": ""},
+                {"jenis": "technology", "label_asli": "RDBMS", "keputusan": "BUANG",
+                 "catatan_keputusan": pending + ": kategori"},
+                {"jenis": "role", "label_asli": "Pengembang Java", "keputusan": "Backend Developer",
+                 "catatan_keputusan": pending}]
+        rows += [{"jenis": "skill", "label_asli": f"label {i}", "keputusan": "Komunikasi",
+                  "catatan_keputusan": pending} for i in range(5)]
+        _write(self.mapping, pemetaan.MAPPING_FIELDS, [{f: r.get(f, "") for f in pemetaan.MAPPING_FIELDS}
+                                                       for r in rows])
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _fill(self, name, values):
+        path = self.dir / f"verifikasi_{name}.csv"
+        rows = _read(path)
+        for row, value in zip(rows, values):
+            row["cek"] = value
+        _write(path, pemetaan.VERIFY_FIELDS, rows)
+
+    def test_split_skips_already_decided_rows_and_covers_every_pending_one(self):
+        result = pemetaan.split_verification(self.mapping, self.dir, doc_path=None)
+        self.assertEqual(result["per_anggota"], {"Agil": 2, "Andie": 2, "Pradipta": 2, "Hisyam": 1, "Maulana": 0})
+        agil = _read(self.dir / "verifikasi_Agil.csv")
+        self.assertEqual([r["label_asli"] for r in agil], ["RDBMS", "Pengembang Java"])
+        self.assertEqual(agil[0]["alasan"], "kategori")
+
+    def test_merge_refuses_empty_or_invalid_and_writes_nothing(self):
+        pemetaan.split_verification(self.mapping, self.dir, doc_path=None)
+        before = self.mapping.read_bytes()
+        result = pemetaan.merge_verification(self.mapping, self.dir, VOCAB)
+        self.assertFalse(result["ok"])
+        for name in ("Agil", "Andie", "Pradipta", "Hisyam"):
+            self._fill(name, ["ok", "ok"])
+        self._fill("Andie", ["Bukan Nama Baku", "ok"])
+        result = pemetaan.merge_verification(self.mapping, self.dir, VOCAB)
+        self.assertFalse(result["ok"])
+        self.assertTrue(any("Bukan Nama Baku" in p for p in result["problems"]))
+        self.assertEqual(self.mapping.read_bytes(), before)
+
+    def test_merge_records_who_verified_and_what_changed(self):
+        pemetaan.split_verification(self.mapping, self.dir, doc_path=None)
+        self._fill("Agil", ["BARU", "ok"])
+        for name in ("Andie", "Pradipta", "Hisyam"):
+            self._fill(name, ["ok", "ok"])
+        result = pemetaan.merge_verification(self.mapping, self.dir, VOCAB)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual((result["diverifikasi"], result["diubah"]), (7, 1))
+        rows = {r["label_asli"]: r for r in _read(self.mapping)}
+        self.assertEqual(rows["RDBMS"]["keputusan"], "BARU")
+        self.assertEqual(rows["RDBMS"]["catatan_keputusan"], "diubah Agil (usulan: BUANG)")
+        self.assertEqual(rows["Pengembang Java"]["catatan_keputusan"], "diverifikasi Agil")
+        self.assertEqual(rows["Python"]["catatan_keputusan"], "")
+
+
 if __name__ == "__main__":
     unittest.main()

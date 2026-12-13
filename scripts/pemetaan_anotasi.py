@@ -6,6 +6,9 @@ nama baku, ``BARU`` (entitas benar tetapi tidak ada di kamus), atau ``BUANG``.
 
     python scripts\\pemetaan_anotasi.py buat       # buat lembar pemetaan + lembar cek peran
     python scripts\\pemetaan_anotasi.py terapkan   # lembar terisi -> data\\annotation\\anotasi_final.csv
+    python scripts\\pemetaan_anotasi.py bagi-verifikasi    # usulan belum dicek -> lembar per anggota
+    python scripts\\pemetaan_anotasi.py gabung-verifikasi  # lembar per anggota terisi -> lembar pemetaan
+    python scripts\\pemetaan_anotasi.py sampel-kedua       # 20 entri kosong untuk anotator kedua
 
 Usulan di lembar hanya hasil pencocokan string atas LABEL ANGGOTA (bukan atas teks lowongan dan
 bukan prediksi sistem): nama/alias kamus yang persis sama diisi otomatis, sisanya diberi kandidat
@@ -298,14 +301,145 @@ def apply(source: Path = SOURCE, mapping_path: Path = MAPPING, role_path: Path =
     return {"ok": True, "rows": len(out), "output": str(out_path), **dict(stats)}
 
 
+VERIFY_DIR = ANNOTATION / "verifikasi"
+VERIFY_DOC = Path("docs/evaluasi/verifikasi-pemetaan.md")
+VERIFY_FIELDS = ["no", "jenis", "label_asli", "jumlah", "contoh_entri", "usulan", "kandidat_lain", "alasan",
+                 "cek", "catatan"]
+PENDING = "diisi Claude"
+# Satu orang memegang teknologi + peran; skill dibagi rata dan berurutan per usulan, supaya label
+# yang diputuskan sama (mis. semua BUANG) diperiksa orang yang sama dan keputusannya konsisten.
+VERIFIER_OTHER = "Agil"
+VERIFIERS_SKILL = ["Andie", "Pradipta", "Hisyam", "Maulana"]
+SECOND_SAMPLE = ANNOTATION / "anotasi_kedua.csv"
+
+
+def split_verification(mapping_path: Path = MAPPING, out_dir: Path = VERIFY_DIR,
+                       doc_path: Path | None = VERIFY_DOC) -> dict:
+    """Bagi baris yang belum diverifikasi ke lembar per anggota (+ satu dokumen Markdown untuk dibaca)."""
+    pending = [row for row in _read(mapping_path) if row["catatan_keputusan"].startswith(PENDING)]
+    other = [row for row in pending if row["jenis"] != "skill"]
+    skills = sorted((row for row in pending if row["jenis"] == "skill"),
+                    key=lambda r: (r["keputusan"].casefold(), r["label_asli"].casefold()))
+    size = -(-len(skills) // len(VERIFIERS_SKILL))
+    plan = {VERIFIER_OTHER: other}
+    plan.update({name: skills[i * size:(i + 1) * size] for i, name in enumerate(VERIFIERS_SKILL)})
+    sheets = {}
+    for name, rows in plan.items():
+        sheets[name] = [{"no": i, "jenis": row["jenis"], "label_asli": row["label_asli"], "jumlah": row["jumlah"],
+                         "contoh_entri": row["contoh_entri"], "usulan": row["keputusan"],
+                         "kandidat_lain": row["kandidat_lain"],
+                         "alasan": row["catatan_keputusan"].partition(":")[2].strip(), "cek": "", "catatan": ""}
+                        for i, row in enumerate(rows, 1)]
+        _write(out_dir / f"verifikasi_{name}.csv", VERIFY_FIELDS, sheets[name])
+    if doc_path is not None:
+        doc_path.parent.mkdir(parents=True, exist_ok=True)
+        doc_path.write_text(_verification_markdown(sheets), encoding="utf-8")
+    return {"per_anggota": {name: len(rows) for name, rows in sheets.items()}, "folder": str(out_dir),
+            "dokumen": str(doc_path) if doc_path else None}
+
+
+def _cell(value: str) -> str:
+    return value.replace("|", "\\|").replace("\n", " ") or "–"
+
+
+def _verification_markdown(sheets: dict) -> str:
+    lines = ["# Daftar verifikasi pemetaan label", "",
+             "Isi kolom `cek` di `data/annotation/verifikasi/verifikasi_<Nama>.csv`: tulis `ok` bila usulan",
+             "benar, atau tulis keputusan pengganti (nama baku dari kamus, `BARU`, `BARU: nama`, `BUANG`, atau",
+             "`Unknown` untuk peran). Panduan lengkap: `docs/evaluasi/pemetaan-label.md`.", "",
+             "| Anggota | Jumlah baris |", "| --- | ---: |"]
+    lines += [f"| {name} | {len(rows)} |" for name, rows in sheets.items()]
+    for name, rows in sheets.items():
+        lines += ["", f"## {name} ({len(rows)} baris)", "",
+                  "| No | Jenis | Label asli | Usulan | Alasan / kandidat lain |", "| ---: | --- | --- | --- | --- |"]
+        for row in rows:
+            note = "; ".join(part for part in (row["alasan"], row["kandidat_lain"] and
+                                                f"kandidat: {row['kandidat_lain']}") if part)
+            lines.append(f"| {row['no']} | {row['jenis']} | {_cell(row['label_asli'])} | **{_cell(row['usulan'])}** "
+                         f"| {_cell(note)} |")
+    return "\n".join(lines) + "\n"
+
+
+def merge_verification(mapping_path: Path = MAPPING, sheet_dir: Path = VERIFY_DIR,
+                       vocab: Vocabulary | None = None) -> dict:
+    """Tulis hasil cek anggota kembali ke lembar pemetaan. Tidak menulis apa pun bila ada yang kosong/salah."""
+    vocab = vocab or Vocabulary()
+    mapping = _read(mapping_path)
+    index = {(row["jenis"], row["label_asli"]): row for row in mapping}
+    problems, updates = [], {}
+    for name in [VERIFIER_OTHER] + VERIFIERS_SKILL:
+        path = sheet_dir / f"verifikasi_{name}.csv"
+        if not path.exists():
+            problems.append(f"{path.name} tidak ada")
+            continue
+        for row in _read(path):
+            key, value = (row["jenis"], row["label_asli"]), row["cek"].strip()
+            where = f"{path.name} no {row['no']} ({row['label_asli']!r})"
+            if key not in index:
+                problems.append(f"{where}: label tidak ada di lembar pemetaan")
+            elif not value:
+                problems.append(f"{where}: kolom cek kosong")
+            elif value.casefold() == "ok":
+                updates[key] = (row["usulan"], f"diverifikasi {name}")
+            else:
+                error = _decision(vocab, row["jenis"], value)[2]
+                if error:
+                    problems.append(f"{where}: {error}")
+                else:
+                    updates[key] = (value, f"diubah {name} (usulan: {row['usulan']})")
+    missing = [f"{k[0]} {k[1]!r}" for k, row in index.items()
+               if row["catatan_keputusan"].startswith(PENDING) and k not in updates]
+    if missing and not problems:
+        problems.append(f"{len(missing)} baris belum ada di lembar mana pun, mis. {missing[:3]}")
+    if problems:
+        return {"ok": False, "problems": problems}
+    for key, (decision, note) in updates.items():
+        index[key]["keputusan"], index[key]["catatan_keputusan"] = decision, note
+    _write(mapping_path, MAPPING_FIELDS, mapping)
+    changed = Counter(note.split()[1] for _, note in updates.values() if note.startswith("diubah"))
+    return {"ok": True, "diverifikasi": len(updates), "diubah": sum(changed.values()),
+            "diubah_per_anggota": dict(changed), "lembar": str(mapping_path)}
+
+
+def second_sample(template_path: Path = ANNOTATION / "anotasi_template.csv",
+                  split_path: Path = ANNOTATION / "split.csv", out_path: Path = SECOND_SAMPLE,
+                  per_stratum: int = 5, seed: int = 42) -> dict:
+    """20 entri (5 per split x korpus) untuk dilabeli ulang oleh anotator kedua, kolom label kosong."""
+    import random
+
+    corpus = {row["entry_id"]: (row["split"], row["corpus"]) for row in _read(split_path)}
+    template = {row["entry_id"]: row for row in _read(template_path)}
+    rng = random.Random(seed)
+    chosen = []
+    for stratum in sorted(set(corpus.values())):
+        ids = sorted(e for e, s in corpus.items() if s == stratum)
+        chosen += rng.sample(ids, per_stratum)
+    rows = [{**{f: template[e].get(f, "") for f in FIELDS}, "gold_technology": "", "gold_skill": "",
+             "gold_role": "", "catatan": ""} for e in sorted(chosen)]
+    _write(out_path, FIELDS, rows)
+    return {"entri": len(rows), "per_strata": per_stratum, "seed": seed, "output": str(out_path)}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("perintah", choices=["buat", "terapkan"])
+    parser.add_argument("perintah", choices=["buat", "terapkan", "bagi-verifikasi", "gabung-verifikasi",
+                                             "sampel-kedua"])
+    parser.add_argument("--force", action="store_true", help="Timpa lembar verifikasi/sampel yang sudah ada")
     parser.add_argument("--sumber", type=Path, default=SOURCE)
     parser.add_argument("--keluaran", type=Path, default=OUTPUT)
     args = parser.parse_args()
+    guarded = {"bagi-verifikasi": VERIFY_DIR, "sampel-kedua": SECOND_SAMPLE}
+    if args.perintah in guarded and guarded[args.perintah].exists() and not args.force:
+        raise SystemExit(f"{guarded[args.perintah]} sudah ada; lembar yang mungkin sudah diisi tidak ditimpa "
+                         "tanpa --force.")
     if args.perintah == "buat":
         result = build(args.sumber)
+    elif args.perintah == "bagi-verifikasi":
+        result = split_verification()
+    elif args.perintah == "gabung-verifikasi":
+        result = merge_verification()
+    elif args.perintah == "sampel-kedua":
+        result = second_sample()
     else:
         result = apply(args.sumber, out_path=args.keluaran)
         if result["ok"]:
