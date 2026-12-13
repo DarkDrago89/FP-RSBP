@@ -36,6 +36,10 @@ Kasus negatif: T12, T13, T15, T17, T21, T43, T46, T49.
   Kalimat bukti (`MEN-S0102`, primer): “Deployment menggunakan **Docker** AWS Ecosystem”
 - *Mengapa Mercurial (Technology) terkait peran DevOps Engineer?* R2 Teknologi implisit ✓: Mercurial hanya disimpulkan dari taksonomi (Mercurial → Version Control → DevOps): domainnya dibutuhkan DevOps Engineer, tetapi Mercurial tidak pernah disebut bersama peran ini. Statusnya kandidat, bukan kebutuhan pasti.
 
+## Validasi: verifikasi label dan analisis galat
+
+Hisyam memverifikasi 57 baris pemetaan label (skill) ke nama baku kamus dan menganalisis 49 galat ekstraksi pada entitas domain atau peran miliknya (21 di split uji). Porsi peran yang ditebak dari domain paling besar (11; 10 di antaranya entri primer tanpa judul), misalnya DevOps Engineer yang ditebak dari "CI/CD" atau "Git" dan IT Support Specialist dari "instalasi kabel network". Selebihnya alias yang belum ada (19) dan skill yang tidak disebut eksplisit (14), misalnya Dukungan Teknis (4). Rekap seluruh anggota ada di subbab 3.8.
+
 ## Tanggung jawab lintas: Impor Neo4j
 
 - Impor idempoten (MERGE berdasarkan identitas lalu SET agregat). Impor kedua dengan data sama menghapus 0 relasi basi dan menghasilkan versi sama.

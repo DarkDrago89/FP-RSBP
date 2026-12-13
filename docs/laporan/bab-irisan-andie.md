@@ -31,6 +31,10 @@ Kasus negatif: T04, T06, T09, T38, T39.
 - *Mengapa Kotlin (Technology) terkait peran Mobile Developer?* R1 Pewarisan domain ✓: Kotlin diwarisi ke domain lewat rantai ISA: Kotlin → Mobile Development → Software Development; Kotlin → Programming Language → Software Development
   Kalimat bukti (`MEN-S0112`, primer): “Membantu pengembangan aplikasi Android menggunakan **Kotlin**/Java”
 
+## Validasi: verifikasi label dan analisis galat
+
+Andie memverifikasi 57 baris pemetaan label (skill) ke nama baku kamus dan menganalisis 43 galat ekstraksi pada entitas domain atau peran miliknya (13 di split uji). Hampir semua galat (28 dari 43) adalah skill yang disimpulkan dari teknologi web: Pengembangan Backend dari Node.js atau Laravel, Pengembangan Frontend dari React.js, dan Perancangan API dari REST API atau GraphQL. Tiga galat teknologi bukan masalah kamus: .NET dan Vue.js hanya ada di judul yang tidak dipindai ekstraktor, dan XML terpecah menjadi "XTM L". Rekap seluruh anggota ada di subbab 3.8.
+
 ## Tanggung jawab lintas: Gerbang `check-taxonomy`
 
 - Dijalankan setiap kali kamus berubah dan sebelum impor. Hasil kamus beku v2: 55 domain, 294 teknologi, 90 skill, 23 peran, 1.606 alias, 351 relasi ISA, 0 siklus, dan 0 nama ganda antarlabel.

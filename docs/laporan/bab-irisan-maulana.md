@@ -33,6 +33,10 @@ Pada aturan lama (bobot mentah) T111 dan T112 gagal: Analisis Data dan Pengemban
   Kalimat bukti (`JST-76852754-S12`, tambahan): “strong programming skills in python, including experience with libraries such as pandas, numpy, and **matplotlib**.”
 - *Mengapa Analisis Data (Skill) terkait peran Backend Developer?* R4 Skill pelengkap ✗: Analisis Data tidak masuk 10 pelengkap teratas Backend Developer: bobot co-occurrence-nya dengan kebutuhan kuat peran ini kurang dari 3 atau jumlah NPMI-nya kalah.
 
+## Validasi: verifikasi label dan analisis galat
+
+Maulana memverifikasi 56 baris pemetaan label (skill) ke nama baku kamus dan menganalisis 61 galat ekstraksi pada entitas domain atau peran miliknya (24 di split uji). Alias yang belum ada paling banyak (29), terutama skill umum yang ditulis dengan frasa beragam: Pengembangan Perangkat Lunak, Arsitektur Perangkat Lunak ("Software Design", "Design Patterns"), dan Optimasi Performa Aplikasi ("mengoptimalkan aplikasi"). Lima galat ditandai gold perlu dikoreksi, misalnya Pengembangan Full Stack yang disebut eksplisit tetapi tidak ada di gold. Rekap seluruh anggota ada di subbab 3.8.
+
 ## Tanggung jawab lintas: Analisis jaringan
 
 - Graf Skill/Technology tidak berarah, gabungan: 354 simpul, 10.087 relasi, densitas 0,1614, 6 komunitas Louvain (seed 42), modularity 0,249. Stabilitas antar-seed 0–9: rata-rata kesepakatan pasangan 0,877 (minimum 0,775).

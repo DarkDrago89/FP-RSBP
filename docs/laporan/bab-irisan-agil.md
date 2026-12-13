@@ -30,10 +30,13 @@ Kasus negatif: T23, T28, T52, T57, T68.
   Kalimat bukti (`GLI-799667ce-T`, tambahan): “['Perangkat Lunak **Visualisasi Data**', 'Google Sheets', 'Manajemen Database Sql Server', 'Microsoft Excel', 'Power BI']”
 - *Mengapa Debugging (Skill) terkait peran Data Analyst?* R3 Skill inti ✗: Debugging bukan skill inti Data Analyst: frekuensi 0 < 21 dan proporsi 0,0% < 5,0%.
 
+## Validasi: verifikasi label dan analisis galat
+
+Agil memverifikasi 54 baris pemetaan label (teknologi + peran) ke nama baku kamus dan menganalisis 60 galat ekstraksi pada entitas domain atau peran miliknya (24 di split uji). Galat terbanyak berupa skill yang tidak disebut eksplisit (29), terutama soft skill seperti Komunikasi (6) dan Kerja Sama Tim (3) yang disimpulkan dari tugas, serta Visualisasi Data yang disimpulkan dari Power BI atau Tableau. Salah cocok ada 10, misalnya "Data Analyst" tertangkap pada "Cost Data Analyst" yang tugasnya perencanaan anggaran. Rekap seluruh anggota ada di subbab 3.8.
+
 ## Tanggung jawab lintas: Koordinator evaluasi
 
 - Split evaluasi beku: 100 entri (60 dev, 40 test) di `data/annotation/split.csv`; tidak dibuat ulang dan tidak dipakai untuk menyetel kamus atau ambang.
-- Anotasi silang: 5 blok × 20 entri; blok k dianotasi anggota k (A) dan k+1 (B), sehingga setiap anggota mengisi 40 entri (`scripts/anotasi_silang.py bagi/gabung`).
-- Kesepakatan (`eval-agreement`) dan adjudikasi: semua perbedaan A dan B diputuskan bersama, tidak ada yang diputuskan otomatis (`resolve_conflict`).
-- Skor (`eval-score`): precision/recall/F1 per jenis entitas, micro-average, per korpus (primer/tambahan), dan interval kepercayaan bootstrap 95% (1000 ulangan, seed 42, resampling per entri). Tabel bab dibuat `eval-tables`. **Status: menunggu lembar anotasi silang dari kelima anggota**; angka skor belum ada dan tidak boleh ditulis sebelum anotasi selesai.
-
+- Anotasi: tim melabeli 100 entri dengan frasa bebas; 396 label unik dipetakan ke nama baku (115 langsung cocok, 281 diverifikasi kelima anggota, 18 diubah) menjadi label emas `data/annotation/anotasi_final.csv`.
+- Kesepakatan (`eval-agreement`): 20 entri sampel dilabeli ulang oleh anotator kedua; F1 berpasangan technology 0,936, skill 0,641, peran 0,824.
+- Skor (`eval-score`): precision/recall/F1 per jenis entitas, micro-average, per korpus (primer/tambahan), dan interval kepercayaan bootstrap 95% (1000 ulangan, seed 42, resampling per entri). Pada split uji micro-F1 0,685 (CI 0,573–0,757), technology 0,977, skill 0,525; korpus primer saja 0,444. Tabel lengkap di subbab 3.8.

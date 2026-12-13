@@ -37,6 +37,10 @@ Tes unit `tests/test_extract.py` memeriksa urutan prioritas, pola baru, dan kasu
 - *Apa kebutuhan peran Data Engineer, dan mengapa?* R5 Penetapan JobRole ✓: 1002 entri ditetapkan ke Data Engineer: 980 dari judul lowongan, 20 dari domain dominan dari entitas yang ditemukan, 2 dari sebutan peran di kalimat.
 - *Apa kebutuhan peran Database Administrator, dan mengapa?* R5 Penetapan JobRole ✓: 54 entri ditetapkan ke Database Administrator: 43 dari domain dominan dari entitas yang ditemukan, 10 dari judul lowongan, 1 dari sebutan peran di kalimat.
 
+## Validasi: verifikasi label dan analisis galat
+
+Pradipta memverifikasi 57 baris pemetaan label (skill) ke nama baku kamus dan menganalisis 29 galat ekstraksi pada entitas domain atau peran miliknya (10 di split uji). Galat paling sedikit (29) karena domain rekayasa data dan ML jarang muncul di sampel. Penyebab utamanya alias yang belum ada (13), misalnya "Data Operations Engineer" untuk Data Engineer, dan Manajemen Basis Data yang disimpulkan dari SQLite atau PostgreSQL. Rekap seluruh anggota ada di subbab 3.8.
+
 ## Tanggung jawab lintas: Pembekuan kamus dan ekstraksi
 
 - Kamus dibekukan setelah perubahan v2 (`scripts/perubahan_kamus_irisan.py`, idempoten). Versi impor Neo4j yang sesuai adalah `75bd87253a232b1d`.
