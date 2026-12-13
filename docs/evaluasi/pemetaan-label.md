@@ -71,7 +71,11 @@ lembar pemetaan, atau prediksi sistem.
 
 ## Setelah terisi
 
+Lembar dikirim dalam bentuk Excel (`data/annotation/excel/`, dibuat `scripts\lembar_excel.py ke-excel`).
+Simpan berkas yang kembali ke folder itu dengan nama yang sama, lalu jalankan:
+
 ```powershell
+.venv\Scripts\python.exe scripts\lembar_excel.py dari-excel
 .venv\Scripts\python.exe scripts\pemetaan_anotasi.py gabung-verifikasi
 .venv\Scripts\python.exe scripts\pemetaan_anotasi.py terapkan
 .venv\Scripts\python.exe -m rsbp eval-agreement --a data\annotation\anotasi_final.csv --b data\annotation\anotasi_kedua.csv

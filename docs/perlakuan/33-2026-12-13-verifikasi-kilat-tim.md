@@ -17,7 +17,8 @@ sehingga tidak perlu membuka kode.
 | Sampel anotator kedua | `data/annotation/anotasi_kedua.csv`: 20 entri, 5 per split × korpus, seed 42, kolom label kosong |
 | Pesan siap kirim | `docs/evaluasi/pesan-verifikasi-kilat.md` |
 | Panduan | `docs/evaluasi/pemetaan-label.md`: bagian verifikasi kilat dan urutan perintah setelah terisi |
-| Tes | 3 tes baru di `tests/test_pemetaan_anotasi.py` (baris yang sudah diputuskan tidak ikut dibagi; gabung menolak `cek` kosong/salah tanpa menulis apa pun; gabung mencatat siapa yang memverifikasi dan apa yang diubah) |
+| Lembar Excel | `scripts/lembar_excel.py`: `ke-excel` membuat `data/annotation/excel/*.xlsx` (5 verifikasi, anotasi kedua, kewajaran) dengan tab Petunjuk/Isian/Kamus, kolom isian kuning, dan daftar pilihan; `dari-excel` menyalin isian yang kembali ke CSV kerja. Excel hanya alat kirim, jadi alur CSV tidak berubah |
+| Tes | 2 tes Excel (`tests/test_lembar_excel.py`) dan 3 tes baru di `tests/test_pemetaan_anotasi.py` (baris yang sudah diputuskan tidak ikut dibagi; gabung menolak `cek` kosong/salah tanpa menulis apa pun; gabung mencatat siapa yang memverifikasi dan apa yang diubah) |
 
 ## Rancangan
 
