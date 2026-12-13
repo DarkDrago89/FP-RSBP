@@ -8,7 +8,7 @@ Diperbarui 11 Desember 2026 (tenggat akhir Senin 14 Desember) menindaklanjuti ma
 2. **Irisan vertikal.** Ke-23 JobRole dibagi ke lima irisan, dan setiap anggota membawa irisannya melewati kelima aktivitas itu.
 3. **Satu aturan per orang.** Empat aturan inferensi ditambah aturan penetapan JobRole menjadi lima aturan. Pemiliknya mengodekan (representation), menguji (validation), menjalankan (inferencing), dan menjelaskan (explanation) aturan itu.
 4. **Kepemilikan kamus per domain.** Setiap domain level 2 punya satu pemilik, jadi perubahan kamus tidak saling tabrak. Berkas kamus tetap satu dan digabung oleh Pradipta.
-5. **Validasi bersama.** Setiap anggota menulis kasus uji untuk perannya dan melabeli 40 entri anotasi silang (setiap entri dilabeli dua anggota berbeda).
+5. **Validasi bersama.** Setiap anggota menulis kasus uji untuk perannya, memverifikasi seperlima lembar pemetaan label (54–57 baris per orang), dan menganalisis galat untuk domain miliknya.
 6. **Tanggung jawab lintas** (integrator) tetap ada supaya pipeline utuh, tetapi bukan satu-satunya tugas siapa pun.
 
 ## Lima aktivitas rekayasa pengetahuan
@@ -39,7 +39,7 @@ Diperbarui 11 Desember 2026 (tenggat akhir Senin 14 Desember) menindaklanjuti ma
 | --- | --- | --- | --- | --- | --- |
 | **Knowledge acquisition** | Evidence + kamus domain Data Analytics, Business Analysis… | Evidence + kamus domain Backend, Frontend… | Evidence + kamus domain Data Engineering, Machine Learning & AI… | Evidence + kamus domain DevOps, Cloud Computing… | Evidence + kamus domain Programming Language, Mobile Development… |
 | **Knowledge representation** | Definisi 4 peran, subpohon domain, **R3 Skill inti** dikodekan | Definisi 5 peran, subpohon domain, **R1 Pewarisan domain** dikodekan | Definisi 4 peran, subpohon domain, **R5 Penetapan JobRole** dikodekan | Definisi 5 peran, subpohon domain, **R2 Teknologi implisit** dikodekan | Definisi 5 peran, subpohon domain, **R4 Skill pelengkap** dikodekan |
-| **Knowledge validation** | Kueri uji per peran, anotasi silang 40 entri, analisis galat | Kueri uji per peran, anotasi silang 40 entri, analisis galat | Kueri uji per peran, anotasi silang 40 entri, analisis galat | Kueri uji per peran, anotasi silang 40 entri, analisis galat | Kueri uji per peran, anotasi silang 40 entri, analisis galat |
+| **Knowledge validation** | Kueri uji per peran, verifikasi label (54 baris), analisis galat | Kueri uji per peran, verifikasi label (57 baris), analisis galat | Kueri uji per peran, verifikasi label (57 baris), analisis galat | Kueri uji per peran, verifikasi label (57 baris), analisis galat | Kueri uji per peran, verifikasi label (56 baris), analisis galat |
 | **Inferencing** | Semua aturan untuk peran irisan + aturan milik untuk semua peran | Semua aturan untuk peran irisan + aturan milik untuk semua peran | Semua aturan untuk peran irisan + aturan milik untuk semua peran | Semua aturan untuk peran irisan + aturan milik untuk semua peran | Semua aturan untuk peran irisan + aturan milik untuk semua peran |
 | **Explanation & justification** | `rsbp explain` untuk peran irisan: jalur penalaran + kalimat bukti, gambar Neo4j | `rsbp explain` untuk peran irisan: jalur penalaran + kalimat bukti, gambar Neo4j | `rsbp explain` untuk peran irisan: jalur penalaran + kalimat bukti, gambar Neo4j | `rsbp explain` untuk peran irisan: jalur penalaran + kalimat bukti, gambar Neo4j | `rsbp explain` untuk peran irisan: jalur penalaran + kalimat bukti, gambar Neo4j |
 | **Laporan** | Subbab irisan + subbab aturan milik | Subbab irisan + subbab aturan milik | Subbab irisan + subbab aturan milik | Subbab irisan + subbab aturan milik | Subbab irisan + subbab aturan milik |
@@ -48,7 +48,7 @@ Diperbarui 11 Desember 2026 (tenggat akhir Senin 14 Desember) menindaklanjuti ma
 
 | Anggota | Tanggung jawab |
 | --- | --- |
-| Agil | Koordinator evaluasi: split beku, anotasi silang (`scripts/anotasi_silang.py`), `eval-agreement`, adjudikasi, `eval-score`. |
+| Agil | Koordinator evaluasi: split beku, lembar verifikasi label, anotasi kedua 20 entri, `eval-agreement`, `eval-score`. |
 | Andie | Penjaga taksonomi: `rsbp check-taxonomy` wajib hijau sebelum kamus dibekukan. |
 | Pradipta | Penggabung dan pembeku kamus (`kamus-v2-final`) serta ekstraksi final. |
 | Hisyam | Neo4j: impor final, cek keutuhan, menjalankan kueri uji semua anggota. |
@@ -60,32 +60,47 @@ Diperbarui 11 Desember 2026 (tenggat akhir Senin 14 Desember) menindaklanjuti ma
 | --- | --- | --- | --- |
 | Jum 11 Des (malam) | Persiapan + mulai akuisisi | Gabungkan hasil folder FP, FP-Andie, dan FP-Maulana ke repo `FP-RSBP`; bagikan dokumen dan lembar anotasi; mulai tinjau evidence | Agil → semua |
 | Sab 12 Des s.d. 12.00 | Acquisition + representasi peran | Tinjauan evidence, usulan kamus domain milik, tinjauan definisi peran | Semua → Pradipta |
-| Sab 12 Des siang–malam | Representasi (draf aturan) + validasi (anotasi) | Definisi, parameter, dan Cypher aturan milik; mulai mengisi 40 entri anotasi; lembar kewajaran dikirim ke penilai | Semua |
+| Sab 12 Des siang–malam | Representasi (draf aturan) + validasi (anotasi) | Definisi, parameter, dan Cypher aturan milik; anotasi 100 entri split oleh tim; lembar kewajaran dikirim ke penilai | Semua |
 | Sab 12 Des 20.00 | Pembekuan | `kamus-v2-final` + ekstraksi (Pradipta), `check-taxonomy` (Andie), impor Neo4j final (Hisyam) | Semua |
-| Min 13 Des s.d. 12.00 | Representasi final + validasi | Aturan milik dan kueri uji per peran; lembar anotasi 40 entri | Kueri → Hisyam; anotasi → Agil |
-| Min 13 Des 13.00–21.00 | Inferencing + explanation + skor | Kueri uji semua (Hisyam), jaringan final (Maulana), gambar per peran (semua), kesepakatan + adjudikasi daring + skor (Agil) | Semua |
+| Min 13 Des s.d. 12.00 | Representasi final + validasi | Aturan milik dan kueri uji per peran; lembar verifikasi label (54–57 baris per orang) | Kueri → Hisyam; verifikasi → Agil |
+| Min 13 Des 13.00–21.00 | Inferencing + explanation + skor | Kueri uji semua (Hisyam), jaringan final (Maulana), gambar per peran (semua), kesepakatan + skor (Agil) | Semua |
 | Min 13 Des 23.00 | Draf laporan | Subbab irisan dan aturan masuk ke dokumen laporan | Semua → Agil |
 | Sen 14 Des pagi | Finalisasi + pengumpulan | Analisis galat, hasil kewajaran (bila penilai sudah menjawab), penyuntingan akhir, pengumpulan | Semua |
 
 **Tenggat akhir: Senin 14 Desember 2026.** Pembentukan rule dimulai Sabtu sebagai draf. Definisi, parameter, dan Cypher tidak bergantung pada kamus beku. Hanya jawaban kueri uji yang menunggu kamus final (Sabtu 20.00).
 
-## Anotasi silang
+## Verifikasi label (pengganti anotasi silang, 13 Des)
 
-`scripts/anotasi_silang.py bagi` membagi 100 entri split ke 5 blok @20 entri (stratifikasi split × korpus, seed 42: setiap blok 12 dev + 8 test). Blok k dilabeli anggota k sebagai A dan anggota k+1 sebagai B:
+Tim menganotasi 100 entri split dengan label bebas. Supaya bisa dinilai, setiap label dipetakan ke
+nama baku kamus, lalu usulan pemetaan itu diverifikasi. Barisnya dibagi rata ke lima anggota (skill
+diurutkan per usulan sebelum dibagi, jadi keputusan yang sama diperiksa orang yang sama):
 
-| Blok | Anotator A | Anotator B |
-| ---: | --- | --- |
-| 1 | Agil | Andie |
-| 2 | Andie | Pradipta |
-| 3 | Pradipta | Hisyam |
-| 4 | Hisyam | Maulana |
-| 5 | Maulana | Agil |
+| Anggota | Lembar | Isi | Baris |
+| --- | --- | --- | ---: |
+| Agil | `verifikasi_Agil.xlsx` | teknologi + peran | 54 |
+| Andie | `verifikasi_Andie.xlsx` | skill | 57 |
+| Pradipta | `verifikasi_Pradipta.xlsx` | skill | 57 |
+| Hisyam | `verifikasi_Hisyam.xlsx` | skill | 57 |
+| Maulana | `verifikasi_Maulana.xlsx` | skill | 56 |
 
-Lembar per anggota ada di `data/annotation/anotasi_silang/anotasi_<Nama>.csv`. Setelah semua terisi, `python scripts\anotasi_silang.py gabung` membentuk ulang `anotasi_A.csv` dan `anotasi_B.csv` untuk alat evaluasi yang sudah ada. Skrip menolak bila ada entri yang hilang atau dilabeli orang yang salah.
+Kesepakatan antar-anotator dihitung dari 20 entri sampel (5 per split × korpus, seed 42) yang
+dilabeli ulang oleh Agil (`data/annotation/anotasi_kedua.csv`).
 
-**Keterbatasan yang harus dilaporkan.** Pada pembagian v2, semua anotator juga ikut menyusun aturan. Mitigasinya: anotasi dikerjakan tanpa melihat prediksi sistem, setiap entri punya dua anotator berbeda, perbedaan diselesaikan lewat adjudikasi, dan split test tidak pernah dipakai untuk menyetel aturan.
+**Keterbatasan yang harus dilaporkan.** Anotasi utama dilakukan sekali per entri, dan anotator
+kedua juga ikut anotasi awal serta menyusun aturan, jadi kesepakatan bisa sedikit lebih tinggi dari
+yang sebenarnya. Mitigasinya: anotasi dikerjakan tanpa melihat prediksi sistem, perbedaan aturan
+(peran pada entri tanpa judul) disamakan ke pedoman sebelum dihitung, dan split test tidak pernah
+dipakai untuk menyetel aturan.
 
-Bila lembar lama `anotasi_A.csv` (Andie) atau `anotasi_B.csv` (Maulana) sudah terlanjur diisi, pemiliknya boleh menyalin labelnya sendiri untuk entri di blok yang sekarang menjadi bagiannya.
+## Sisa tugas (dibagi rata)
+
+| Anggota | Verifikasi label | Analisis galat (setelah skor keluar) | Laporan |
+| --- | --- | --- | --- |
+| Agil | 54 baris | entitas domain Data Analytics, Business Analysis, Project Management, Professional Skills | subbab irisan + tabel skor dan kesepakatan |
+| Andie | 57 baris | entitas domain Backend, Frontend, UI/UX Design | subbab irisan + subbab R1 |
+| Pradipta | 57 baris | entitas domain Data Engineering, Machine Learning & AI, Database | subbab irisan + subbab R5 |
+| Hisyam | 57 baris | entitas domain DevOps, Cloud, Networking, Cybersecurity, IT Support | subbab irisan + subbab R2 |
+| Maulana | 56 baris | entitas domain Programming Language, Mobile, QA, Enterprise, Software Development | subbab irisan + subbab R4 + rekap kewajaran |
 
 ## Aturan bersama (tetap berlaku)
 
