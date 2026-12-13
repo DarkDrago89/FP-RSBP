@@ -6,7 +6,6 @@ menggunakan Neo4j. Desain awal memakai **Python CLI + Neo4j + NetworkX**.
 - [Analisis proposal dan dataset](docs/analysis/dataset-review.md)
 - [Desain, kontrak graf, dan urutan fitur](docs/plans/2026-11-29-initial-design.md)
 - [Referensi paper dan implementasi yang diunduh](references/README.md)
-- [Skillset proyek](docs/skillset.md)
 - [Hasil pemeriksaan setup](docs/setup-verification.md)
 
 ## Menjalankan Python

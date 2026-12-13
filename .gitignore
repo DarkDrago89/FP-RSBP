@@ -10,3 +10,15 @@ data/processed/
 reports/
 build/
 dist/
+
+# Catatan kerja internal, tutorial, dan panduan cara: tetap di laptop, tidak ikut repo
+docs/tutorial-agil-dari-nol.md
+docs/panduan/
+docs/perlakuan/
+docs/arsip/
+docs/skillset.md
+docs/evaluasi/pemetaan-label.md
+docs/evaluasi/verifikasi-pemetaan.md
+docs/evaluasi/pesan-untuk-anotator.md
+docs/evaluasi/pesan-verifikasi-kilat.md
+docs/evaluasi/runbook-minggu-2.md
