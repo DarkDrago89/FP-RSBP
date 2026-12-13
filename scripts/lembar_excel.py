@@ -244,10 +244,14 @@ def from_excel(in_dir: Path = EXCEL_DIR) -> dict:
             skipped.append(source.name)
             continue
         rows = _sheet_rows(source)
-        _write(target, list(rows[0].keys()), rows)
         filled = {"anotasi_kedua.csv": lambda r: any(r[c] for c in ("gold_technology", "gold_skill", "gold_role")),
                   f"{RATING_OUT}.csv": lambda r: bool(r["wajar (y/t/ragu)"])}.get(target.name, lambda r: bool(r["cek"]))
-        done[str(target)] = f"{sum(map(filled, rows))}/{len(rows)} baris terisi"
+        count = sum(map(filled, rows))
+        if not count:  # lembar yang belum diisi tidak disalin, supaya tidak muncul CSV kosong yang menyesatkan
+            skipped.append(f"{source.name} (belum diisi)")
+            continue
+        _write(target, list(rows[0].keys()), rows)
+        done[str(target)] = f"{count}/{len(rows)} baris terisi"
     return {"ditulis": done, "dilewati": skipped}
 
 
