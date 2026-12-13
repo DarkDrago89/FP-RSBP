@@ -26,7 +26,7 @@ Kamu punya andil di **setiap tahap**. Centang setiap butir saat selesai.
 | Selesai | Tugas | Tenggat |
 | :---: | --- | --- |
 | ☑ | Kasus uji: tulis kueri uji untuk **setiap peran irisanmu** di `data/annotation/kueri_uji_inferensi.csv` (minimal 2 positif dan 1 negatif per peran), dengan jawaban yang ditetapkan sebelum aturan dijalankan. | Min 13 Des 12.00 → Hisyam |
-| ☐ | Anotasi silang: isi `data/annotation/anotasi_silang/anotasi_Andie.csv` (40 entri, 20 sebagai anotator A dan 20 sebagai B) mengikuti `docs/evaluasi/pedoman-anotasi.md`, tanpa melihat prediksi sistem atau lembar anggota lain. | Min 13 Des 12.00 → Agil |
+| ☐ | Verifikasi pemetaan label (menggantikan anotasi silang 5 × 40, perlakuan 33): isi kolom `cek` di `data/annotation/verifikasi/verifikasi_Andie.csv` (skill, 57 baris) dengan `ok` atau keputusan pengganti, lihat `docs/evaluasi/pemetaan-label.md`. | Sen 14 Des pagi → Agil |
 | ☐ | Analisis galat untuk entitas domain milikmu dari `reports/evaluation/errors.csv`. | Sen 14 Des 09.00 |
 
 ## Inferencing

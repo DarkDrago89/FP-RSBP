@@ -38,6 +38,7 @@ Perlakuan berikutnya ditambahkan dengan nomor lanjutan: `NN-YYYY-MM-DD-judul.md`
 | 30 | 12 Des | [Perbaikan efek AJAX pada R4 (NPMI lima pemicu terkuat)](30-2026-12-12-perbaikan-efek-ajax-r4.md) | Selesai |
 | 31 | 12 Des | [Lembar kewajaran dibangun ulang dari graf beku v2](31-2026-12-12-lembar-kewajaran-graf-beku.md) | Selesai; menunggu penilai |
 | 32 | 12 Des | [Lembar pemetaan anotasi bahasa natural ke nama baku](32-2026-12-12-pemetaan-anotasi-bahasa-natural.md) | Usulan terisi; menunggu verifikasi anggota |
+| 33 | 13 Des | [Verifikasi kilat tim: lembar per anggota, anotator kedua 20 entri](33-2026-12-13-verifikasi-kilat-tim.md) | Lembar siap; menunggu anggota |
 
 Dokumen pendukung di luar folder ini: `docs/review/tinjauan-minggu-1.md` (keputusan Minggu 1),
 `docs/evaluasi/runbook-minggu-2.md` (langkah Minggu 2). Dua dokumen Word ada di folder
@@ -45,9 +46,11 @@ Dokumen pendukung di luar folder ini: `docs/review/tinjauan-minggu-1.md` (keputu
 
 ## Yang tersisa (butuh manusia)
 
-1. **Anotasi silang** (pembagian v2, perlakuan 20): kelima anggota mengisi lembar 40 entri sampai Min 13 Des 12.00,
-   lalu `scripts\anotasi_silang.py gabung` dan `scripts\minggu2.ps1` (perlakuan 10).
-2. Rapat adjudikasi, lalu `scripts\minggu2.ps1 -Final`, lalu tempel `tabel_bab.md` ke draf bab.
+1. **Verifikasi kilat** (perlakuan 33): lima anggota mengisi kolom `cek` di
+   `data/annotation/verifikasi/`, satu anggota melabeli `anotasi_kedua.csv` (20 entri). Pesan siap
+   kirim: `docs/evaluasi/pesan-verifikasi-kilat.md`. Menggantikan anotasi silang 5 × 40 (perlakuan 20).
+2. Setelah kembali: `gabung-verifikasi`, `terapkan`, `eval-agreement`, `scripts\minggu2.ps1 -Final`,
+   lalu tempel `tabel_bab.md` ke draf bab.
 3. ~~Kirim paket serah-terima ke Pradipta untuk pembekuan kamus.~~ Selesai: kamus beku v2
    (perlakuan 29).
 4. Sahkan keputusan domain Andie (Database, CMS, Office Tool) di rapat.

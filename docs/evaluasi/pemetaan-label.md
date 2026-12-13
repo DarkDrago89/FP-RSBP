@@ -46,27 +46,48 @@ pedoman, sebelum skor dihitung; lembar peran tidak perlu diverifikasi lagi). Rin
 **memverifikasi**: baca baris bertanda itu, ubah `keputusan` yang tidak disetujui, dan biarkan yang
 disetujui. Hasil sementara ada di `data/annotation/anotasi_final_usulan.csv`.
 
-## Pembagian kerja yang disarankan
+## Verifikasi kilat (13 Des 2026)
 
-Per jenis supaya keputusan konsisten: satu orang memverifikasi teknologi + peran (≈ 60 baris)
-dan lembar peran tebakan, empat orang membagi 227 baris skill bertanda `diisi Claude`. Keputusan yang ragu ditandai di
-`catatan_keputusan` dan dibahas bersama.
+Baris bertanda `diisi Claude` sudah dibagi ke lembar per anggota dengan
+`scripts\pemetaan_anotasi.py bagi-verifikasi`. Daftar lengkapnya bisa dibaca di
+`docs/evaluasi/verifikasi-pemetaan.md`.
+
+| Anggota | Lembar | Isi | Baris |
+| --- | --- | --- | ---: |
+| Agil | `data/annotation/verifikasi/verifikasi_Agil.csv` | teknologi + peran | 54 |
+| Andie | `verifikasi_Andie.csv` | skill | 57 |
+| Pradipta | `verifikasi_Pradipta.csv` | skill | 57 |
+| Hisyam | `verifikasi_Hisyam.csv` | skill | 57 |
+| Maulana | `verifikasi_Maulana.csv` | skill | 56 |
+
+Skill diurutkan per usulan sebelum dibagi, jadi label dengan keputusan yang sama (misalnya semua
+`BUANG`) dicek oleh orang yang sama. Isi kolom `cek` dengan `ok` bila usulan benar, atau tulis
+keputusan pengganti dengan aturan di atas. Yang ragu ditulis di `catatan` lalu dibahas bersama.
+
+**Anotator kedua (kesepakatan antar-anotator).** `data/annotation/anotasi_kedua.csv` berisi 20 entri
+(5 per split × korpus, seed 42) dengan kolom label kosong. Satu anggota yang **tidak** ikut mengisi
+entri tersebut di CSV tim melabelinya langsung dengan nama baku kamus, tanpa melihat label tim,
+lembar pemetaan, atau prediksi sistem.
 
 ## Setelah terisi
 
 ```powershell
+.venv\Scripts\python.exe scripts\pemetaan_anotasi.py gabung-verifikasi
 .venv\Scripts\python.exe scripts\pemetaan_anotasi.py terapkan
+.venv\Scripts\python.exe -m rsbp eval-agreement --a data\annotation\anotasi_final.csv --b data\annotation\anotasi_kedua.csv
+powershell -ExecutionPolicy Bypass -File scripts\minggu2.ps1 -Final
 ```
 
-(Tanpa `--keluaran`, hasil ditulis ke `anotasi_final.csv`, berkas gold yang dipakai skor. Jalankan
-ini hanya setelah verifikasi selesai.) Skrip menolak jalan bila ada `keputusan` kosong atau nama yang bukan nama baku (daftar masalahnya
-dicetak). Bila lolos, hasilnya `data/annotation/anotasi_final.csv` berformat `A;B` dan langsung
-divalidasi dengan `rsbp eval-validate`. Lanjutkan dengan `scripts\minggu2.ps1 -Final`.
+`gabung-verifikasi` menolak jalan dan tidak menulis apa pun bila ada kolom `cek` yang kosong atau
+keputusan yang bukan nama baku. Bila lolos, `catatan_keputusan` di `pemetaan_label.csv` berubah
+menjadi `diverifikasi <Nama>` atau `diubah <Nama> (usulan: ...)`. `terapkan` lalu menulis
+`anotasi_final.csv` (berkas gold yang dipakai skor) dan memvalidasinya. `eval-agreement` hanya
+membandingkan 20 entri yang ada di kedua berkas.
 
 ## Yang harus ditulis di laporan
 
-- Anotasi dilakukan **satu kali per entri** (bukan anotasi silang dua orang), jadi kesepakatan
-  antar-anotator tidak dihitung, kecuali sebagian entri diisi ulang oleh anggota lain.
+- Anotasi utama dilakukan satu kali per entri. Kesepakatan antar-anotator dihitung pada 20 entri
+  sampel yang dilabeli ulang oleh anotator kedua (F1 berpasangan per jenis).
 - Label ditulis bebas lalu dipetakan ke nama baku: kandidat dari skrip pencocokan string, keputusan
   diusulkan Claude, lalu diverifikasi anggota. Sebutkan jumlah label `BARU` dan `BUANG` serta
   berapa usulan yang diubah anggota.

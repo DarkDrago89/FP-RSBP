@@ -1,0 +1,38 @@
+# 33 — Verifikasi kilat oleh tim (13 Des 2026)
+
+## Permintaan
+
+Agil memilih jalur "verifikasi kilat tim" untuk butir yang membutuhkan data manusia: usulan
+pemetaan dicek anggota, kesepakatan antar-anotator dihitung dari satu anotator kedua pada 20 entri,
+dan kewajaran dinilai satu penilai TI. Agil juga minta daftar yang perlu dicek dikirim langsung
+sehingga tidak perlu membuka kode.
+
+## Yang dikerjakan
+
+| Langkah | Hasil |
+| --- | --- |
+| Perintah baru di `scripts/pemetaan_anotasi.py` | `bagi-verifikasi`, `gabung-verifikasi`, `sampel-kedua`. `bagi-verifikasi` dan `sampel-kedua` tidak menimpa lembar yang sudah ada tanpa `--force` |
+| Lembar verifikasi | `data/annotation/verifikasi/verifikasi_{Agil,Andie,Pradipta,Hisyam,Maulana}.csv`: 54, 57, 57, 57, 56 baris (281 = semua baris bertanda `diisi Claude`) |
+| Daftar untuk dibaca | `docs/evaluasi/verifikasi-pemetaan.md` (tabel per anggota: label, usulan, alasan, kandidat lain) |
+| Sampel anotator kedua | `data/annotation/anotasi_kedua.csv`: 20 entri, 5 per split × korpus, seed 42, kolom label kosong |
+| Pesan siap kirim | `docs/evaluasi/pesan-verifikasi-kilat.md` |
+| Panduan | `docs/evaluasi/pemetaan-label.md`: bagian verifikasi kilat dan urutan perintah setelah terisi |
+| Tes | 3 tes baru di `tests/test_pemetaan_anotasi.py` (baris yang sudah diputuskan tidak ikut dibagi; gabung menolak `cek` kosong/salah tanpa menulis apa pun; gabung mencatat siapa yang memverifikasi dan apa yang diubah) |
+
+## Rancangan
+
+- Skill diurutkan per usulan sebelum dibagi, supaya label dengan keputusan yang sama diperiksa
+  orang yang sama dan keputusannya konsisten.
+- `gabung-verifikasi` mengganti `catatan_keputusan` menjadi `diverifikasi <Nama>` atau
+  `diubah <Nama> (usulan: ...)`, sehingga jumlah usulan yang diubah anggota bisa dilaporkan.
+- Kesepakatan dihitung dengan `rsbp eval-agreement --a anotasi_final.csv --b anotasi_kedua.csv`;
+  fungsi `agreement` hanya membandingkan entri yang ada di kedua berkas (20 entri).
+- Skema anotasi silang lima anggota (perlakuan 20, `data/annotation/anotasi_silang/`) diganti
+  skema ini; berkasnya tidak dihapus.
+
+## Belum dikerjakan (menunggu manusia)
+
+- Pengisian kolom `cek` oleh lima anggota, pelabelan 20 entri oleh anotator kedua, penilaian
+  kewajaran oleh penilai TI.
+- Setelah itu: `gabung-verifikasi`, `terapkan`, `eval-agreement`, `minggu2.ps1 -Final`, tabel bab,
+  dan analisis galat.
